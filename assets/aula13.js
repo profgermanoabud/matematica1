@@ -1,84 +1,92 @@
-/* Aula 13 – Matrizes e determinantes */
+/* Aula 13 – Matriz inversa e sistemas lineares */
 (function () {
-  const C = Lab.cor, f = Lab.fmt, tx = Lab.tx;
-  const mult = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
-  const DIMS = { '22': [2, 2, 2], '23': [2, 3, 2], '33': [3, 3, 3], '231': [2, 3, 1], '32': [3, 2, 3] };
-  const rnd = (m, n) => Array.from({ length: m }, () => Array.from({ length: n }, () => Lab.rand(-4, 6)));
-  /* LAB 1 – produto animado */
+  const C = Lab.cor, f = Lab.fmt, tx = Lab.tx, fr = x => Lab.frac(x, 60);
+  const eps = 1e-10;
+  function gj(M0, nv) { // Gauss-Jordan registrando passos
+    const M = M0.map(r => r.slice()); const passos = [{ M: M.map(r => r.slice()), op: '\\text{matriz inicial}', lin: -1 }]; let r = 0;
+    for (let c = 0; c < nv && r < M.length; c++) {
+      let p = -1; for (let i = r; i < M.length; i++) if (Math.abs(M[i][c]) > eps) { p = i; break; } if (p < 0) continue;
+      if (p !== r) { [M[p], M[r]] = [M[r], M[p]]; passos.push({ M: M.map(x => x.slice()), op: `L_${r + 1}\\leftrightarrow L_${p + 1}`, lin: r }); }
+      const pv = M[r][c]; if (Math.abs(pv - 1) > eps) { M[r] = M[r].map(v => v / pv); passos.push({ M: M.map(x => x.slice()), op: `L_${r + 1}\\leftarrow \\tfrac{1}{${fr(pv)}}L_${r + 1}`, lin: r }); }
+      for (let i = 0; i < M.length; i++) { if (i === r || Math.abs(M[i][c]) < eps) continue; const k = M[i][c]; M[i] = M[i].map((v, j) => v - k * M[r][j]);
+        passos.push({ M: M.map(x => x.slice()), op: `L_${i + 1}\\leftarrow L_${i + 1}${k > 0 ? '-' : '+'}${Math.abs(k - 1) < eps || Math.abs(k + 1) < eps ? '' : fr(Math.abs(k))}L_${r + 1}`, lin: i }); }
+      r++; }
+    return { passos, R: M, posto: r };
+  }
+  const mtexA = (M, nv, lin) => '\\left[\\begin{array}{' + 'c'.repeat(nv) + '|' + 'c'.repeat(M[0].length - nv) + '}' + M.map((r, i) => (i === lin ? '\\color{#D66E00}' : '') + r.map((v, j) => (i === lin && j ? '\\color{#D66E00}' : '') + fr(Math.abs(v) < eps ? 0 : v)).join('&')).join('\\\\') + '\\end{array}\\right]';
+  function classifica(R, nv) { const SI = R.some(r => r.slice(0, nv).every(v => Math.abs(v) < eps) && r.slice(nv).some(v => Math.abs(v) > eps)); if (SI) return 'SI';
+    const posto = R.filter(r => r.some(v => Math.abs(v) > eps)).length; return posto < nv ? 'SPI' : 'SPD'; }
+
+  /* LAB 1 – sistema 2×2 */
   Lab.make({
-    title: 'Produto de matrizes: linha × coluna, passo a passo', crosshair: false, duration: 6000,
-    intro: 'Edite os elementos de \\(A\\) e \\(B\\). A animação percorre cada elemento \\(c_{ij}\\) de \\(AB\\): destaca a <b>linha \\(i\\)</b> de \\(A\\) (amarelo) e a <b>coluna \\(j\\)</b> de \\(B\\) (roxo) e mostra a conta.',
-    params: [{ type: 'select', k: 'dims', label: 'Tipos de A e B', options: [['22', 'A 2×2 · B 2×2'], ['23', 'A 2×3 · B 3×2'], ['231', 'A 2×3 · B 3×1'], ['32', 'A 3×2 · B 2×3'], ['33', 'A 3×3 · B 3×3']], value: '22' },
-      { type: 'text', k: 'A', label: 'A (linhas separadas por ;)', value: '1,2;3,4' }, { type: 'text', k: 'B', label: 'B', value: '0,-1;2,5' }],
-    presets: [{ label: 'Ex. resolvido 3 (AB)', values: { dims: '22', A: '1,2;3,4', B: '0,-1;2,5' } }, { label: 'Ex. resolvido 3 (BA)', values: { dims: '22', A: '0,-1;2,5', B: '1,2;3,4' } },
-      { label: 'Ex. resolvido 4 (receita)', values: { dims: '231', A: '10,20,15;8,25,10', B: '50;30;40' } }, { label: 'Lista 1/2015 (AB)', values: { dims: '33', A: '2,3,5;4,6,1;3,3,7', B: '-1,3,-4;9,-5,2;-2,5,4' } }],
-    random: p => { const [m, n, q] = DIMS[p.dims]; return { A: Lab.strM(rnd(m, n)), B: Lab.strM(rnd(n, q)) }; },
-    html(area, p, t) {
-      const [m, n, q] = DIMS[p.dims]; let A = Lab.parseM(p.A), B = Lab.parseM(p.B);
-      const ok = A.length === m && A.every(r => r.length === n) && B.length === n && B.every(r => r.length === q);
-      if (!ok) { A = rnd(m, n); B = rnd(n, q); p.A = Lab.strM(A); p.B = Lab.strM(B); }
-      if (area._key !== p.A + '|' + p.B + '|' + p.dims) { area._key = p.A + '|' + p.B + '|' + p.dims; area.innerHTML = '';
-        const lin = Lab.el('div', { class: 'mat-wrap' }); area.appendChild(lin);
-        area._ca = Lab.gradeMatriz(lin, A, M => { p.A = Lab.strM(M); area._key = p.A + '|' + p.B + '|' + p.dims; atual(1); }, 'A');
-        lin.appendChild(Lab.el('span', { class: 'br' }, '·'));
-        area._cb = Lab.gradeMatriz(lin, B, M => { p.B = Lab.strM(M); area._key = p.A + '|' + p.B + '|' + p.dims; atual(1); }, 'B');
-        lin.appendChild(Lab.el('span', { class: 'br' }, '='));
-        const res = Lab.el('div', { class: 'mat-wrap' }); lin.appendChild(res); area._res = res; area._conta = Lab.el('div', { style: 'margin-top:10px;font-size:1.05rem' }); area.appendChild(area._conta); }
-      const atual = tt => { const A2 = Lab.parseM(p.A), B2 = Lab.parseM(p.B), P = mult(A2, B2); const tot = m * q; const k = Math.min(tot - 1, Math.floor(tt * tot)); const i = Math.floor(k / q), j = k % q;
-        area._ca.forEach((r, a) => r.forEach((c, b) => c.classList.toggle('celula-dest', a === i && tt < 1)));
-        area._cb.forEach((r, a) => r.forEach((c, b) => c.classList.toggle('celula-dest2', b === j && tt < 1)));
-        let h = '<span class="br">[</span><div class="mat-input" style="grid-template-columns:repeat(' + q + ',auto)">';
-        P.forEach((r, a) => r.forEach((v, b) => { const idx = a * q + b; h += `<input readonly value="${idx <= k || tt >= 1 ? f(v) : ''}" class="${idx === k && tt < 1 ? 'celula-dest' : ''}">`; }));
-        area._res.innerHTML = h + '</div><span class="br">]</span>';
-        const termos = A2[i].map((v, s) => `${v}\\cdot${B2[s][j] < 0 ? '(' + B2[s][j] + ')' : B2[s][j]}`).join('+');
-        area._conta.innerHTML = tt < 1 ? `\\(c_{${i + 1}${j + 1}}=${termos}=${f(P[i][j])}\\)` : `\\(AB\\) é ${m}×${q}: ` + `\\(${Lab.mtex(P)}\\)`; Lab.render(area._conta); };
-      atual(t);
-    },
-    info(p) { const [m, n, q] = DIMS[p.dims]; return `\\(A_{${m}\\times${n}}\\cdot B_{${n}\\times${q}}=C_{${m}\\times${q}}\\): o número de <b>colunas de A</b> deve ser igual ao de <b>linhas de B</b>. ` + (m === n && n === q ? 'Experimente trocar A e B: em geral \\(AB\\neq BA\\).' : (q !== m ? ' Aqui \\(BA\\) nem existe!' : '')); },
-    desafio(p) { const A = Lab.parseM(p.A), B = Lab.parseM(p.B); const P = mult(A, B); const i = Lab.rand(0, P.length - 1), j = Lab.rand(0, P[0].length - 1); return { q: `Calcule o elemento \\(c_{${i + 1}${j + 1}}\\) de \\(AB\\).`, ans: P[i][j] }; }
+    title: 'Sistema 2×2: duas retas, três possibilidades', height: 370,
+    intro: 'Cada equação \\(a_ix+b_iy=c_i\\) é uma reta. Concorrentes: SPD; coincidentes: SPI; paralelas distintas: SI. A regra de Cramer é calculada ao lado.',
+    params: [{ k: 'a1', label: 'a₁', min: -6, max: 6, step: 0.5, value: 2 }, { k: 'b1', label: 'b₁', min: -6, max: 6, step: 0.5, value: 3 }, { k: 'c1', label: 'c₁', min: -40, max: 40, step: 0.5, value: 12 },
+      { k: 'a2', label: 'a₂', min: -6, max: 6, step: 0.5, value: 1 }, { k: 'b2', label: 'b₂', min: -6, max: 6, step: 0.5, value: -1 }, { k: 'c2', label: 'c₂', min: -40, max: 40, step: 0.5, value: 1 }],
+    presets: [{ label: 'Ex. resolvido 3 (Cramer)', values: { a1: 2, b1: 3, c1: 12, a2: 1, b2: -1, c2: 1 } }, { label: 'Ex. resolvido 6 (SI)', values: { a1: 1, b1: 1, c1: 2, a2: 2, b2: 2, c2: 5 } }, { label: 'Proposto 4b (SPI)', values: { a1: 3, b1: -2, c1: 4, a2: 6, b2: -4, c2: 8 } }, { label: 'Proposto 8 (lanchonete)', values: { a1: 2, b1: 1, c1: 31, a2: 1, b2: 2, c2: 26 } }],
+    view: p => { const D = p.a1 * p.b2 - p.a2 * p.b1; if (Math.abs(D) < 1e-10) return { xmin: -10, xmax: 10, ymin: -10, ymax: 10 }; const x = (p.c1 * p.b2 - p.c2 * p.b1) / D, y = (p.a1 * p.c2 - p.a2 * p.c1) / D; const cx = Math.abs(x) > 8 ? x : 0, cy = Math.abs(y) > 8 ? y : 0; return { xmin: cx - 10, xmax: cx + 10, ymin: cy - 10, ymax: cy + 10 }; },
+    draw(P, p, t) { P.axes();
+      const reta = (a, b, c, cor) => { if (Math.abs(b) > eps) P.fn(x => (c - a * x) / b, { color: cor, t }); else if (Math.abs(a) > eps) P.seg(c / a, P.v.ymin, c / a, P.v.ymin + (P.v.ymax - P.v.ymin) * t, { color: cor, w: 2.6 }); };
+      reta(p.a1, p.b1, p.c1, C.azul); reta(p.a2, p.b2, p.c2, C.laranja);
+      const D = p.a1 * p.b2 - p.a2 * p.b1; if (Math.abs(D) > eps && t >= 1) { const x = (p.c1 * p.b2 - p.c2 * p.b1) / D, y = (p.a1 * p.c2 - p.a2 * p.c1) / D; P.pt(x, y, { color: C.roxo, label: `(${f(x, 3)} ; ${f(y, 3)})` }); }
+      P.legend([[C.azul, 'equação 1'], [C.laranja, 'equação 2']]); },
+    info(p) { const D = p.a1 * p.b2 - p.a2 * p.b1, Dx = p.c1 * p.b2 - p.c2 * p.b1, Dy = p.a1 * p.c2 - p.a2 * p.c1;
+      const cl = classifica(gj([[p.a1, p.b1, p.c1], [p.a2, p.b2, p.c2]], 2).R, 2);
+      return `\\(D=\\begin{vmatrix}${tx(p.a1)}&${tx(p.b1)}\\\\${tx(p.a2)}&${tx(p.b2)}\\end{vmatrix}=${tx(D)}\\), \\(D_x=${tx(Dx)}\\), \\(D_y=${tx(Dy)}\\)<br>` +
+        (cl === 'SPD' ? `<span class="ok">SPD</span>: \\(x=\\frac{D_x}{D}=${fr(Dx / D)}\\), \\(y=\\frac{D_y}{D}=${fr(Dy / D)}\\) (retas concorrentes)` : cl === 'SPI' ? '<b>SPI</b>: as equações são proporcionais (retas coincidentes) — infinitas soluções.' : '<span class="mau">SI</span>: retas paralelas distintas — nenhuma solução.'); },
+    desafio(p) { const D = p.a1 * p.b2 - p.a2 * p.b1; return Math.abs(D) > eps ? { q: 'Qual o valor de \\(x+y\\) na solução?', ans: (p.c1 * p.b2 - p.c2 * p.b1) / D + (p.a1 * p.c2 - p.a2 * p.c1) / D } : { q: 'Quanto vale o determinante \\(D\\)?', ans: 0 }; }
   });
 
-  /* LAB 2 – determinante (Sarrus animado) */
+  /* LAB 2 – escalonamento passo a passo */
   Lab.make({
-    title: 'Determinante 3×3 pela regra de Sarrus, diagonal por diagonal', raw: true, crosshair: false, height: 300, duration: 6000,
-    intro: 'Repetimos as duas primeiras colunas à direita. Somamos os produtos das três diagonais “descendo” (azul) e subtraímos os das três “subindo” (laranja).',
-    params: [{ type: 'text', k: 'M', label: 'Matriz 3×3 (linhas separadas por ;)', value: '1,2,3;0,1,4;5,6,0' }],
-    presets: [{ label: 'Ex. resolvido 5', values: { M: '1,2,3;0,1,4;5,6,0' } }, { label: 'Proposto 8b', values: { M: '1,0,2;3,1,-1;2,4,1' } }, { label: 'Linhas proporcionais', values: { M: '2,1,3;4,2,6;1,0,5' } }, { label: 'Triangular', values: { M: '3,1,7;0,-2,5;0,0,4' } }],
-    random: () => ({ M: Lab.strM(rnd(3, 3)) }),
-    draw(P, p, t) {
-      let M = Lab.parseM(p.M); if (M.length !== 3 || M.some(r => r.length !== 3)) { P.text(20, 20, 'Digite 3 linhas com 3 números cada.', { color: C.vermelho }); return; }
-      const g = P.ctx; const cw = Math.min(64, P.W / 11), ch = 46, x0 = 30, y0 = 40; const ext = M.map(r => r.concat(r.slice(0, 2)));
-      ext.forEach((r, i) => r.forEach((v, j) => P.text(x0 + j * cw + cw / 2, y0 + i * ch + ch / 2, f(v), { align: 'center', base: 'middle', font: '700 19px Inter', color: j > 2 ? C.cinza : '#1E2235' })));
-      g.strokeStyle = '#333'; g.lineWidth = 2; [x0, x0 + 3 * cw].forEach(x => { g.beginPath(); g.moveTo(x, y0 - 4); g.lineTo(x, y0 + 3 * ch + 4); g.stroke(); });
-      const termos = []; for (let d = 0; d < 3; d++) termos.push({ s: 1, c: [[0, d], [1, d + 1], [2, d + 2]] }); for (let d = 0; d < 3; d++) termos.push({ s: -1, c: [[0, d + 2], [1, d + 1], [2, d]] });
-      const k = Math.min(6, Math.floor(t * 6.99)); let soma = 0; let txt = [];
-      termos.forEach((T, idx) => { if (idx > k) return; const prod = T.c.reduce((s, [i, j]) => s * ext[i][j], 1); soma += T.s * prod; txt.push((T.s > 0 ? '+' : '−') + '(' + T.c.map(([i, j]) => ext[i][j]).join('·') + ')');
-        g.save(); g.globalAlpha = idx === k && t < 1 ? 0.9 : 0.35; g.strokeStyle = T.s > 0 ? C.azul : C.laranja; g.lineWidth = idx === k && t < 1 ? 6 : 3; g.lineCap = 'round'; g.beginPath();
-        T.c.forEach(([i, j], z) => { const X = x0 + j * cw + cw / 2, Y = y0 + i * ch + ch / 2; z ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.stroke(); g.restore(); });
-      const xt = x0 + 5 * cw + 30; P.text(xt, y0, 'det =', { font: '700 17px Inter', color: C.roxo });
-      for (let r = 0; r < Math.ceil(txt.length / 3); r++) P.text(xt, y0 + 28 + r * 26, txt.slice(r * 3, r * 3 + 3).join('  '), { font: '600 15px Inter' });
-      P.text(xt, y0 + 100, '= ' + f(soma), { font: '800 24px Inter', color: t >= 1 ? C.verde : C.roxo });
-    },
-    info(p) { const M = Lab.parseM(p.M); if (M.length !== 3 || M.some(r => r.length !== 3)) return '—'; const d = Lab.det3(M);
-      return `\\(\\det ${Lab.mtex(M)}=${f(d)}\\)` + (d === 0 ? ' — determinante nulo: a matriz não é invertível (Aula 14).' : ''); },
-    desafio(p) { const M = Lab.parseM(p.M); return { q: 'Quanto vale \\(\\det(2A)\\) para a matriz atual (use a propriedade \\(\\det(kA)=k^n\\det A\\))?', ans: 8 * Lab.det3(M) }; }
+    title: 'Escalonamento passo a passo (Gauss-Jordan) de um sistema 3×3', crosshair: false, duration: 9000,
+    intro: 'Digite a matriz ampliada \\([A\\,|\\,B]\\) (4 números por linha). A animação aplica as operações elementares uma a uma — a linha alterada aparece em laranja — até a forma escalonada reduzida, de onde se lê a solução.',
+    params: [{ type: 'text', k: 'M', label: 'Matriz ampliada (linhas separadas por ;)', value: '1,1,1,6;2,-1,1,3;1,2,-1,2' }],
+    presets: [{ label: 'Ex. resolvido 4 (SPD)', values: { M: '1,1,1,6;2,-1,1,3;1,2,-1,2' } }, { label: 'Ex. resolvido 5 (SPI)', values: { M: '1,1,1,3;2,1,-1,1;3,2,0,4' } }, { label: 'Proposto 9 (produção)', values: { M: '1,2,1,80;2,1,1,70;1,1,2,90' } },
+      { label: 'Lista 3: restaurante', values: { M: '2,1,1,95;1,2,2,100;1,1,3,95' } }, { label: 'SI', values: { M: '1,1,2,4;2,-1,1,2;4,1,5,11' } }],
+    random: () => { const s = [Lab.rand(-3, 5), Lab.rand(-3, 5), Lab.rand(-3, 5)]; const A = [0, 1, 2].map(() => [Lab.rand(-3, 4), Lab.rand(-3, 4), Lab.rand(-3, 4)]); if (Math.abs(Lab.det3(A)) < 1) A[0][0] += 2;
+      return { M: A.map(r => r.concat([r[0] * s[0] + r[1] * s[1] + r[2] * s[2]]).join(',')).join(';') }; },
+    html(area, p, t) { const M = Lab.parseM(p.M); if (M.length !== 3 || M.some(r => r.length !== 4)) { area.innerHTML = '<span class="mau">Digite 3 linhas com 4 números.</span>'; return; }
+      const { passos, R } = gj(M, 3); const k = Math.min(passos.length - 1, Math.floor(t * passos.length)); const P = passos[k]; if (area._k === k + p.M) return; area._k = k + p.M;
+      area.innerHTML = `<div style="font-size:1.15rem;padding:10px 0">Passo ${k} de ${passos.length - 1}: \\(${P.op}\\)<div style="margin-top:8px">\\[${mtexA(P.M, 3, P.lin)}\\]</div></div>`; Lab.render(area); },
+    info(p) { const M = Lab.parseM(p.M); if (M.length !== 3 || M.some(r => r.length !== 4)) return '—'; const { R } = gj(M, 3); const cl = classifica(R, 3); const d = Lab.det3(M.map(r => r.slice(0, 3)));
+      if (cl === 'SPD') return `<span class="ok">SPD</span> (\\(\\det A=${fr(d)}\\neq0\\)): \\(x=${fr(R[0][3])}\\), \\(y=${fr(R[1][3])}\\), \\(z=${fr(R[2][3])}\\)`;
+      return cl === 'SI' ? '<span class="mau">SI</span>: aparece uma linha \\(0=k\\) com \\(k\\neq0\\).' : `<b>SPI</b> (\\(\\det A=0\\)): uma linha virou \\(0=0\\); há variável livre e infinitas soluções.`; },
+    desafio(p) { const M = Lab.parseM(p.M); const { R } = gj(M, 3); return classifica(R, 3) === 'SPD' ? { q: 'Qual o valor de \\(z\\) na solução?', ans: R[2][3] } : { q: 'Quanto vale \\(\\det A\\)?', ans: Lab.det3(M.map(r => r.slice(0, 3))) }; }
   });
 
-  /* LAB 3 – receita das filiais */
+  /* LAB 3 – inversa por Gauss-Jordan */
   Lab.make({
-    title: 'Aplicação: matriz de vendas × vetor de preços = receita de cada filial', height: 260,
-    intro: 'Edite as vendas \\(Q\\) (filiais × produtos) e ajuste os preços. A receita é o produto \\(Q\\cdot P\\); com os custos unitários, \\(Q\\cdot(P-C)\\) dá o lucro bruto.',
-    params: [{ k: 'p1', label: 'preço do produto 1', min: 0, max: 100, step: 1, value: 50 }, { k: 'p2', label: 'preço do produto 2', min: 0, max: 100, step: 1, value: 30 }, { k: 'p3', label: 'preço do produto 3', min: 0, max: 100, step: 1, value: 40 },
-      { k: 'cu', label: 'custo unitário (% do preço)', min: 0, max: 100, step: 5, value: 60 }, { type: 'text', k: 'Q', label: 'Vendas Q (2 filiais × 3 produtos)', value: '10,20,15;8,25,10' }],
-    presets: [{ label: 'Ex. resolvido 4', values: { p1: 50, p2: 30, p3: 40, Q: '10,20,15;8,25,10' } }],
-    html(area, p, t, api) { if (area._k === p.Q) return; area._k = p.Q; area.innerHTML = ''; const Q = Lab.parseM(p.Q); Lab.gradeMatriz(area, Q, M => { p.Q = Lab.strM(M); area._k = p.Q; api.redraw(); }, 'Q'); },
-    view: { xmin: 0, xmax: 2, ymin: 0, ymax: 3000 },
-    draw(P, p, t) { const Q = Lab.parseM(p.Q); const pr = [p.p1, p.p2, p.p3]; const R = Q.map(r => r.reduce((s, v, k) => s + v * pr[k], 0)); const L = R.map(x => x * (1 - p.cu / 100));
-      P.view({ ymax: Math.max(...R, 10) * 1.25 }); P.axes({ xticks: [0.5, 1.5], fx: x => 'Filial ' + (x + 0.5), fy: y => f(y, 0) });
-      R.forEach((v, k0) => { const k = k0 + 0.5; P.rect(k - 0.3, 0, k, v * t, C.azul, 0.7); P.rect(k, 0, k + 0.3, L[k0] * t, C.verde, 0.7); if (t >= 1) { P.label(k - 0.15, v, f(v), { dx: 0, align: 'center', color: C.azul }); P.label(k + 0.15, L[k0], f(L[k0]), { dx: 0, align: 'center', color: C.verde }); } });
-      P.legend([[C.azul, 'receita Q·P'], [C.verde, 'lucro bruto']], { right: true }); },
-    info(p) { const Q = Lab.parseM(p.Q); const pr = [p.p1, p.p2, p.p3]; const R = Q.map(r => [r.reduce((s, v, k) => s + v * pr[k], 0)]);
-      return `\\(Q\\cdot P=${Lab.mtex(Q)}${Lab.mtex(pr.map(x => [x]))}=${Lab.mtex(R)}\\)`; },
-    desafio(p) { const Q = Lab.parseM(p.Q); return { q: 'Qual a receita total das duas filiais juntas?', ans: Q.flat().reduce((s, v, i) => s + v * [p.p1, p.p2, p.p3][i % 3], 0) }; }
+    title: 'Matriz inversa por Gauss-Jordan: [A | I] → [I | A⁻¹]', crosshair: false, duration: 9000,
+    intro: 'Escreva \\(A\\) (2×2 ou 3×3). Ao lado colocamos a identidade e escalonamos: quando a esquerda vira \\(I\\), a direita é \\(A^{-1}\\). Se aparecer uma linha nula à esquerda, \\(\\det A=0\\) e não há inversa.',
+    params: [{ type: 'text', k: 'A', label: 'Matriz A (linhas separadas por ;)', value: '1,0,1;0,1,1;1,1,1' }],
+    presets: [{ label: 'Ex. resolvido 2', values: { A: '1,0,1;0,1,1;1,1,1' } }, { label: 'Ex. resolvido 1 (2×2)', values: { A: '3,5;1,2' } }, { label: 'Proposto 3', values: { A: '1,2,3;0,1,4;5,6,0' } }, { label: 'Proposto 1b (sem inversa)', values: { A: '4,2;6,3' } }],
+    random: () => { let A; do { A = [0, 1, 2].map(() => [Lab.rand(-2, 3), Lab.rand(-2, 3), Lab.rand(-2, 3)]); } while (Math.abs(Math.abs(Lab.det3(A)) - 1) > 0.5 && Math.abs(Math.abs(Lab.det3(A)) - 2) > 0.5); return { A: Lab.strM(A) }; },
+    html(area, p, t) { const A = Lab.parseM(p.A); const n = A.length; if (!(n === 2 || n === 3) || A.some(r => r.length !== n)) { area.innerHTML = '<span class="mau">Use uma matriz 2×2 ou 3×3.</span>'; return; }
+      const M = A.map((r, i) => r.concat(A.map((_, j) => i === j ? 1 : 0))); const { passos } = gj(M, n); const k = Math.min(passos.length - 1, Math.floor(t * passos.length)); const P = passos[k]; if (area._k === k + p.A) return; area._k = k + p.A;
+      area.innerHTML = `<div style="font-size:1.1rem;padding:10px 0">Passo ${k} de ${passos.length - 1}: \\(${P.op}\\)<div>\\[${mtexA(P.M, n, P.lin)}\\]</div></div>`; Lab.render(area); },
+    info(p) { const A = Lab.parseM(p.A); const n = A.length; if (!(n === 2 || n === 3) || A.some(r => r.length !== n)) return '—'; const d = n === 2 ? Lab.det2(A) : Lab.det3(A);
+      if (Math.abs(d) < eps) return `\\(\\det A=0\\): <span class="mau">A não é invertível</span>.`;
+      const { R } = gj(A.map((r, i) => r.concat(A.map((_, j) => i === j ? 1 : 0))), n); const inv = R.map(r => r.slice(n));
+      return `\\(\\det A=${fr(d)}\\neq0\\) ⇒ \\(A^{-1}=${Lab.mtex(inv, fr)}\\). Confira: \\(A\\cdot A^{-1}=I\\).`; },
+    desafio(p) { const A = Lab.parseM(p.A); const n = A.length; const d = n === 2 ? Lab.det2(A) : Lab.det3(A); return { q: 'Quanto vale \\(\\det(A^{-1})\\)?', ans: Math.abs(d) < eps ? 0 : 1 / d }; }
+  });
+
+  /* LAB 4 – mix de produção */
+  Lab.make({
+    title: 'Mix de produção: usando toda a capacidade de dois setores', height: 360,
+    intro: 'Mesas (\\(x\\)) e cadeiras (\\(y\\)) usam horas de montagem e de acabamento. Usar toda a capacidade é resolver o sistema; a solução só faz sentido se \\(x\\ge0\\) e \\(y\\ge0\\).',
+    params: [{ k: 'm1', label: 'montagem: h por mesa', min: 0.5, max: 6, step: 0.5, value: 3 }, { k: 'm2', label: 'montagem: h por cadeira', min: 0.5, max: 6, step: 0.5, value: 1 }, { k: 'M', label: 'montagem disponível (h)', min: 10, max: 300, step: 5, value: 90 },
+      { k: 'a1', label: 'acabamento: h por mesa', min: 0.5, max: 6, step: 0.5, value: 2 }, { k: 'a2', label: 'acabamento: h por cadeira', min: 0.5, max: 6, step: 0.5, value: 1 }, { k: 'A', label: 'acabamento disponível (h)', min: 10, max: 300, step: 5, value: 70 }],
+    presets: [{ label: 'Ex. resolvido 7', values: { m1: 3, m2: 1, M: 90, a1: 2, a2: 1, A: 70 } }],
+    view: p => ({ xmin: 0, xmax: Math.max(p.M / p.m1, p.A / p.a1) * 1.15, ymin: 0, ymax: Math.max(p.M / p.m2, p.A / p.a2) * 1.15 }),
+    draw(P, p, t) { P.axes({ xlabel: 'mesas x', ylabel: 'cadeiras y' }); const r1 = x => (p.M - p.m1 * x) / p.m2, r2 = x => (p.A - p.a1 * x) / p.a2;
+      P.fn(r1, { t, color: C.azul, a: 0, b: p.M / p.m1 }); P.fn(r2, { t, color: C.laranja, a: 0, b: p.A / p.a1 });
+      const D = p.m1 * p.a2 - p.a1 * p.m2; if (Math.abs(D) > eps && t >= 1) { const x = (p.M * p.a2 - p.A * p.m2) / D, y = (p.m1 * p.A - p.a1 * p.M) / D; P.pt(x, y, { color: x >= 0 && y >= 0 ? C.verde : C.vermelho, label: `(${f(x, 2)} ; ${f(y, 2)})` }); }
+      P.legend([[C.azul, 'montagem esgotada'], [C.laranja, 'acabamento esgotado']]); },
+    info(p) { const D = p.m1 * p.a2 - p.a1 * p.m2; if (Math.abs(D) < eps) return 'Retas paralelas: não há combinação que esgote os dois setores ao mesmo tempo (ou há infinitas).';
+      const x = (p.M * p.a2 - p.A * p.m2) / D, y = (p.m1 * p.A - p.a1 * p.M) / D;
+      return `\\(\\begin{cases}${tx(p.m1)}x+${tx(p.m2)}y=${tx(p.M)}\\\\${tx(p.a1)}x+${tx(p.a2)}y=${tx(p.A)}\\end{cases}\\Rightarrow x=${tx(x, 2)},\\ y=${tx(y, 2)}\\)` + (x < 0 || y < 0 ? '<br><span class="mau">Solução negativa: não é possível esgotar os dois setores.</span>' : ''); },
+    desafio(p) { const D = p.m1 * p.a2 - p.a1 * p.m2; return { q: 'Quantas cadeiras devem ser produzidas?', ans: Math.abs(D) < eps ? 0 : (p.m1 * p.A - p.a1 * p.M) / D }; }
   });
 })();

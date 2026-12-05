@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aula 9: Funções Exponencial e Logarítmica – Matemática 1 (FAMAT39101)</title>
+<title>Aula 9: Limites I: Conceito Intuitivo e Limite em um Ponto – Matemática 1 (FAMAT39101)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -14,7 +14,7 @@
 <header class="topo">
   <div class="in">
     <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
-    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 9: Funções Exponencial e Logarítmica</b></div>
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 9: Limites I: Conceito Intuitivo e Limite em um Ponto</b></div>
     <div class="botoes-topo">
       <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
       <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
@@ -26,11 +26,11 @@
 
 <section class="heroi">
   <div class="in">
-    <span class="selo">📘 Aula 9 de 14 · 12/05/2027</span>
-    <h1>Aula 9: <span>Funções Exponencial e Logarítmica</span></h1>
-    <div class="chips"><span class="chip">⏱ 120–140 min</span><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
-    <p class="prog"><b>Programa:</b> 3. Funções – 3.6 Funções exponencial e logarítmica.</p>
-    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – Cap. 4 – Função Exponencial (pp. 69–90) e Cap. 5 – Obtendo a Inversa de uma Função Exponencial (p. 128)</p>
+    <span class="selo">📘 Aula 9 de 13 · 12/05/2027</span>
+    <h1>Aula 9: <span>Limites I: Conceito Intuitivo e Limite em um Ponto</span></h1>
+    <div class="chips"><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
+    <p class="prog"><b>Programa:</b> 4. Limite e Continuidade – 4.1 O conceito intuitivo de limite; 4.2 Limite de uma função em um ponto (limites laterais, propriedades, indeterminação \(0/0\)).</p>
+    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – Cap. 5 – A Lei de Pareto, Assíntotas e Limites (pp. 109–114) e Cap. 6 – Taxa de Variação (pp. 152–158)</p>
   </div>
 </section>
 
@@ -38,137 +38,240 @@
   <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
   <main id="conteudo">
     <div class="grade-abertura">
-      <div class="cartao"><h3>🎯 Objetivos</h3><p>Reconhecer situações de crescimento e decrescimento exponencial (fator multiplicativo constante); obter funções exponenciais a partir de tabelas, de dois pontos ou do fator; aplicar a montante, juros compostos e depreciação; esboçar gráficos de exponenciais e logarítmicas; usar logaritmos para determinar tempos.</p></div>
-      <div class="cartao"><h3>🗓 Roteiro sugerido</h3><ul class="linha-tempo"><li><span class="t">0–25 min</span><span>Resumo: função exponencial, fator multiplicativo, gráficos, função logarítmica como inversa.</span></li><li><span class="t">25–75 min</span><span>Exercícios resolvidos 1 a 7.</span></li><li><span class="t">75–135 min</span><span>Exercícios propostos; correção dos Exercícios 2, 4, 6 e 8.</span></li><li><span class="t">135–140 min</span><span>Fechamento: comparação linear \(\times\) exponencial.</span></li></ul></div>
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Compreender intuitivamente o limite por tabelas e gráficos; calcular limites laterais e decidir sobre a existência do limite; calcular limites por substituição direta e resolver indeterminações \(\frac00\) por fatoração e racionalização; interpretar o limite da taxa de variação média como <b>taxa marginal</b> (custo, receita e lucro marginais).</p></div>
+      <div class="cartao"><h3>🗓 Roteiro da aula</h3><ul class="linha-tempo"><li><span class="t">1</span><span>Resumo: ideia intuitiva, limites laterais e existência do limite.</span></li><li><span class="t">2</span><span>Exercícios resolvidos 1 a 3 (tabela, gráfico, preço com desconto por quantidade).</span></li><li><span class="t">3</span><span>Resumo: propriedades, substituição direta, indeterminação \(0/0\) e taxas marginais.</span></li><li><span class="t">4</span><span>Exercícios resolvidos 4 a 9 (cálculo de limites; custo, receita e lucro marginais).</span></li><li><span class="t">5</span><span>Exercícios propostos; correção dos Exercícios 2, 4, 8 e 9.</span></li><li><span class="t">6</span><span>Exercícios complementares (Seção 4), em grupos, com correção coletiva dos itens escolhidos pelo professor.</span></li><li><span class="t">7</span><span>Fechamento.</span></li></ul></div>
     </div>
 <h2 id="sec1"><span class="num">1</span>Resumo da teoria</h2>
-<h3 id="função-exponencial">Função exponencial</h3>
-<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: função exponencial</div><div class="box-body">
-<p><span class="math inline">\(f(x)=b\cdot a^x\)</span>, com <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(a\neq1\)</span> e <span class="math inline">\(b\neq0\)</span>. Aqui <span class="math inline">\(b=f(0)\)</span> é o <strong>valor inicial</strong> e <span class="math inline">\(a\)</span> é o <strong>fator multiplicativo</strong>: cada vez que <span class="math inline">\(x\)</span> aumenta 1 unidade, <span class="math inline">\(y\)</span> é <strong>multiplicado</strong> por <span class="math inline">\(a\)</span>.</p>
-<ul>
-<li><p><span class="math inline">\(a&gt;1\)</span>: crescimento exponencial (com <span class="math inline">\(b&gt;0\)</span>); <span class="math inline">\(0&lt;a&lt;1\)</span>: decrescimento exponencial.</p></li>
-<li><p>Para <span class="math inline">\(b&gt;0\)</span>: <span class="math inline">\(\operatorname{Dom}=\mathbb{R}\)</span> e <span class="math inline">\(\operatorname{Im}=(0,+\infty)\)</span>; o gráfico se aproxima do eixo <span class="math inline">\(x\)</span> sem tocá-lo (assíntota horizontal <span class="math inline">\(y=0\)</span>).</p></li>
-</ul>
-</div></div>
-<figure>
-<img src="fig/aula09_fig1.svg" alt="figura" loading="lazy">
-<figcaption><b>Figura 1.</b> Exponenciais crescente e decrescente (esq.); exponencial e logarítmica, inversas uma da outra (dir.).</figcaption>
-</figure>
-<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: modelos exponenciais do Murolo, Cap. 4</div><div class="box-body">
+<h3 id="a-ideia-intuitiva-de-limite">A ideia intuitiva de limite</h3>
+<p>Considere <span class="math inline">\(f(x)=\dfrac{x^2-1}{x-1}\)</span>, que <strong>não está definida</strong> em <span class="math inline">\(x=1\)</span>:</p>
+<div class="center">
 <table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(0{,}9\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(0{,}99\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(0{,}999\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\to1^-\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1^+\leftarrow\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1{,}001\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1{,}01\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1{,}1\)</span></th>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Aumento de <span class="math inline">\(i\)</span> por período</td>
-<td style="text-align: left;">fator <span class="math inline">\(a=1+i\)</span>:  <span class="math inline">\(y=y_0(1+i)^t\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Juros compostos (montante)</td>
-<td style="text-align: left;"><span class="math inline">\(M=C_0(1+i)^t\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Depreciação à taxa <span class="math inline">\(i\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(V=V_0(1-i)^t\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Base <span class="math inline">\(e\)</span> (capitalização contínua)</td>
-<td style="text-align: left;"><span class="math inline">\(M=C_0\,e^{rt}\)</span>,  <span class="math inline">\(e\approx2{,}71828\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(f(x)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1{,}9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1{,}99\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1{,}999\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\to2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\leftarrow\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2{,}001\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2{,}01\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2{,}1\)</span></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Linear <span class="math inline">\(\times\)</span> exponencial</strong>: no modelo linear, acréscimos <em>iguais</em> são <em>somados</em> a cada período (diferenças constantes); no exponencial, o valor é <em>multiplicado</em> pelo mesmo fator (razões constantes).</p>
+</div>
+<p>Os valores de <span class="math inline">\(f(x)\)</span> ficam tão próximos de 2 quanto quisermos, desde que <span class="math inline">\(x\)</span> esteja suficientemente próximo de 1 (<span class="math inline">\(x\neq1\)</span>): <span class="math inline">\(\displaystyle\lim_{x\to1}\frac{x^2-1}{x-1}=2\)</span>. De fato, para <span class="math inline">\(x\neq1\)</span>, <span class="math inline">\(f(x)=x+1\)</span>; o gráfico é a reta <span class="math inline">\(y=x+1\)</span> com um “buraco” em <span class="math inline">\((1,2)\)</span>.</p>
+<figure>
+<img src="fig/aula09_fig1.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 1.</b> À esquerda o limite existe (vale 2) embora <span class="math inline">\(f(1)\)</span> não exista. À direita <span class="math inline">\(\lim_{x\to2^-}g=3\)</span> e <span class="math inline">\(\lim_{x\to2^+}g=1\)</span>: o limite não existe.</figcaption>
+</figure>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: limite – noção intuitiva</div><div class="box-body">
+<p><span class="math inline">\(\displaystyle\lim_{x\to a}f(x)=L\)</span> significa que <span class="math inline">\(f(x)\)</span> se aproxima arbitrariamente de <span class="math inline">\(L\)</span> quando <span class="math inline">\(x\)</span> se aproxima de <span class="math inline">\(a\)</span>, <strong>com <span class="math inline">\(x\neq a\)</span></strong>. O valor <span class="math inline">\(f(a)\)</span>, se existir, <strong>não interfere</strong> no limite.</p>
 </div></div>
-<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: obtenção da função exponencial <span class="math inline">\(y=b\cdot a^x\)</span></div><div class="box-body">
-<ul>
-<li><p><strong>Por tabela</strong>: verifique se as razões <span class="math inline">\(\frac{y_{k+1}}{y_k}\)</span> são constantes; esse quociente é <span class="math inline">\(a\)</span>.</p></li>
-<li><p><strong>Por dois pontos</strong> <span class="math inline">\((x_1,y_1)\)</span> e <span class="math inline">\((x_2,y_2)\)</span>: divida as equações: <span class="math inline">\(\dfrac{y_2}{y_1}=a^{x_2-x_1}\)</span>; depois obtenha <span class="math inline">\(b\)</span>.</p></li>
-<li><p><strong>Pelo fator</strong>: aumento de <span class="math inline">\(i\%\)</span> <span class="math inline">\(\Rightarrow a=1+\frac{i}{100}\)</span>;  redução de <span class="math inline">\(i\%\)</span> <span class="math inline">\(\Rightarrow a=1-\frac{i}{100}\)</span>.</p></li>
-</ul>
+<h3 id="limites-laterais">Limites laterais</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: limites laterais</div><div class="box-body">
+<p><span class="math inline">\(\displaystyle\lim_{x\to a^-}f(x)\)</span>: <span class="math inline">\(x\)</span> se aproxima de <span class="math inline">\(a\)</span> pela <strong>esquerda</strong> (<span class="math inline">\(x&lt;a\)</span>); <span class="math inline">\(\displaystyle\lim_{x\to a^+}f(x)\)</span>: pela <strong>direita</strong> (<span class="math inline">\(x&gt;a\)</span>). <span class="math display">\[\boxed{\ \lim_{x\to a}f(x)=L\iff\lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=L\ }\]</span> Em funções definidas por partes (tarifas, comissões, descontos por quantidade), calcule os laterais separadamente no ponto onde a fórmula muda.</p>
 </div></div>
-<h3 id="função-logarítmica">Função logarítmica</h3>
-<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: função logarítmica</div><div class="box-body">
-<p>Para <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(a\neq1\)</span>, a função <span class="math inline">\(f:(0,+\infty)\to\mathbb{R}\)</span>, <span class="math inline">\(f(x)=\log_a x\)</span>, é a <strong>inversa</strong> de <span class="math inline">\(g(x)=a^x\)</span>. Ela é crescente se <span class="math inline">\(a&gt;1\)</span> e decrescente se <span class="math inline">\(0&lt;a&lt;1\)</span>; corta o eixo <span class="math inline">\(x\)</span> em <span class="math inline">\((1,0)\)</span> e tem assíntota vertical <span class="math inline">\(x=0\)</span>. As propriedades estudadas na Aula 5 permitem “isolar o expoente”: <span class="math display">\[b\cdot a^x=y\quad\Longrightarrow\quad x=\frac{\ln(y/b)}{\ln a}.\]</span></p>
+<h3 id="propriedades-e-cálculo">Propriedades e cálculo</h3>
+<div class="box box-propriedades"><div class="box-title"><span class="ico">P</span>Propriedades: dos limites</div><div class="box-body">
+<p>Se <span class="math inline">\(\lim_{x\to a}f=L\)</span> e <span class="math inline">\(\lim_{x\to a}g=M\)</span>: <span class="math display">\[\begin{gathered}
+\lim(f\pm g)=L\pm M,\qquad \lim(k f)=kL,\qquad \lim(fg)=LM,\\ \lim\frac fg=\frac LM\ (M\neq0),\qquad \lim\sqrt[n]{f}=\sqrt[n]{L}.
+\end{gathered}\]</span> <strong>Substituição direta:</strong> para polinômios, racionais (denominador <span class="math inline">\(\neq0\)</span> em <span class="math inline">\(a\)</span>), raízes, exponenciais e logaritmos, <span class="math inline">\(\lim_{x\to a}f(x)=f(a)\)</span> quando <span class="math inline">\(a\)</span> está no domínio.</p>
 </div></div>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: indeterminação <span class="math inline">\(\frac00\)</span></div><div class="box-body">
+<p>Se a substituição dá <span class="math inline">\(\frac00\)</span>, o limite <strong>pode existir</strong>; transforme a expressão: <strong>fatoração</strong> (se <span class="math inline">\(P(a)=0\)</span>, <span class="math inline">\((x-a)\)</span> é fator de <span class="math inline">\(P\)</span>; cancele-o) ou <strong>racionalização</strong> (multiplique pelo conjugado).  Se dá <span class="math inline">\(\frac k0\)</span>, com <span class="math inline">\(k\neq0\)</span>, o limite é infinito ou não existe (Aula 11).</p>
+</div></div>
+<h3 id="aplicação-taxas-de-variação-e-análise-marginal">Aplicação: taxas de variação e análise marginal</h3>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: custo, receita e lucro marginais</div><div class="box-body">
+<p>A <strong>taxa de variação média</strong> de uma função <span class="math inline">\(F\)</span> entre <span class="math inline">\(q\)</span> e <span class="math inline">\(q+h\)</span> é <span class="math inline">\(\dfrac{F(q+h)-F(q)}{h}\)</span> (inclinação da reta secante). Fazendo <span class="math inline">\(h\to0\)</span> obtemos a <strong>taxa de variação instantânea</strong>, que em Economia recebe o nome de <strong>marginal</strong> (Murolo, Cap. 6): <span class="math display">\[C_{mg}(q)=\lim_{h\to0}\frac{C(q+h)-C(q)}{h},\qquad R_{mg}(q)=\lim_{h\to0}\frac{R(q+h)-R(q)}{h},\qquad L_{mg}=R_{mg}-C_{mg}.\]</span> Interpretação: <span class="math inline">\(C_{mg}(q)\)</span> é, aproximadamente, o custo de produzir <strong>uma unidade a mais</strong> quando já se produzem <span class="math inline">\(q\)</span> unidades. Esses limites são sempre do tipo <span class="math inline">\(\frac00\)</span> e são a base do conceito de derivada (Matemática 2).</p>
+</div></div>
+<figure>
+<img src="fig/aula09_fig2.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 2.</b> Quando <span class="math inline">\(h\to0\)</span>, a secante (taxa média) tende à tangente (taxa instantânea).</figcaption>
+</figure>
 <h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
-<div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – identificando evolução exponencial</div><div class="box-body">
-<p>As vendas anuais (em mil unidades) de uma empresa foram: 1000; 1100; 1210; 1331. Mostre que a evolução é exponencial e obtenha a função.</p>
+<div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – estimando por tabela</div><div class="box-body">
+<p>Estime <span class="math inline">\(\displaystyle\lim_{x\to2}\frac{x^2+x-6}{x-2}\)</span> por tabela e confirme algebricamente.</p>
 <details class="sol"><summary>Ver solução</summary><div>
-<p>Razões: <span class="math inline">\(\frac{1100}{1000}=\frac{1210}{1100}=\frac{1331}{1210}=1{,}1\)</span> (constantes). Logo <span class="math inline">\(V(t)=1000\cdot1{,}1^t\)</span>: crescimento de 10% ao ano. (As diferenças <span class="math inline">\(100,110,121\)</span> <em>não</em> são constantes, portanto o modelo não é linear.)</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1{,}9\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1{,}99\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1{,}999\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2{,}001\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2{,}01\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2{,}1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(f(x)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4{,}9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4{,}99\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4{,}999\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5{,}001\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5{,}01\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5{,}1\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>O limite parece ser 5. Algebricamente: <span class="math inline">\(\dfrac{(x-2)(x+3)}{x-2}=x+3\to5\)</span>.</p>
 </div></details>
 </div></div>
-<div class="box box-exres" id="exres2"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 2 – depreciação de máquina</div><div class="box-body">
-<p>Uma máquina de <span class="math inline">\(\textrm{R\$}\,50.000{,}00\)</span> deprecia 12% ao ano. Obtenha seu valor após <span class="math inline">\(t\)</span> anos, o valor após 5 anos e quando ela valerá metade do valor inicial.</p>
+<div class="box box-exres" id="exres2"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 2 – leitura gráfica</div><div class="box-body">
+<p>Para <span class="math inline">\(g\)</span> da figura indicada, determine <span class="math inline">\(g(2)\)</span>, os limites laterais em <span class="math inline">\(2\)</span> e <span class="math inline">\(\lim_{x\to2}g(x)\)</span>.</p>
 <details class="sol"><summary>Ver solução</summary><div>
-<p><span class="math inline">\(V(t)=50000\cdot0{,}88^t\)</span>.  <span class="math inline">\(V(5)=50000\cdot0{,}88^5\approx\textrm{R\$}\,26.386{,}60\)</span>. Metade: <span class="math inline">\(0{,}88^t=0{,}5\Rightarrow t=\dfrac{\ln0{,}5}{\ln0{,}88}\approx5{,}42\)</span> anos.</p>
+<p><span class="math inline">\(g(2)=1\)</span>;  <span class="math inline">\(\lim_{x\to2^-}g=3\)</span>;  <span class="math inline">\(\lim_{x\to2^+}g=1\)</span>. Laterais diferentes: o limite <strong>não existe</strong>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres3"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 3 – desconto por quantidade</div><div class="box-body">
+<p>Um fornecedor cobra <span class="math inline">\(\textrm{R\$}\,10{,}00\)</span> por unidade em pedidos com menos de 100 unidades e <span class="math inline">\(\textrm{R\$}\,8{,}00\)</span> por unidade a partir de 100 unidades. Escreva o valor do pedido <span class="math inline">\(V(q)\)</span> e analise <span class="math inline">\(\lim_{q\to100}V(q)\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(V(q)=10q\)</span> se <span class="math inline">\(q&lt;100\)</span>;  <span class="math inline">\(V(q)=8q\)</span> se <span class="math inline">\(q\ge100\)</span>.  <span class="math inline">\(\lim_{q\to100^-}V=1000\)</span> e <span class="math inline">\(\lim_{q\to100^+}V=800\)</span>: o limite não existe (há um salto). Na prática, comprar 99 unidades (<span class="math inline">\(\textrm{R\$}\,990\)</span>) custa mais do que comprar 100 (<span class="math inline">\(\textrm{R\$}\,800\)</span>)!</p>
 <div class="center">
-<figure class="inline"><img src="fig/aula09_fig2.svg" alt="figura" loading="lazy"></figure>
+<figure class="inline"><img src="fig/aula09_fig3.svg" alt="figura" loading="lazy"></figure>
 </div>
 </div></details>
 </div></div>
-<div class="box box-exres" id="exres3"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 3 – exponencial por dois pontos</div><div class="box-body">
-<p>Obtenha <span class="math inline">\(y=b\cdot a^x\)</span> que passa por <span class="math inline">\((1;600)\)</span> e <span class="math inline">\((3;864)\)</span>.</p>
+<div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – substituição direta</div><div class="box-body">
+<p>Calcule: (a) <span class="math inline">\(\lim_{x\to2}(3x^2-5x+1)\)</span>;  (b) <span class="math inline">\(\lim_{x\to1}\dfrac{x+3}{x^2+1}\)</span>;  (c) <span class="math inline">\(\lim_{t\to12}1000\cdot1{,}01^t\)</span>.</p>
 <details class="sol"><summary>Ver solução</summary><div>
-<p><span class="math inline">\(\dfrac{864}{600}=\dfrac{b\,a^3}{b\,a^1}=a^2\Rightarrow a^2=1{,}44\Rightarrow a=1{,}2\)</span>.  Então <span class="math inline">\(600=b\cdot1{,}2\Rightarrow b=500\)</span>.  <span class="math inline">\(y=500\cdot1{,}2^x\)</span>.</p>
+<p>(a) <span class="math inline">\(3\)</span>. (b) <span class="math inline">\(2\)</span>. (c) <span class="math inline">\(1000\cdot1{,}01^{12}\approx1126{,}83\)</span> (o montante é contínuo no tempo).</p>
 </div></details>
 </div></div>
-<div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – juros compostos</div><div class="box-body">
-<p>Quanto rende <span class="math inline">\(\textrm{R\$}\,10.000{,}00\)</span> aplicados por 2 anos a juros compostos de 1,5% ao mês?</p>
+<div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – <span class="math inline">\(0/0\)</span> por fatoração</div><div class="box-body">
+<p>Calcule: (a) <span class="math inline">\(\displaystyle\lim_{x\to2}\frac{x^2-5x+6}{x^2-4}\)</span>;  (b) <span class="math inline">\(\displaystyle\lim_{x\to1}\frac{x^3-1}{x-1}\)</span>;  (c) <span class="math inline">\(\displaystyle\lim_{q\to10}\frac{q^2-100}{q-10}\)</span>.</p>
 <details class="sol"><summary>Ver solução</summary><div>
-<p><span class="math inline">\(M=10000\cdot1{,}015^{24}\approx\textrm{R\$}\,14.295{,}03\)</span>. Juros: <span class="math inline">\(\approx\textrm{R\$}\,4.295{,}03\)</span>. (Em juros simples seriam <span class="math inline">\(10000\cdot0{,}015\cdot24=\textrm{R\$}\,3.600{,}00\)</span>.)</p>
+<p>(a) <span class="math inline">\(\dfrac{(x-2)(x-3)}{(x-2)(x+2)}=\dfrac{x-3}{x+2}\to-\dfrac14\)</span>. (b) <span class="math inline">\(\dfrac{(x-1)(x^2+x+1)}{x-1}\to3\)</span>. (c) <span class="math inline">\(q+10\to20\)</span>.</p>
 </div></details>
 </div></div>
-<div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – ofertas de emprego</div><div class="box-body">
-<p>O número de ofertas de emprego em uma cidade no mês <span class="math inline">\(x\)</span> é <span class="math inline">\(N=1750\cdot(0{,}95)^x\)</span>. (a) Qual a variação percentual mensal? (b) Estime <span class="math inline">\(N\)</span> no mês 8. (c) Em que mês <span class="math inline">\(N\approx1103\)</span>?</p>
+<div class="box box-exres" id="exres6"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 6 – <span class="math inline">\(0/0\)</span> por racionalização</div><div class="box-body">
+<p>Calcule <span class="math inline">\(\displaystyle\lim_{x\to0}\frac{\sqrt{x+4}-2}{x}\)</span>.</p>
 <details class="sol"><summary>Ver solução</summary><div>
-<p>(a) Fator <span class="math inline">\(0{,}95\)</span>: redução de 5% ao mês.  (b) <span class="math inline">\(N(8)=1750\cdot0{,}95^8\approx1161\)</span> ofertas.<br />
-(c) <span class="math inline">\(0{,}95^x=\frac{1103}{1750}\Rightarrow x=\dfrac{\ln(1103/1750)}{\ln0{,}95}\approx9\)</span>: no mês 9.</p>
+<p><span class="math inline">\(\dfrac{\sqrt{x+4}-2}{x}\cdot\dfrac{\sqrt{x+4}+2}{\sqrt{x+4}+2}=\dfrac{x}{x(\sqrt{x+4}+2)}=\dfrac{1}{\sqrt{x+4}+2}\to\dfrac14\)</span>.</p>
 </div></details>
 </div></div>
-<div class="box box-exres" id="exres6"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 6 – tempo como função do montante</div><div class="box-body">
-<p>Para <span class="math inline">\(M=1000\cdot1{,}05^t\)</span>, expresse <span class="math inline">\(t\)</span> em função de <span class="math inline">\(M\)</span> (função inversa) e calcule em quanto tempo <span class="math inline">\(M=2000\)</span>.</p>
+<div class="box box-exres" id="exres7"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 7 – custo marginal</div><div class="box-body">
+<p>O custo de produção é <span class="math inline">\(C(q)=q^2+10q+50\)</span>. Calcule a taxa média de variação entre <span class="math inline">\(q=5\)</span> e <span class="math inline">\(q=5+h\)</span> e o custo marginal em <span class="math inline">\(q=5\)</span>.</p>
 <details class="sol"><summary>Ver solução</summary><div>
-<p><span class="math inline">\(1{,}05^t=\frac{M}{1000}\Rightarrow t=\dfrac{\ln(M/1000)}{\ln1{,}05}\)</span>. Para <span class="math inline">\(M=2000\)</span>: <span class="math inline">\(t=\frac{\ln2}{\ln1{,}05}\approx14{,}2\)</span> períodos.</p>
+<p><span class="math inline">\(C(5)=125\)</span> e <span class="math inline">\(C(5+h)=125+20h+h^2\)</span>.  <span class="math inline">\(\dfrac{C(5+h)-C(5)}{h}=\dfrac{20h+h^2}{h}=20+h\ \xrightarrow[h\to0]{}\ 20\)</span>. O custo marginal é <span class="math inline">\(\textrm{R\$}\,20{,}00\)</span>: a 6.ª unidade custa cerca de <span class="math inline">\(\textrm{R\$}\,20{,}00\)</span> (de fato, <span class="math inline">\(C(6)-C(5)=21\)</span>).</p>
 </div></details>
 </div></div>
-<div class="box box-exres" id="exres7"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 7 – domínio de logarítmicas</div><div class="box-body">
-<p>Determine o domínio de <span class="math inline">\(f(x)=\log_2(x-3)\)</span> e de <span class="math inline">\(g(x)=\ln(5-2x)\)</span> e calcule <span class="math inline">\(f(11)\)</span> e <span class="math inline">\(g(2)\)</span>.</p>
+<div class="box box-exres" id="exres8"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 8 – receita marginal – vinho, Murolo, Cap. 3</div><div class="box-body">
+<p>Para <span class="math inline">\(R(q)=-2q^2+400q\)</span>, calcule a receita marginal em <span class="math inline">\(q=50\)</span>, <span class="math inline">\(q=100\)</span> e <span class="math inline">\(q=150\)</span> e interprete.</p>
 <details class="sol"><summary>Ver solução</summary><div>
-<p><span class="math inline">\(x-3&gt;0\Rightarrow\operatorname{Dom}(f)=(3,+\infty)\)</span>;  <span class="math inline">\(5-2x&gt;0\Rightarrow\operatorname{Dom}(g)=(-\infty;\,2{,}5)\)</span>. <span class="math inline">\(f(11)=\log_28=3\)</span>  e  <span class="math inline">\(g(2)=\ln1=0\)</span>.</p>
+<p><span class="math inline">\(\dfrac{R(q+h)-R(q)}{h}=\dfrac{-2(2qh+h^2)+400h}{h}=-4q-2h+400\ \xrightarrow[h\to0]{}\ 400-4q\)</span>.  <span class="math inline">\(R_{mg}(50)=200\)</span>: vender uma garrafa a mais aumenta a receita em cerca de <span class="math inline">\(\textrm{R\$}\,200\)</span>;  <span class="math inline">\(R_{mg}(100)=0\)</span>: receita máxima (vértice!);  <span class="math inline">\(R_{mg}(150)=-200\)</span>: vender mais <em>reduz</em> a receita.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres9"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 9 – parâmetro</div><div class="box-body">
+<p>Determine <span class="math inline">\(k\)</span> para que exista <span class="math inline">\(\lim_{x\to1}f(x)\)</span>, com <span class="math inline">\(f(x)=2x+k\)</span> se <span class="math inline">\(x&lt;1\)</span> e <span class="math inline">\(f(x)=x^2+3\)</span> se <span class="math inline">\(x\ge1\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(\lim_{x\to1^-}f=2+k\)</span> e <span class="math inline">\(\lim_{x\to1^+}f=4\)</span>. Devemos ter <span class="math inline">\(2+k=4\)</span>:  <span class="math inline">\(k=2\)</span>.</p>
 </div></details>
 </div></div>
 <h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
 <ol>
-<li><p>Para cada função, diga se é crescente ou decrescente, dê o valor inicial e a variação percentual por período: (a) <span class="math inline">\(y=3\cdot2^x\)</span>;  (b) <span class="math inline">\(y=5\cdot0{,}8^x\)</span>;  (c) <span class="math inline">\(y=100\cdot1{,}07^x\)</span>;  (d) <span class="math inline">\(y=2\cdot\left(\frac13\right)^x\)</span>;  (e) <span class="math inline">\(y=e^{-0{,}2x}\)</span>.</p></li>
-<li><p>Verifique se cada tabela tem evolução exponencial e, em caso afirmativo, obtenha a função (<span class="math inline">\(t=0,1,2,3\)</span>): (a) <span class="math inline">\(200;\ 240;\ 288;\ 345{,}6\)</span>; (b) <span class="math inline">\(5000;\ 4500;\ 4050;\ 3645\)</span>; (c) <span class="math inline">\(10;\ 15;\ 20;\ 25\)</span>.</p></li>
-<li><p>Uma cidade tem 50.000 habitantes e cresce 2,5% ao ano. (a) Obtenha <span class="math inline">\(P(t)\)</span>. (b) Estime a população em 10 anos. (c) Em quanto tempo chegará a 80.000 habitantes?</p></li>
-<li><p>Um carro de <span class="math inline">\(\textrm{R\$}\,60.000{,}00\)</span> se deprecia 15% ao ano. (a) Obtenha <span class="math inline">\(V(t)\)</span> e <span class="math inline">\(V(4)\)</span>. (b) A partir de quando valerá menos de <span class="math inline">\(\textrm{R\$}\,20.000{,}00\)</span>? (c) Esboce o gráfico.</p></li>
-<li><p>Obtenha a função <span class="math inline">\(y=b\cdot a^x\)</span> que passa por: (a) <span class="math inline">\((0;400)\)</span> e <span class="math inline">\((2;576)\)</span>; (b) <span class="math inline">\((2;45)\)</span> e <span class="math inline">\((4;405)\)</span>.</p></li>
-<li><p>Uma aplicação de <span class="math inline">\(\textrm{R\$}\,20.000{,}00\)</span> rende 0,8% ao mês (juros compostos). (a) Qual o montante após 3 anos? (b) Em quanto tempo o montante chega a <span class="math inline">\(\textrm{R\$}\,30.000{,}00\)</span>?</p></li>
-<li><p>Compare: <span class="math inline">\(\textrm{R\$}\,1.000{,}00\)</span> aplicados por 5 anos a 10% ao ano com (a) capitalização composta anual, <span class="math inline">\(M=1000\cdot1{,}1^t\)</span>, e (b) capitalização contínua, <span class="math inline">\(M=1000\,e^{0{,}1t}\)</span>.</p></li>
-<li><p>Determine o domínio e esboce o gráfico: (a) <span class="math inline">\(f(x)=\log_2 x\)</span> (use <span class="math inline">\(x=\frac14,\frac12,1,2,4,8\)</span>);  (b) <span class="math inline">\(g(x)=\log_{1/2}x\)</span>;  (c) <span class="math inline">\(h(x)=\ln(x+1)\)</span> (apenas o domínio).</p></li>
-<li><p>Uma empresa tem lucro de <span class="math inline">\(\textrm{R\$}\,200\)</span> mil, crescendo 8% ao ano; outra tem lucro de <span class="math inline">\(\textrm{R\$}\,300\)</span> mil, crescendo 3% ao ano. Em quanto tempo os lucros se igualam?</p></li>
-<li><p>(Linear <span class="math inline">\(\times\)</span> exponencial) Um produto custa hoje <span class="math inline">\(\textrm{R\$}\,100{,}00\)</span>. Compare o preço daqui a 10 meses se ele (a) aumentar <span class="math inline">\(\textrm{R\$}\,2{,}00\)</span> por mês; (b) aumentar 2% ao mês.</p></li>
+<li><p>Complete a tabela e estime <span class="math inline">\(\displaystyle\lim_{x\to3}\frac{x^2-2x-3}{x-3}\)</span>; depois confirme algebricamente.</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2{,}9\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2{,}99\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2{,}999\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(3{,}001\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(3{,}01\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(3{,}1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(f(x)\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div></li>
+<li><p>Observe o gráfico e determine, se existirem: (a) <span class="math inline">\(f(-1)\)</span> e <span class="math inline">\(\lim_{x\to-1}f(x)\)</span>;  (b) <span class="math inline">\(f(1)\)</span>, os laterais em <span class="math inline">\(1\)</span> e <span class="math inline">\(\lim_{x\to1}f(x)\)</span>;  (c) <span class="math inline">\(f(3)\)</span> e <span class="math inline">\(\lim_{x\to3}f(x)\)</span>.</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula09_fig4.svg" alt="figura" loading="lazy"></figure>
+</div></li>
+<li><p>Calcule por substituição direta: (a) <span class="math inline">\(\lim\limits_{x\to-1}(x^3+2x-1)\)</span>;  (b) <span class="math inline">\(\lim\limits_{x\to4}\sqrt{2x+1}\)</span>;  (c) <span class="math inline">\(\lim\limits_{x\to2}\ln(x-1)\)</span>;  (d) <span class="math inline">\(\lim\limits_{p\to5}(100-4p)p\)</span>.</p></li>
+<li><p>Calcule (indeterminação <span class="math inline">\(\frac00\)</span>):</p>
+<ol>
+<li><p><span class="math inline">\(\lim\limits_{x\to5}\dfrac{x^2-25}{x-5}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to-3}\dfrac{x^2+x-6}{x+3}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to1}\dfrac{x^2-3x+2}{x^2-1}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to2}\dfrac{x^3-8}{x-2}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to4}\dfrac{x-4}{\sqrt x-2}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to0}\dfrac{\sqrt{1+x}-1}{x}\)</span></p></li>
+</ol></li>
+<li><p>Calcule os laterais e decida se o limite existe: (a) <span class="math inline">\(f(x)=x^2-1\)</span> se <span class="math inline">\(x&lt;2\)</span> e <span class="math inline">\(2x-1\)</span> se <span class="math inline">\(x\ge2\)</span>, em <span class="math inline">\(x=2\)</span>;  (b) <span class="math inline">\(g(x)=3x\)</span> se <span class="math inline">\(x\le1\)</span> e <span class="math inline">\(x+4\)</span> se <span class="math inline">\(x&gt;1\)</span>, em <span class="math inline">\(x=1\)</span>;  (c) <span class="math inline">\(h(x)=\frac{|x|}{x}\)</span> em <span class="math inline">\(x=0\)</span>.</p></li>
+<li><p>Determine <span class="math inline">\(k\)</span> para que exista <span class="math inline">\(\lim_{x\to2}f(x)\)</span>, sendo <span class="math inline">\(f(x)=kx+1\)</span> se <span class="math inline">\(x&lt;2\)</span> e <span class="math inline">\(f(x)=x^2-k\)</span> se <span class="math inline">\(x\ge2\)</span>.</p></li>
+<li><p>Um vendedor recebe comissão de 3% sobre vendas de até <span class="math inline">\(\textrm{R\$}\,20.000{,}00\)</span> e de 5% sobre o valor total das vendas quando estas <em>superam</em> <span class="math inline">\(\textrm{R\$}\,20.000{,}00\)</span>. Escreva a comissão <span class="math inline">\(K(v)\)</span> e calcule os limites laterais em <span class="math inline">\(v=20.000\)</span>. O que isso significa para o vendedor?</p></li>
+<li><p>O custo de produção é <span class="math inline">\(C(q)=0{,}5q^2+10q+100\)</span>. (a) Calcule a taxa média de variação entre <span class="math inline">\(q=10\)</span> e <span class="math inline">\(q=10+h\)</span>. (b) Calcule o custo marginal em <span class="math inline">\(q=10\)</span>. (c) Compare com <span class="math inline">\(C(11)-C(10)\)</span>.</p></li>
+<li><p>Uma empresa tem <span class="math inline">\(R(q)=-q^2+60q\)</span> e <span class="math inline">\(C(q)=10q+400\)</span>. (a) Mostre que a receita marginal é <span class="math inline">\(R_{mg}(q)=60-2q\)</span>. (b) Calcule <span class="math inline">\(R_{mg}(20)\)</span> e <span class="math inline">\(R_{mg}(40)\)</span> e interprete. (c) Obtenha o lucro marginal <span class="math inline">\(L_{mg}(q)\)</span> e o valor de <span class="math inline">\(q\)</span> em que <span class="math inline">\(L_{mg}=0\)</span>. Compare com o vértice do lucro.</p></li>
+<li><p>A demanda de um produto é <span class="math inline">\(q=100-4p\)</span>. Calcule a taxa média de variação da demanda quando o preço passa de <span class="math inline">\(p\)</span> para <span class="math inline">\(p+h\)</span> e o seu limite quando <span class="math inline">\(h\to0\)</span>. Interprete o sinal.</p></li>
+</ol>
+<h2 id="sec4"><span class="num">4</span>Exercícios complementares</h2>
+<ol start="11">
+<li><p>Calcule: (a) <span class="math inline">\(\displaystyle\lim_{x\to-2}\frac{x^2+5x+6}{x^2-4}\)</span>;  (b) <span class="math inline">\(\displaystyle\lim_{x\to1}\frac{\sqrt x-1}{x-1}\)</span>;  (c) <span class="math inline">\(\displaystyle\lim_{h\to0}\frac{(1+h)^3-1}{h}\)</span>.</p></li>
+<li><p>Calcule os laterais e decida se o limite existe: (a) <span class="math inline">\(f(x)=2x+1\)</span> (<span class="math inline">\(x&lt;3\)</span>) e <span class="math inline">\(x^2-2\)</span> (<span class="math inline">\(x\ge3\)</span>), em <span class="math inline">\(x=3\)</span>;  (b) <span class="math inline">\(g(x)=\dfrac{x^2-1}{|x-1|}\)</span> em <span class="math inline">\(x=1\)</span>.</p></li>
+<li><p>O custo de produção é <span class="math inline">\(C(q)=3q^2+2q+500\)</span>. Calcule o custo marginal em <span class="math inline">\(q=20\)</span> pela definição <span class="math inline">\(\lim_{h\to0}\frac{C(20+h)-C(20)}{h}\)</span> e compare com <span class="math inline">\(C(21)-C(20)\)</span>.</p></li>
+<li><p>Para <span class="math inline">\(R(q)=-q^2+80q\)</span>, calcule a receita marginal em <span class="math inline">\(q=30\)</span> e em <span class="math inline">\(q=50\)</span> e interprete.</p></li>
+<li><p>Determine <span class="math inline">\(k\)</span> para que exista <span class="math inline">\(\lim_{x\to1}f(x)\)</span>, sendo <span class="math inline">\(f(x)=x^2+k\)</span> se <span class="math inline">\(x&lt;1\)</span> e <span class="math inline">\(f(x)=3x-k\)</span> se <span class="math inline">\(x\ge1\)</span>.</p></li>
 </ol>
 <h3 id="casa">Para estudar em casa</h3>
 <ul>
-<li><p>Murolo e Bonetto, Cap. 4: exercícios da seção (p. 84 em diante) e problemas (pp. 90–94).</p></li>
-<li><p>Rever a Aula 5 (propriedades dos logaritmos).</p></li>
+<li><p>Murolo e Bonetto, Cap. 5, “A Lei de Pareto, Assíntotas e Limites” (pp. 109–114).</p></li>
+<li><p>Murolo e Bonetto, Cap. 6, “Taxa de Variação Média” e “Taxa de Variação Instantânea” (pp. 152–158).</p></li>
+<li><p>Apostila de A. A. Silva (UFPB), Seções 5.1 e 5.2 – exercícios.</p></li>
 </ul>
 <h2 id="respostas"><span class="num">✓</span>Respostas dos exercícios propostos</h2><details class="resp"><summary>Mostrar respostas (tente resolver antes!)</summary>
 <ol>
-<li><p>(a) crescente, <span class="math inline">\(3\)</span>, <span class="math inline">\(+100\%\)</span>; (b) decrescente, <span class="math inline">\(5\)</span>, <span class="math inline">\(-20\%\)</span>; (c) crescente, <span class="math inline">\(100\)</span>, <span class="math inline">\(+7\%\)</span>; (d) decrescente, <span class="math inline">\(2\)</span>, <span class="math inline">\(\approx-66{,}7\%\)</span>; (e) decrescente, <span class="math inline">\(1\)</span>, fator <span class="math inline">\(e^{-0{,}2}\approx0{,}819\)</span>: <span class="math inline">\(\approx-18{,}1\%\)</span>.</p></li>
-<li><p>(a) <span class="math inline">\(y=200\cdot1{,}2^t\)</span>;  (b) <span class="math inline">\(y=5000\cdot0{,}9^t\)</span>;  (c) não (diferenças constantes: é linear, <span class="math inline">\(y=10+5t\)</span>).</p></li>
-<li><p>(a) <span class="math inline">\(P=50000\cdot1{,}025^t\)</span>;  (b) <span class="math inline">\(\approx64.004\)</span>;  (c) <span class="math inline">\(t=\frac{\ln1{,}6}{\ln1{,}025}\approx19\)</span> anos.</p></li>
-<li><p>(a) <span class="math inline">\(V=60000\cdot0{,}85^t\)</span>; <span class="math inline">\(V(4)\approx\textrm{R\$}\,31.320{,}38\)</span>;  (b) <span class="math inline">\(t&gt;\frac{\ln(1/3)}{\ln0{,}85}\approx6{,}76\)</span>: a partir do 7.º ano.</p></li>
-<li><p>(a) <span class="math inline">\(y=400\cdot1{,}2^x\)</span>;  (b) <span class="math inline">\(a=3\)</span>, <span class="math inline">\(b=5\)</span>: <span class="math inline">\(y=5\cdot3^x\)</span>.</p></li>
-<li><p>(a) <span class="math inline">\(20000\cdot1{,}008^{36}\approx\textrm{R\$}\,26.644{,}60\)</span>;  (b) <span class="math inline">\(t=\frac{\ln1{,}5}{\ln1{,}008}\approx50{,}9\)</span>: 51 meses.</p></li>
-<li><p>(a) <span class="math inline">\(\textrm{R\$}\,1.610{,}51\)</span>;  (b) <span class="math inline">\(\textrm{R\$}\,1.648{,}72\)</span>.</p></li>
-<li><p>(a) <span class="math inline">\(\operatorname{Dom}=(0,+\infty)\)</span>; valores <span class="math inline">\(-2,-1,0,1,2,3\)</span>; (b) <span class="math inline">\(\operatorname{Dom}=(0,+\infty)\)</span>, decrescente (valores opostos aos de (a)); (c) <span class="math inline">\(\operatorname{Dom}=(-1,+\infty)\)</span>.</p></li>
-<li><p><span class="math inline">\(200\cdot1{,}08^t=300\cdot1{,}03^t\Rightarrow t=\dfrac{\ln1{,}5}{\ln(1{,}08/1{,}03)}\approx8{,}6\)</span> anos.</p></li>
-<li><p>(a) <span class="math inline">\(\textrm{R\$}\,120{,}00\)</span>;  (b) <span class="math inline">\(100\cdot1{,}02^{10}\approx\textrm{R\$}\,121{,}90\)</span>.</p></li>
+<li><p><span class="math inline">\(f(x)=x+1\)</span> (<span class="math inline">\(x\neq3\)</span>): <span class="math inline">\(3{,}9;\ 3{,}99;\ 3{,}999;\ 4{,}001;\ 4{,}01;\ 4{,}1\)</span>. Limite <span class="math inline">\(4\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(f(-1)=3\)</span>, limite <span class="math inline">\(1\)</span>;  (b) <span class="math inline">\(f(1)=3\)</span>, laterais <span class="math inline">\(1\)</span> e <span class="math inline">\(3\)</span>, limite não existe;  (c) <span class="math inline">\(f(3)\)</span> não existe, limite <span class="math inline">\(3\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(-4\)</span>; (b) <span class="math inline">\(3\)</span>; (c) <span class="math inline">\(0\)</span>; (d) <span class="math inline">\(400\)</span> (a receita para <span class="math inline">\(p=\textrm{R\$}\,5\)</span>).</p></li>
+<li><p>(a) <span class="math inline">\(10\)</span>; (b) <span class="math inline">\(-5\)</span>; (c) <span class="math inline">\(-\frac12\)</span>; (d) <span class="math inline">\(12\)</span>; (e) <span class="math inline">\(4\)</span>; (f) <span class="math inline">\(\frac12\)</span>.</p></li>
+<li><p>(a) laterais <span class="math inline">\(3\)</span> e <span class="math inline">\(3\)</span>: limite <span class="math inline">\(3\)</span>;  (b) <span class="math inline">\(3\)</span> e <span class="math inline">\(5\)</span>: não existe;  (c) <span class="math inline">\(-1\)</span> e <span class="math inline">\(1\)</span>: não existe.</p></li>
+<li><p><span class="math inline">\(2k+1=4-k\Rightarrow k=1\)</span>.</p></li>
+<li><p><span class="math inline">\(K(v)=0{,}03v\)</span> (<span class="math inline">\(v\le20000\)</span>) e <span class="math inline">\(K(v)=0{,}05v\)</span> (<span class="math inline">\(v&gt;20000\)</span>). Laterais: <span class="math inline">\(600\)</span> e <span class="math inline">\(1000\)</span>; o limite não existe: ultrapassar <span class="math inline">\(\textrm{R\$}\,20.000\)</span> por um centavo aumenta a comissão em <span class="math inline">\(\textrm{R\$}\,400\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(20+0{,}5h\)</span>;  (b) <span class="math inline">\(\textrm{R\$}\,20{,}00\)</span>;  (c) <span class="math inline">\(\textrm{R\$}\,20{,}50\)</span>.</p></li>
+<li><p>(b) <span class="math inline">\(R_{mg}(20)=20\)</span> (receita ainda cresce); <span class="math inline">\(R_{mg}(40)=-20\)</span> (receita decresce);  (c) <span class="math inline">\(L_{mg}=60-2q-10=50-2q\)</span>; zero em <span class="math inline">\(q=25\)</span>, que é o vértice de <span class="math inline">\(L=-q^2+50q-400\)</span> (lucro máximo).</p></li>
+<li><p><span class="math inline">\(\frac{q(p+h)-q(p)}{h}=-4\)</span>, limite <span class="math inline">\(-4\)</span>: a cada real de aumento no preço, a demanda cai 4 unidades.</p></li>
+<li><p>(a) <span class="math inline">\(-\frac14\)</span>;  (b) <span class="math inline">\(\frac12\)</span>;  (c) <span class="math inline">\(3\)</span>.</p></li>
+<li><p>(a) laterais <span class="math inline">\(7\)</span> e <span class="math inline">\(7\)</span>: limite <span class="math inline">\(7\)</span>;  (b) laterais <span class="math inline">\(-2\)</span> e <span class="math inline">\(2\)</span>: não existe.</p></li>
+<li><p><span class="math inline">\(\frac{3(40h+h^2)+2h}{h}=122+3h\to\textrm{R\$}\,122{,}00\)</span>;  <span class="math inline">\(C(21)-C(20)=\textrm{R\$}\,125{,}00\)</span>.</p></li>
+<li><p><span class="math inline">\(R_{mg}=80-2q\)</span>: <span class="math inline">\(R_{mg}(30)=20\)</span> (receita cresce) e <span class="math inline">\(R_{mg}(50)=-20\)</span> (receita decresce).</p></li>
+<li><p><span class="math inline">\(1+k=3-k\Rightarrow k=1\)</span>.</p></li>
 </ol>
 
 </details>
-    <div class="nav-aulas"><a href="aula08.html"><small>← Aula anterior</small>Aula 8: Função Quadrática e Funções Polinomiais</a><a class="prox" href="aula10.html"><small>Próxima aula →</small>Aula 10: Limites I: Conceito Intuitivo e Limite em um Ponto</a></div>
+    <div class="nav-aulas"><a href="aula08.html"><small>← Aula anterior</small>Aula 8: Funções Exponencial e Logarítmica</a><a class="prox" href="aula10.html"><small>Próxima aula →</small>Aula 10: Limites II: Continuidade e Funções por Partes em Aplicações</a></div>
   </main>
 </div>
 <footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>

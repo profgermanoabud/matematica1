@@ -1,76 +1,84 @@
-/* Aula 12 – Limites infinitos e no infinito */
+/* Aula 12 – Matrizes e determinantes */
 (function () {
   const C = Lab.cor, f = Lab.fmt, tx = Lab.tx;
-  /* LAB 1 – custo médio no longo prazo (zoom-out) */
+  const mult = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+  const DIMS = { '22': [2, 2, 2], '23': [2, 3, 2], '33': [3, 3, 3], '231': [2, 3, 1], '32': [3, 2, 3] };
+  const rnd = (m, n) => Array.from({ length: m }, () => Array.from({ length: n }, () => Lab.rand(-4, 6)));
+  /* LAB 1 – produto animado */
   Lab.make({
-    title: 'Custo médio no curto e no longo prazo (a câmera se afasta: q → +∞)', height: 370, duration: 3000,
-    intro: 'Com \\(C(q)=\\alpha q^2+c_vq+C_F\\), temos \\(C_{me}=\\alpha q+c_v+\\frac{C_F}{q}\\). Com \\(\\alpha=0\\) o custo médio tende a \\(c_v\\) (assíntota horizontal); com \\(\\alpha>0\\) ele volta a crescer. A animação aumenta a janela até \\(q\\) muito grande.',
-    params: [{ k: 'cv', label: 'custo variável c_v', min: 1, max: 50, step: 1, value: 5 }, { k: 'CF', label: 'custo fixo C_F', min: 100, max: 50000, step: 100, value: 2000 },
-      { k: 'al', label: 'α (deseconomia de escala)', min: 0, max: 1, step: 0.01, value: 0 }, { k: 'Q', label: 'janela final (q máx.)', min: 100, max: 20000, step: 100, value: 4000 }],
-    presets: [{ label: 'Ex. resolvido 4 (5q + 2000)', values: { cv: 5, CF: 2000, al: 0, Q: 4000 } }, { label: 'Ex. resolvido 4 (q² + 20q + 900)', values: { cv: 20, CF: 900, al: 1, Q: 150 } }, { label: 'Proposto 4 (4q + 3600)', values: { cv: 4, CF: 3600, al: 0, Q: 10000 } }, { label: 'Lista 2 (12q + 48000)', values: { cv: 12, CF: 48000, al: 0, Q: 20000 } }],
-    view: p => ({ xmin: 0, xmax: p.Q, ymin: 0, ymax: p.cv * 4 + 10 }),
-    draw(P, p, t) { const xm = 20 + (p.Q - 20) * t; P.view({ xmin: 0, xmax: xm, ymin: 0, ymax: Math.max(p.cv * 4, p.al ? 2 * Math.sqrt(p.al * p.CF) + p.cv : 0) * 1.3 + 5 });
-      const F = q => p.al * q + p.cv + p.CF / q; P.axes({ xlabel: 'q', ylabel: 'C_me', fx: x => f(x, 0) }); P.hline(p.cv, { color: C.laranja, w: 2 }); P.label(xm * 0.98, p.cv, 'y = c_v = ' + f(p.cv), { align: 'right', dx: 0, dy: 14, color: C.laranja });
-      P.fn(F, { a: xm / 2000, color: C.navy, n: 1500 }); const q = xm * 0.9; P.pt(q, F(q), { color: C.roxo, label: 'C_me(' + f(q, 0) + ') = ' + f(F(q), 3) }); },
-    info(p) { return `\\(C_{me}(q)=${p.al ? tx(p.al) + 'q+' : ''}${tx(p.cv)}+\\dfrac{${tx(p.CF)}}{q}\\)<br>\\(\\lim_{q\\to0^+}C_{me}=+\\infty\\) (custo fixo mal diluído) · \\(\\lim_{q\\to+\\infty}C_{me}=${p.al ? '+\\infty' : tx(p.cv)}\\)` + (p.al ? ` · mínimo em \\(q=\\sqrt{C_F/\\alpha}\\approx${tx(Math.sqrt(p.CF / p.al), 2)}\\)` : ' (o custo médio nunca fica abaixo do custo variável).'); },
-    desafio(p) { const q = Lab.rand(1, 10) * 1000; return { q: `Quanto vale \\(C_{me}(${q})\\)?`, ans: p.al * q + p.cv + p.CF / q }; }
+    title: 'Produto de matrizes: linha × coluna, passo a passo', crosshair: false, duration: 6000,
+    intro: 'Edite os elementos de \\(A\\) e \\(B\\). A animação percorre cada elemento \\(c_{ij}\\) de \\(AB\\): destaca a <b>linha \\(i\\)</b> de \\(A\\) (amarelo) e a <b>coluna \\(j\\)</b> de \\(B\\) (roxo) e mostra a conta.',
+    params: [{ type: 'select', k: 'dims', label: 'Tipos de A e B', options: [['22', 'A 2×2 · B 2×2'], ['23', 'A 2×3 · B 3×2'], ['231', 'A 2×3 · B 3×1'], ['32', 'A 3×2 · B 2×3'], ['33', 'A 3×3 · B 3×3']], value: '22' },
+      { type: 'text', k: 'A', label: 'A (linhas separadas por ;)', value: '1,2;3,4' }, { type: 'text', k: 'B', label: 'B', value: '0,-1;2,5' }],
+    presets: [{ label: 'Ex. resolvido 3 (AB)', values: { dims: '22', A: '1,2;3,4', B: '0,-1;2,5' } }, { label: 'Ex. resolvido 3 (BA)', values: { dims: '22', A: '0,-1;2,5', B: '1,2;3,4' } },
+      { label: 'Ex. resolvido 4 (receita)', values: { dims: '231', A: '10,20,15;8,25,10', B: '50;30;40' } }, { label: 'Lista 1/2015 (AB)', values: { dims: '33', A: '2,3,5;4,6,1;3,3,7', B: '-1,3,-4;9,-5,2;-2,5,4' } }],
+    random: p => { const [m, n, q] = DIMS[p.dims]; return { A: Lab.strM(rnd(m, n)), B: Lab.strM(rnd(n, q)) }; },
+    html(area, p, t) {
+      const [m, n, q] = DIMS[p.dims]; let A = Lab.parseM(p.A), B = Lab.parseM(p.B);
+      const ok = A.length === m && A.every(r => r.length === n) && B.length === n && B.every(r => r.length === q);
+      if (!ok) { A = rnd(m, n); B = rnd(n, q); p.A = Lab.strM(A); p.B = Lab.strM(B); }
+      if (area._key !== p.A + '|' + p.B + '|' + p.dims) { area._key = p.A + '|' + p.B + '|' + p.dims; area.innerHTML = '';
+        const lin = Lab.el('div', { class: 'mat-wrap' }); area.appendChild(lin);
+        area._ca = Lab.gradeMatriz(lin, A, M => { p.A = Lab.strM(M); area._key = p.A + '|' + p.B + '|' + p.dims; atual(1); }, 'A');
+        lin.appendChild(Lab.el('span', { class: 'br' }, '·'));
+        area._cb = Lab.gradeMatriz(lin, B, M => { p.B = Lab.strM(M); area._key = p.A + '|' + p.B + '|' + p.dims; atual(1); }, 'B');
+        lin.appendChild(Lab.el('span', { class: 'br' }, '='));
+        const res = Lab.el('div', { class: 'mat-wrap' }); lin.appendChild(res); area._res = res; area._conta = Lab.el('div', { style: 'margin-top:10px;font-size:1.05rem' }); area.appendChild(area._conta); }
+      const atual = tt => { const A2 = Lab.parseM(p.A), B2 = Lab.parseM(p.B), P = mult(A2, B2); const tot = m * q; const k = Math.min(tot - 1, Math.floor(tt * tot)); const i = Math.floor(k / q), j = k % q;
+        area._ca.forEach((r, a) => r.forEach((c, b) => c.classList.toggle('celula-dest', a === i && tt < 1)));
+        area._cb.forEach((r, a) => r.forEach((c, b) => c.classList.toggle('celula-dest2', b === j && tt < 1)));
+        let h = '<span class="br">[</span><div class="mat-input" style="grid-template-columns:repeat(' + q + ',auto)">';
+        P.forEach((r, a) => r.forEach((v, b) => { const idx = a * q + b; h += `<input readonly value="${idx <= k || tt >= 1 ? f(v) : ''}" class="${idx === k && tt < 1 ? 'celula-dest' : ''}">`; }));
+        area._res.innerHTML = h + '</div><span class="br">]</span>';
+        const termos = A2[i].map((v, s) => `${v}\\cdot${B2[s][j] < 0 ? '(' + B2[s][j] + ')' : B2[s][j]}`).join('+');
+        area._conta.innerHTML = tt < 1 ? `\\(c_{${i + 1}${j + 1}}=${termos}=${f(P[i][j])}\\)` : `\\(AB\\) é ${m}×${q}: ` + `\\(${Lab.mtex(P)}\\)`; Lab.render(area._conta); };
+      atual(t);
+    },
+    info(p) { const [m, n, q] = DIMS[p.dims]; return `\\(A_{${m}\\times${n}}\\cdot B_{${n}\\times${q}}=C_{${m}\\times${q}}\\): o número de <b>colunas de A</b> deve ser igual ao de <b>linhas de B</b>. ` + (m === n && n === q ? 'Experimente trocar A e B: em geral \\(AB\\neq BA\\).' : (q !== m ? ' Aqui \\(BA\\) nem existe!' : '')); },
+    desafio(p) { const A = Lab.parseM(p.A), B = Lab.parseM(p.B); const P = mult(A, B); const i = Lab.rand(0, P.length - 1), j = Lab.rand(0, P[0].length - 1); return { q: `Calcule o elemento \\(c_{${i + 1}${j + 1}}\\) de \\(AB\\).`, ans: P[i][j] }; }
   });
 
-  /* LAB 2 – assíntotas de uma racional */
+  /* LAB 2 – determinante (Sarrus animado) */
   Lab.make({
-    title: 'Assíntotas de f(x) = (ax + b)/(cx + d)', height: 370, duration: 2200,
-    intro: 'Assíntota vertical onde o denominador zera (\\(x=-d/c\\)); assíntota horizontal \\(y=a/c\\) (razão dos coeficientes líderes). Os pontos se afastam pelas quatro “pontas” do gráfico.',
-    params: [{ k: 'a', label: 'a', min: -6, max: 6, step: 0.5, value: 2 }, { k: 'b', label: 'b', min: -10, max: 10, step: 0.5, value: 1 }, { k: 'c', label: 'c', min: -3, max: 3, step: 0.5, value: 1 }, { k: 'd', label: 'd', min: -10, max: 10, step: 0.5, value: -3 }],
-    presets: [{ label: 'Ex. resolvido 3: (2x + 1)/(x − 3)', values: { a: 2, b: 1, c: 1, d: -3 } }, { label: 'Proposto 3a: (3x − 2)/(x + 1)', values: { a: 3, b: -2, c: 1, d: 1 } }, { label: 'Lista 2: (4x − 1)/(2x + 6)', values: { a: 4, b: -1, c: 2, d: 6 } }],
-    view: p => { const xv = p.c ? -p.d / p.c : 0, yh = p.c ? p.a / p.c : 0; return { xmin: xv - 10, xmax: xv + 10, ymin: yh - 10, ymax: yh + 10 }; },
-    draw(P, p, t) { if (!p.c) { P.axes(); P.text(P.W / 2, 20, 'c = 0: a função é afim (sem assíntotas).', { align: 'center', color: C.vermelho }); P.fn(x => (p.a * x + p.b) / p.d); return; }
-      const F = x => (p.a * x + p.b) / (p.c * x + p.d), xv = -p.d / p.c, yh = p.a / p.c; P.axes(); P.vline(xv, { color: C.laranja, w: 2 }); P.hline(yh, { color: C.laranja, w: 2 });
-      P.fn(F, { b: xv - 1e-6, color: C.navy, n: 800 }); P.fn(F, { a: xv + 1e-6, color: C.navy, n: 800 });
-      const e = 0.05 + 8 * (1 - t) + 0.0; const far = xv + 9.5 * t + 0.3; [[xv - 9.5 * t - 0.3, C.azul], [far, C.verde], [xv - 0.02 - e * 0.1, C.vermelho], [xv + 0.02 + e * 0.1, C.vermelho]].forEach(([x, cor]) => P.pt(x, F(x), { color: cor, r: 5 }));
-      P.label(xv, P.v.ymax - 0.5, 'x = ' + f(xv, 2), { color: C.laranja }); P.label(P.v.xmin + 0.3, yh, 'y = ' + f(yh, 2), { color: C.laranja, dy: -12 }); },
-    info(p) { if (!p.c) return '—'; const xv = -p.d / p.c, yh = p.a / p.c; const num = p.a * xv + p.b;
-      if (Math.abs(num) < 1e-9) return `O numerador também zera em \\(x=${tx(xv)}\\): a função é constante \\(=${tx(yh)}\\) (com um “buraco”), sem assíntota vertical.`;
-      return `\\(\\lim_{x\\to${tx(xv)}^{\\pm}}f(x)=\\dfrac{${tx(num)}}{0^{\\pm}}=\\pm\\infty\\) ⇒ assíntota vertical \\(x=${tx(xv, 3)}\\)<br>\\(\\lim_{x\\to\\pm\\infty}f(x)=\\dfrac{${tx(p.a)}}{${tx(p.c)}}=${tx(yh, 3)}\\) ⇒ assíntota horizontal \\(y=${tx(yh, 3)}\\)`; },
-    desafio(p) { return p.c ? { q: 'Quanto vale \\(f(1000)\\)? (compare com a assíntota horizontal)', ans: (1000 * p.a + p.b) / (1000 * p.c + p.d), tol: 0.001 } : { q: 'f(0)?', ans: p.b / p.d }; }
+    title: 'Determinante 3×3 pela regra de Sarrus, diagonal por diagonal', raw: true, crosshair: false, height: 300, duration: 6000,
+    intro: 'Repetimos as duas primeiras colunas à direita. Somamos os produtos das três diagonais “descendo” (azul) e subtraímos os das três “subindo” (laranja).',
+    params: [{ type: 'text', k: 'M', label: 'Matriz 3×3 (linhas separadas por ;)', value: '1,2,3;0,1,4;5,6,0' }],
+    presets: [{ label: 'Ex. resolvido 5', values: { M: '1,2,3;0,1,4;5,6,0' } }, { label: 'Proposto 8b', values: { M: '1,0,2;3,1,-1;2,4,1' } }, { label: 'Linhas proporcionais', values: { M: '2,1,3;4,2,6;1,0,5' } }, { label: 'Triangular', values: { M: '3,1,7;0,-2,5;0,0,4' } }],
+    random: () => ({ M: Lab.strM(rnd(3, 3)) }),
+    draw(P, p, t) {
+      let M = Lab.parseM(p.M); if (M.length !== 3 || M.some(r => r.length !== 3)) { P.text(20, 20, 'Digite 3 linhas com 3 números cada.', { color: C.vermelho }); return; }
+      const g = P.ctx; const cw = Math.min(64, P.W / 11), ch = 46, x0 = 30, y0 = 40; const ext = M.map(r => r.concat(r.slice(0, 2)));
+      ext.forEach((r, i) => r.forEach((v, j) => P.text(x0 + j * cw + cw / 2, y0 + i * ch + ch / 2, f(v), { align: 'center', base: 'middle', font: '700 19px Inter', color: j > 2 ? C.cinza : '#1E2235' })));
+      g.strokeStyle = '#333'; g.lineWidth = 2; [x0, x0 + 3 * cw].forEach(x => { g.beginPath(); g.moveTo(x, y0 - 4); g.lineTo(x, y0 + 3 * ch + 4); g.stroke(); });
+      const termos = []; for (let d = 0; d < 3; d++) termos.push({ s: 1, c: [[0, d], [1, d + 1], [2, d + 2]] }); for (let d = 0; d < 3; d++) termos.push({ s: -1, c: [[0, d + 2], [1, d + 1], [2, d]] });
+      const k = Math.min(6, Math.floor(t * 6.99)); let soma = 0; let txt = [];
+      termos.forEach((T, idx) => { if (idx > k) return; const prod = T.c.reduce((s, [i, j]) => s * ext[i][j], 1); soma += T.s * prod; txt.push((T.s > 0 ? '+' : '−') + '(' + T.c.map(([i, j]) => ext[i][j]).join('·') + ')');
+        g.save(); g.globalAlpha = idx === k && t < 1 ? 0.9 : 0.35; g.strokeStyle = T.s > 0 ? C.azul : C.laranja; g.lineWidth = idx === k && t < 1 ? 6 : 3; g.lineCap = 'round'; g.beginPath();
+        T.c.forEach(([i, j], z) => { const X = x0 + j * cw + cw / 2, Y = y0 + i * ch + ch / 2; z ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.stroke(); g.restore(); });
+      const xt = x0 + 5 * cw + 30; P.text(xt, y0, 'det =', { font: '700 17px Inter', color: C.roxo });
+      for (let r = 0; r < Math.ceil(txt.length / 3); r++) P.text(xt, y0 + 28 + r * 26, txt.slice(r * 3, r * 3 + 3).join('  '), { font: '600 15px Inter' });
+      P.text(xt, y0 + 100, '= ' + f(soma), { font: '800 24px Inter', color: t >= 1 ? C.verde : C.roxo });
+    },
+    info(p) { const M = Lab.parseM(p.M); if (M.length !== 3 || M.some(r => r.length !== 3)) return '—'; const d = Lab.det3(M);
+      return `\\(\\det ${Lab.mtex(M)}=${f(d)}\\)` + (d === 0 ? ' — determinante nulo: a matriz não é invertível (Aula 14).' : ''); },
+    desafio(p) { const M = Lab.parseM(p.M); return { q: 'Quanto vale \\(\\det(2A)\\) para a matriz atual (use a propriedade \\(\\det(kA)=k^n\\det A\\))?', ans: 8 * Lab.det3(M) }; }
   });
 
-  /* LAB 3 – despoluição */
+  /* LAB 3 – receita das filiais */
   Lab.make({
-    title: 'Custo de despoluição: por que remover 100% é inviável', height: 360, duration: 2600,
-    intro: '\\(C(p)=\\dfrac{k\\,p}{100-p}\\) (mil reais) para remover \\(p\\%\\) dos poluentes. Quando \\(p\\to100^-\\), o custo cresce sem limite: \\(x=100\\) é assíntota vertical.',
-    params: [{ k: 'k', label: 'constante k', min: 500, max: 20000, step: 500, value: 8000 }, { k: 'p0', label: 'percentual desejado p (%)', min: 10, max: 99.9, step: 0.1, value: 90 }],
-    presets: [{ label: 'Ex. resolvido 5 (k = 8000)', values: { k: 8000, p0: 90 } }, { label: 'Proposto 6 (k = 5000)', values: { k: 5000, p0: 99 } }, { label: 'Lista 2 (k = 2000)', values: { k: 2000, p0: 80 } }],
-    view: p => ({ xmin: 0, xmax: 105, ymin: 0, ymax: p.k * 19 }),
-    draw(P, p, t) { const F = x => p.k * x / (100 - x); P.axes({ xlabel: 'p (%)', ylabel: 'C', fy: y => f(y, 0) }); P.vline(100, { color: C.laranja, w: 2 });
-      P.fn(F, { a: 0, b: 99.99, color: C.navy, n: 1500 }); const x = 50 + (p.p0 - 50) * t; P.pt(x, F(x), { color: C.vermelho, label: `p = ${f(x, 1)}% → C ≈ ${f(F(x), 0)}` }); },
-    info(p) { const F = x => p.k * x / (100 - x); return `\\(C(50)=${tx(F(50), 0)}\\), \\(C(90)=${tx(F(90), 0)}\\), \\(C(99)=${tx(F(99), 0)}\\), \\(C(99{,}9)=${tx(F(99.9), 0)}\\)<br>Passar de 90% para 99% multiplica o custo por \\(${tx(F(99) / F(90), 1)}\\). \\(\\lim_{p\\to100^-}C(p)=+\\infty\\).`; },
-    desafio(p) { return { q: `Qual o custo para remover \\(${tx(p.p0)}\\%\\)?`, ans: p.k * p.p0 / (100 - p.p0) }; }
-  });
-
-  /* LAB 4 – capitalização contínua */
-  Lab.make({
-    title: 'Do juro composto ao juro contínuo: (1 + r/n)ⁿ → eʳ', height: 340, duration: 3000,
-    intro: 'Dividindo a taxa anual \\(r\\) em \\(n\\) capitalizações, o fator anual é \\((1+r/n)^n\\). Quando \\(n\\to+\\infty\\), ele tende a \\(e^r\\): é a <b>capitalização contínua</b>. Os pontos usam \\(n=1,2,3,\\dots\\)',
-    params: [{ k: 'r', label: 'taxa anual r (%)', min: 1, max: 100, step: 1, value: 100 }, { k: 'N', label: 'n máximo', min: 5, max: 365, step: 5, value: 60 }, { k: 'C0', label: 'capital (R$)', min: 100, max: 10000, step: 100, value: 1000 }],
-    presets: [{ label: 'Ex. resolvido 8: r = 100% (número e)', values: { r: 100, N: 60, C0: 1 } }, { label: 'Ex. resolvido 8: R$ 1.000 a 12%', values: { r: 12, N: 365, C0: 1000 } }, { label: 'Proposto 9 (10% a.a.)', values: { r: 10, N: 120, C0: 5000 } }],
-    view: p => ({ xmin: 0, xmax: p.N, ymin: p.C0 * (1 + p.r / 100) * 0.98, ymax: p.C0 * Math.exp(p.r / 100) * 1.02 }),
-    draw(P, p, t) { const F = n => p.C0 * Math.pow(1 + p.r / 100 / n, n); P.axes({ xlabel: 'n', fy: y => f(y, p.C0 < 10 ? 3 : 0) }); P.hline(p.C0 * Math.exp(p.r / 100), { color: C.laranja, w: 2 });
-      P.label(p.N, p.C0 * Math.exp(p.r / 100), 'C₀eʳ = ' + f(p.C0 * Math.exp(p.r / 100), 4), { align: 'right', dx: 0, dy: 12, color: C.laranja });
-      const k = Math.max(1, Math.floor(p.N * t)); for (let n = 1; n <= k; n += Math.max(1, Math.floor(p.N / 120))) P.pt(n, F(n), { color: C.azul, r: 3 }); P.pt(k, F(k), { color: C.roxo, label: 'n = ' + k + ': ' + f(F(k), 4) }); },
-    info(p) { const F = n => p.C0 * Math.pow(1 + p.r / 100 / n, n); return `Anual (\\(n=1\\)): \\(${tx(F(1), 2)}\\) · mensal (\\(n=12\\)): \\(${tx(F(12), 2)}\\) · diária (\\(n=365\\)): \\(${tx(F(365), 2)}\\) · contínua: \\(C_0e^{r}=${tx(p.C0 * Math.exp(p.r / 100), 2)}\\)`; },
-    desafio(p) { return { q: 'Qual o montante com capitalização mensal (\\(n=12\\))?', ans: p.C0 * Math.pow(1 + p.r / 1200, 12), tol: 0.01 }; }
-  });
-
-  /* LAB 5 – saturação */
-  Lab.make({
-    title: 'Saturação de mercado: a curva logística e sua assíntota horizontal', height: 340,
-    intro: '\\(N(t)=\\dfrac{K}{1+A\\,e^{-rt}}\\) clientes após \\(t\\) meses. Como \\(e^{-rt}\\to0\\), temos \\(N(t)\\to K\\): o mercado satura.',
-    params: [{ k: 'K', label: 'capacidade K', min: 1000, max: 20000, step: 500, value: 5000 }, { k: 'A', label: 'A', min: 0.5, max: 20, step: 0.5, value: 4 }, { k: 'r', label: 'velocidade r', min: 0.05, max: 1.5, step: 0.05, value: 0.3 }],
-    presets: [{ label: 'Ex. resolvido 7 (aplicativo)', values: { K: 5000, A: 4, r: 0.3 } }],
-    view: p => ({ xmin: 0, xmax: Math.max(10, 3 * Math.log(p.A * 20) / p.r), ymin: 0, ymax: p.K * 1.15 }),
-    draw(P, p, t) { const F = x => p.K / (1 + p.A * Math.exp(-p.r * x)); P.axes({ xlabel: 't (meses)', fy: y => f(y, 0) }); P.hline(p.K, { color: C.laranja, w: 2 }); P.fn(F, { t, color: C.navy, a: 0 });
-      const ti = Math.log(p.A) / p.r; if (t >= 1 && ti > 0) P.pt(ti, p.K / 2, { color: C.roxo, label: 'metade do mercado em t ≈ ' + f(ti, 1) }); },
-    info(p) { return `\\(N(0)=\\dfrac{${tx(p.K)}}{1+${tx(p.A)}}=${tx(p.K / (1 + p.A), 0)}\\) · \\(\\lim_{t\\to+\\infty}N(t)=${tx(p.K)}\\) · crescimento mais rápido em \\(t=\\frac{\\ln A}{r}\\approx${tx(Math.log(p.A) / p.r, 2)}\\)`; },
-    desafio(p) { return { q: 'Quantos clientes após 10 meses?', ans: p.K / (1 + p.A * Math.exp(-p.r * 10)), tol: 1 }; }
+    title: 'Aplicação: matriz de vendas × vetor de preços = receita de cada filial', height: 260,
+    intro: 'Edite as vendas \\(Q\\) (filiais × produtos) e ajuste os preços. A receita é o produto \\(Q\\cdot P\\); com os custos unitários, \\(Q\\cdot(P-C)\\) dá o lucro bruto.',
+    params: [{ k: 'p1', label: 'preço do produto 1', min: 0, max: 100, step: 1, value: 50 }, { k: 'p2', label: 'preço do produto 2', min: 0, max: 100, step: 1, value: 30 }, { k: 'p3', label: 'preço do produto 3', min: 0, max: 100, step: 1, value: 40 },
+      { k: 'cu', label: 'custo unitário (% do preço)', min: 0, max: 100, step: 5, value: 60 }, { type: 'text', k: 'Q', label: 'Vendas Q (2 filiais × 3 produtos)', value: '10,20,15;8,25,10' }],
+    presets: [{ label: 'Ex. resolvido 4', values: { p1: 50, p2: 30, p3: 40, Q: '10,20,15;8,25,10' } }],
+    html(area, p, t, api) { if (area._k === p.Q) return; area._k = p.Q; area.innerHTML = ''; const Q = Lab.parseM(p.Q); Lab.gradeMatriz(area, Q, M => { p.Q = Lab.strM(M); area._k = p.Q; api.redraw(); }, 'Q'); },
+    view: { xmin: 0, xmax: 2, ymin: 0, ymax: 3000 },
+    draw(P, p, t) { const Q = Lab.parseM(p.Q); const pr = [p.p1, p.p2, p.p3]; const R = Q.map(r => r.reduce((s, v, k) => s + v * pr[k], 0)); const L = R.map(x => x * (1 - p.cu / 100));
+      P.view({ ymax: Math.max(...R, 10) * 1.25 }); P.axes({ xticks: [0.5, 1.5], fx: x => 'Filial ' + (x + 0.5), fy: y => f(y, 0) });
+      R.forEach((v, k0) => { const k = k0 + 0.5; P.rect(k - 0.3, 0, k, v * t, C.azul, 0.7); P.rect(k, 0, k + 0.3, L[k0] * t, C.verde, 0.7); if (t >= 1) { P.label(k - 0.15, v, f(v), { dx: 0, align: 'center', color: C.azul }); P.label(k + 0.15, L[k0], f(L[k0]), { dx: 0, align: 'center', color: C.verde }); } });
+      P.legend([[C.azul, 'receita Q·P'], [C.verde, 'lucro bruto']], { right: true }); },
+    info(p) { const Q = Lab.parseM(p.Q); const pr = [p.p1, p.p2, p.p3]; const R = Q.map(r => [r.reduce((s, v, k) => s + v * pr[k], 0)]);
+      return `\\(Q\\cdot P=${Lab.mtex(Q)}${Lab.mtex(pr.map(x => [x]))}=${Lab.mtex(R)}\\)`; },
+    desafio(p) { const Q = Lab.parseM(p.Q); return { q: 'Qual a receita total das duas filiais juntas?', ans: Q.flat().reduce((s, v, i) => s + v * [p.p1, p.p2, p.p3][i % 3], 0) }; }
   });
 })();

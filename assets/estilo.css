@@ -180,3 +180,9 @@ main ol ol{list-style-type:lower-alpha}
  body{font-size:16px} .heroi .in{padding:28px 16px} .layout{padding:18px 12px 40px}
  .lab-head h4{font-size:.98rem} .lab-grid{padding:10px} .box-body{padding:4px 12px 10px}
 }
+.listas-dl{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.btn-lista{display:block;background:linear-gradient(90deg,var(--navy),var(--roxo));color:#fff!important;text-decoration:none;border-radius:12px;padding:10px 14px;font-weight:700;box-shadow:var(--sombra)}
+.btn-lista small{display:block;font-weight:500;opacity:.85;font-size:.82rem}
+.btn-lista:hover{filter:brightness(1.12)}
+.card-prova .btn-lista{margin-top:auto;font-size:.82rem;padding:7px 10px;text-align:center}
+.aval{margin:0;padding-left:1.1em} .aval li{margin:.35em 0}

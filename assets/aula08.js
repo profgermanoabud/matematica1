@@ -1,56 +1,68 @@
-/* Aula 8 – Função quadrática e polinomiais */
+/* Aula 8 – Funções exponencial e logarítmica */
 (function () {
   const C = Lab.cor, f = Lab.fmt, tx = Lab.tx;
-  /* LAB 1 – anatomia da parábola */
+  /* LAB 1 – família exponencial */
   Lab.make({
-    title: 'Anatomia da parábola: concavidade, raízes, vértice e imagem', height: 370, duration: 2200,
-    intro: 'A animação segue o roteiro de esboço: (1) traça a curva, (2) marca o corte no eixo \\(y\\), (3) as raízes, (4) o vértice e o eixo de simetria.',
-    params: [{ k: 'a', label: 'a', min: -3, max: 3, step: 0.25, value: 1 }, { k: 'b', label: 'b', min: -10, max: 10, step: 0.5, value: -4 }, { k: 'c', label: 'c', min: -12, max: 12, step: 0.5, value: -5 }],
-    presets: [{ label: 'Figura: x² − 4x − 5', values: { a: 1, b: -4, c: -5 } }, { label: 'Ex. resolvido 1: −3x² + 6x + 9', values: { a: -3, b: 6, c: 9 } }, { label: 'Proposto 1a: x² − 8x + 16', values: { a: 1, b: -8, c: 16 } }, { label: 'Proposto 1b: −x² + 4x − 6', values: { a: -1, b: 4, c: -6 } }],
-    random: () => { const a = Lab.pick([-2, -1, -0.5, 0.5, 1, 2]); return { a, b: Lab.rand(-8, 8), c: Lab.rand(-10, 10) }; },
-    view: p => { const a = p.a || 0.25, xv = -p.b / (2 * a), yv = p.c - p.b * p.b / (4 * a); const w = Math.max(4, Math.sqrt(Math.abs(20 / a)));
-      const ys = [yv, p.c, 0, a * w * w + yv]; return { xmin: Math.min(xv - w, -1), xmax: Math.max(xv + w, 1), ymin: Math.min(...ys) - 2, ymax: Math.max(...ys) + 2 }; },
-    draw(P, p, t, tr) { const a = p.a || 0.25; const F = x => a * x * x + p.b * x + p.c; const xv = -p.b / (2 * a), yv = F(xv); P.axes();
-      P.fn(F, { t: Math.min(1, t * 1.8), color: C.navy });
-      if (t > 0.55) P.pt(0, p.c, { color: C.laranja, label: '(0 ; ' + f(p.c, 2) + ')', dx: 8 });
-      if (t > 0.7) Lab.raizes2(a, p.b, p.c).forEach(r => P.pt(r, 0, { color: C.vermelho, label: 'raiz ' + f(r, 3), dy: 14 }));
-      if (t > 0.85) { P.vline(xv, { color: C.roxo }); P.pt(xv, yv, { color: C.roxo, label: `V(${f(xv, 2)} ; ${f(yv, 2)})`, dy: a > 0 ? 16 : -16 }); } },
-    info(p) { const a = p.a || 0.25, D = p.b * p.b - 4 * a * p.c, xv = -p.b / (2 * a), yv = -D / (4 * a); const r = Lab.raizes2(a, p.b, p.c);
-      return `\\(\\Delta=${tx(D, 3)}\\) · raízes: ${r.length ? r.map(x => '\\(' + tx(x, 3) + '\\)').join(' e ') : 'não há'} · \\(x_V=-\\frac{b}{2a}=${tx(xv, 3)}\\), \\(y_V=-\\frac{\\Delta}{4a}=${tx(yv, 3)}\\)<br>Concavidade ${a > 0 ? 'para cima: <b>mínimo</b>' : 'para baixo: <b>máximo</b>'} \\(${tx(yv, 3)}\\); \\(\\mathrm{Im}=${a > 0 ? `[${tx(yv, 3)},+\\infty)` : `(-\\infty,${tx(yv, 3)}]`}\\); ${a > 0 ? 'decresce' : 'cresce'} para \\(x\\le${tx(xv, 2)}\\) e ${a > 0 ? 'cresce' : 'decresce'} para \\(x\\ge${tx(xv, 2)}\\).`; },
-    desafio(p) { const a = p.a || 0.25; return { q: 'Qual o valor de \\(y_V\\) (máximo ou mínimo) da parábola atual?', ans: p.c - p.b * p.b / (4 * a) }; }
+    title: 'A família y = b·aˣ e a sua inversa logarítmica', height: 360,
+    intro: '\\(b\\) é o valor inicial e \\(a\\) o fator multiplicativo. Para \\(a>1\\) há crescimento; para \\(0<a<1\\), decrescimento. Ative a inversa para ver \\(y=\\log_a(x/b)\\).',
+    params: [{ k: 'b', label: 'valor inicial b', min: 0.5, max: 5, step: 0.25, value: 1 }, { k: 'a', label: 'fator a', min: 0.1, max: 4, step: 0.05, value: 2 },
+      { type: 'select', k: 'inv', label: 'Mostrar inversa?', options: [['0', 'não'], ['1', 'sim']], value: '1' }],
+    presets: [{ label: 'y = 2ˣ', values: { b: 1, a: 2 } }, { label: 'y = (1/2)ˣ', values: { b: 1, a: 0.5 } }, { label: 'Proposto 1a: 3·2ˣ', values: { b: 3, a: 2 } }, { label: 'Proposto 1b: 5·0,8ˣ', values: { b: 5, a: 0.8 } }],
+    view: { xmin: -4, xmax: 8, ymin: -4, ymax: 8 },
+    draw(P, p, t) { if (Math.abs(p.a - 1) < 0.02) p.a = 1.05; const F = x => p.b * Math.pow(p.a, x); P.axes(); P.fn(x => x, { color: C.cinza, dash: [4, 4], w: 1 });
+      P.fn(F, { t, color: C.azul }); P.hline(0, { color: C.cinza });
+      if (+p.inv) P.fn(x => Math.log(x / p.b) / Math.log(p.a), { a: 0.005, t, color: C.verde, n: 900 });
+      if (t >= 1) { P.pt(0, p.b, { color: C.laranja, label: 'b = ' + f(p.b) }); P.pt(1, p.b * p.a, { color: C.roxo, label: '×a → ' + f(p.b * p.a, 2) }); P.pt(2, p.b * p.a * p.a, { color: C.roxo, label: '×a → ' + f(p.b * p.a * p.a, 2) }); }
+      P.legend([[C.azul, 'y = b·aˣ']].concat(+p.inv ? [[C.verde, 'inversa: y = logₐ(x/b)']] : [])); },
+    info(p) { const v = (p.a - 1) * 100; return `\\(y=${tx(p.b)}\\cdot${tx(p.a)}^x\\): ${p.a > 1 ? 'crescimento' : 'decrescimento'} de <b>${f(Math.abs(v), 2)}%</b> por unidade de \\(x\\). \\(\\mathrm{Dom}=\\mathbb R\\), \\(\\mathrm{Im}=(0,+\\infty)\\), assíntota \\(y=0\\).`; },
+    desafio(p) { return { q: 'Para que valor de \\(x\\) temos \\(y=10\\)?', ans: Math.log(10 / p.b) / Math.log(p.a) }; }
   });
 
-  /* LAB 2 – receita e lucro máximos */
+  /* LAB 2 – linear x exponencial */
   Lab.make({
-    title: 'Receita e lucro máximos com preço que depende da quantidade', height: 380,
-    intro: 'Preço \\(p=n-m\\,q\\) ⇒ receita \\(R=p\\,q=-mq^2+nq\\). Com custo \\(C=c_v q+C_F\\), o lucro \\(L=R-C\\) também é uma parábola. Compare os máximos de \\(R\\) e de \\(L\\).',
-    params: [{ k: 'n', label: 'preço máximo n', min: 50, max: 1200, step: 10, value: 400 }, { k: 'm', label: 'queda de preço m por unidade', min: 0.5, max: 10, step: 0.5, value: 2 },
-      { k: 'cv', label: 'custo variável c_v', min: 0, max: 600, step: 5, value: 240 }, { k: 'CF', label: 'custo fixo C_F', min: 0, max: 40000, step: 200, value: 2400 }],
-    presets: [{ label: 'Ex. resolvido 2 (vinho)', values: { n: 400, m: 2, cv: 240, CF: 2400 } }, { label: 'Proposto 2', values: { n: 1000, m: 2, cv: 200, CF: 35000 } }, { label: 'Lista 2, ex. 12', values: { n: 120, m: 2, cv: 20, CF: 800 } }],
-    view: p => ({ xmin: 0, xmax: p.n / p.m * 1.05, ymin: -p.CF * 1.2 - 10, ymax: p.n * p.n / (4 * p.m) * 1.15 }),
-    draw(P, p, t) { const R = q => -p.m * q * q + p.n * q, Cc = q => p.cv * q + p.CF, L = q => R(q) - Cc(q); P.axes({ xlabel: 'q', ylabel: 'R$', fy: y => f(y, 0) });
-      P.fn(R, { t, color: C.azul, a: 0, b: p.n / p.m }); P.fn(Cc, { t, color: C.laranja, a: 0 }); P.fn(L, { t, color: C.verde, a: 0, b: p.n / p.m, dash: [6, 4] });
-      if (t >= 1) { const qR = p.n / (2 * p.m), qL = (p.n - p.cv) / (2 * p.m); P.pt(qR, R(qR), { color: C.azul, label: 'R máx: q = ' + f(qR, 1) });
-        if (qL > 0) { P.pt(qL, L(qL), { color: C.verde, label: 'L máx: q = ' + f(qL, 1), dy: 16 }); P.seg(qL, Cc(qL), qL, R(qL), { color: C.verde, w: 2, dash: [2, 3] }); }
-        Lab.raizes2(-p.m, p.n - p.cv, -p.CF).filter(x => x > 0).forEach(x => P.pt(x, R(x), { color: C.roxo })); }
-      P.legend([[C.azul, 'Receita'], [C.laranja, 'Custo'], [C.verde, 'Lucro', [6, 4]]]); },
-    info(p) { const qR = p.n / (2 * p.m), qL = (p.n - p.cv) / (2 * p.m); const L = q => -p.m * q * q + (p.n - p.cv) * q - p.CF; const be = Lab.raizes2(-p.m, p.n - p.cv, -p.CF).filter(x => x > 0);
-      return `\\(R=-${tx(p.m)}q^2+${tx(p.n)}q\\): máxima em \\(q=${tx(qR, 2)}\\), \\(R=${tx(p.n * p.n / (4 * p.m), 2)}\\)<br>\\(L=-${tx(p.m)}q^2+${tx(p.n - p.cv)}q-${tx(p.CF)}\\): máximo em \\(q=${tx(qL, 2)}\\), \\(L=${tx(L(qL), 2)}\\)<br>Break-even: ${be.length ? be.map(x => '\\(q=' + tx(x, 2) + '\\)').join(' e ') : '<span class="mau">não há (lucro sempre negativo)</span>'}`; },
-    desafio(p) { const qL = (p.n - p.cv) / (2 * p.m); return { q: 'Qual o preço \\(p=n-mq\\) cobrado na quantidade de lucro máximo?', ans: p.n - p.m * qL }; }
+    title: 'Corrida: crescimento linear × crescimento exponencial', height: 360, duration: 3000,
+    intro: 'Um valor inicial cresce somando \\(d\\) reais por período (linear) ou multiplicando por \\((1+i)\\) (exponencial). No começo o linear pode vencer, mas o exponencial sempre ultrapassa!',
+    params: [{ k: 'V0', label: 'valor inicial', min: 10, max: 1000, step: 10, value: 100 }, { k: 'd', label: 'acréscimo linear d (R$/período)', min: 0, max: 100, step: 1, value: 20 },
+      { k: 'i', label: 'taxa exponencial i (%)', min: 1, max: 30, step: 0.5, value: 8 }, { k: 'T', label: 'horizonte (períodos)', min: 5, max: 60, step: 1, value: 40 }],
+    presets: [{ label: 'Proposto 10 (+R$2 × +2%)', values: { V0: 100, d: 2, i: 2, T: 60 } }, { label: 'Linear forte no início', values: { V0: 100, d: 40, i: 10, T: 40 } }],
+    view: p => ({ xmin: 0, xmax: p.T, ymin: 0, ymax: Math.max(p.V0 + p.d * p.T, p.V0 * Math.pow(1 + p.i / 100, p.T)) * 1.05 }),
+    draw(P, p, t) { const Lf = x => p.V0 + p.d * x, E = x => p.V0 * Math.pow(1 + p.i / 100, x); P.axes({ xlabel: 't', ylabel: 'valor', fy: y => f(y, 0) });
+      P.fn(Lf, { t, color: C.laranja, a: 0 }); P.fn(E, { t, color: C.azul, a: 0 }); const x = p.T * t; P.pt(x, Lf(x), { color: C.laranja }); P.pt(x, E(x), { color: C.azul });
+      let cruz = null; for (let k = 1; k <= p.T * 10; k++) { const z = k / 10; if (E(z) >= Lf(z) && E(z - 0.1) < Lf(z - 0.1)) { cruz = z; break; } }
+      if (cruz && t >= 1) P.pt(cruz, E(cruz), { color: C.roxo, label: 'ultrapassagem em t ≈ ' + f(cruz, 1) });
+      P.legend([[C.laranja, 'linear: V₀ + d·t'], [C.azul, 'exponencial: V₀(1 + i)ᵗ']]); },
+    info(p) { const T = p.T; return `Após ${T} períodos: linear \\(=${tx(p.V0 + p.d * T, 2)}\\); exponencial \\(=${tx(p.V0 * Math.pow(1 + p.i / 100, T), 2)}\\).<br>Linear: <b>diferenças</b> constantes (\\(${tx(p.d)}\\)); exponencial: <b>razões</b> constantes (\\(${tx(1 + p.i / 100, 3)}\\)).`; },
+    desafio(p) { return { q: 'Qual o valor exponencial após 10 períodos?', ans: p.V0 * Math.pow(1 + p.i / 100, 10) }; }
   });
 
-  /* LAB 3 – função potência */
+  /* LAB 3 – montante e depreciação */
   Lab.make({
-    title: 'Função potência: crescimento a taxas crescentes ou decrescentes', height: 340, duration: 2200,
-    intro: 'Para \\(P=k\\,q^n\\), divida o eixo \\(q\\) em passos iguais e compare os acréscimos \\(\\Delta P\\) (barras): se aumentam, as taxas são <b>crescentes</b> (\\(n>1\\)); se diminuem, <b>decrescentes</b> (\\(0<n<1\\)).',
-    params: [{ k: 'k', label: 'k', min: 0.25, max: 10, step: 0.25, value: 1 }, { k: 'n', label: 'expoente n', min: 0.2, max: 4, step: 0.05, value: 0.5 }, { k: 'passos', label: 'número de passos', min: 3, max: 10, step: 1, value: 5 }],
-    presets: [{ label: 'Ex. resolvido 5a: 0,25q⁴', values: { k: 0.25, n: 4, passos: 4 } }, { label: 'Ex. resolvido 5b: 0,25q^0,5', values: { k: 0.25, n: 0.5, passos: 4 } }, { label: 'Linear (n = 1)', values: { k: 3, n: 1, passos: 5 } }],
-    view: p => ({ xmin: 0, xmax: p.passos, ymin: 0, ymax: p.k * Math.pow(p.passos, p.n) * 1.15 }),
-    draw(P, p, t) { const F = q => p.k * Math.pow(q, p.n); P.axes({ xlabel: 'q', ylabel: 'P' }); P.fn(F, { a: 0, t: Math.min(1, t * 1.5), color: C.navy });
-      for (let i = 0; i < p.passos; i++) { const e = Math.max(0, Math.min(1, t * (p.passos + 1) - i - 0.5)); if (!e) continue; const d = F(i + 1) - F(i);
-        P.rect(i + 0.15, F(i), i + 0.85, F(i) + d * e, i && d > F(i) - F(i - 1) ? C.verde : i ? C.laranja : C.azul, 0.45, '#555');
-        if (e >= 1) P.label(i + 0.5, F(i + 1), 'ΔP = ' + f(d, 2), { dx: 0, align: 'center', dy: -10 }); } },
-    info(p) { return `\\(P=${tx(p.k)}\\,q^{${tx(p.n)}}\\): ` + (p.n > 1 ? 'acréscimos cada vez <b>maiores</b>: cresce a <b>taxas crescentes</b> (concavidade para cima).' : p.n < 1 ? 'acréscimos cada vez <b>menores</b>: cresce a <b>taxas decrescentes</b> (rendimentos decrescentes).' : 'acréscimos iguais: taxa constante (reta).'); },
-    desafio(p) { return { q: 'Quanto vale \\(P\\) para \\(q=4\\)?', ans: p.k * Math.pow(4, p.n) }; }
+    title: 'Juros compostos e depreciação exponencial', height: 340,
+    intro: 'Com taxa positiva, \\(M(t)=C_0(1+i)^t\\) (juros compostos); com taxa negativa, \\(V(t)=V_0(1-i)^t\\) (depreciação). A linha roxa marca o tempo para dobrar (ou cair à metade).',
+    params: [{ k: 'C0', label: 'valor inicial (R$)', min: 1000, max: 100000, step: 1000, value: 50000 }, { k: 'i', label: 'taxa por período (%)', min: -30, max: 30, step: 0.5, value: -12 },
+      { k: 'T', label: 'período analisado', min: 2, max: 60, step: 1, value: 15 }],
+    presets: [{ label: 'Ex. resolvido 2 (máquina −12%)', values: { C0: 50000, i: -12, T: 15 } }, { label: 'Ex. resolvido 4 (1,5% a.m.)', values: { C0: 10000, i: 1.5, T: 24 } }, { label: 'Proposto 4 (carro −15%)', values: { C0: 60000, i: -15, T: 12 } }, { label: 'Proposto 3 (população +2,5%)', values: { C0: 50000, i: 2.5, T: 30 } }],
+    view: p => ({ xmin: 0, xmax: p.T, ymin: 0, ymax: Math.max(p.C0, p.C0 * Math.pow(1 + p.i / 100, p.T)) * 1.15 }),
+    draw(P, p, t) { const F = x => p.C0 * Math.pow(1 + p.i / 100, x); P.axes({ xlabel: 't', ylabel: 'R$', fy: y => f(y, 0) });
+      for (let k = 0; k <= p.T * t; k++) P.rect(k - 0.25, 0, k + 0.25, F(k), p.i >= 0 ? C.verde : C.vermelho, 0.3); P.fn(F, { t, color: C.navy, a: 0 });
+      if (p.i !== 0 && t >= 1) { const td = Math.log(p.i > 0 ? 2 : 0.5) / Math.log(1 + p.i / 100); if (td <= p.T) { P.vline(td, { color: C.roxo }); P.pt(td, F(td), { color: C.roxo, label: (p.i > 0 ? 'dobra' : 'metade') + ' em t ≈ ' + f(td, 2) }); } } },
+    info(p) { const T = p.T; const td = p.i ? Math.log(p.i > 0 ? 2 : 0.5) / Math.log(1 + p.i / 100) : Infinity;
+      return `\\(${p.i >= 0 ? 'M' : 'V'}(t)=${tx(p.C0, 0)}\\cdot(${tx(1 + p.i / 100, 3)})^t\\); \\(${p.i >= 0 ? 'M' : 'V'}(${T})\\approx${tx(p.C0 * Math.pow(1 + p.i / 100, T), 2)}\\)<br>Tempo para ${p.i >= 0 ? 'dobrar' : 'cair à metade'}: \\(t=\\dfrac{\\ln ${p.i >= 0 ? 2 : '0{,}5'}}{\\ln ${tx(1 + p.i / 100, 3)}}\\approx${tx(td, 2)}\\)`; },
+    desafio(p) { return { q: 'Qual o valor após 3 períodos (R$)?', ans: p.C0 * Math.pow(1 + p.i / 100, 3), tol: 1 }; }
+  });
+
+  /* LAB 4 – exponencial por dois pontos */
+  Lab.make({
+    title: 'Obtendo a exponencial que passa por dois pontos', height: 330,
+    intro: 'Dividindo as equações: \\(\\frac{y_2}{y_1}=a^{x_2-x_1}\\), logo \\(a=\\left(\\frac{y_2}{y_1}\\right)^{1/(x_2-x_1)}\\) e \\(b=y_1/a^{x_1}\\).',
+    params: [{ k: 'x1', label: 'x₁', min: 0, max: 8, step: 1, value: 1 }, { k: 'y1', label: 'y₁', min: 10, max: 2000, step: 1, value: 600 },
+      { k: 'x2', label: 'x₂', min: 1, max: 10, step: 1, value: 3 }, { k: 'y2', label: 'y₂', min: 10, max: 2000, step: 1, value: 864 }],
+    presets: [{ label: 'Ex. resolvido 3', values: { x1: 1, y1: 600, x2: 3, y2: 864 } }, { label: 'Proposto 5a', values: { x1: 0, y1: 400, x2: 2, y2: 576 } }, { label: 'Proposto 5b', values: { x1: 2, y1: 45, x2: 4, y2: 405 } }],
+    view: p => ({ xmin: 0, xmax: Math.max(p.x1, p.x2) + 2, ymin: 0, ymax: Math.max(p.y1, p.y2) * 1.6 }),
+    draw(P, p, t) { P.axes(); if (p.x1 !== p.x2) { const a = Math.pow(p.y2 / p.y1, 1 / (p.x2 - p.x1)), b = p.y1 / Math.pow(a, p.x1); P.fn(x => b * Math.pow(a, x), { t, color: C.navy }); }
+      P.pt(p.x1, p.y1, { color: C.laranja, label: `(${p.x1} ; ${p.y1})` }); P.pt(p.x2, p.y2, { color: C.verde, label: `(${p.x2} ; ${p.y2})` }); },
+    info(p) { if (p.x1 === p.x2) return 'Escolha \\(x_1\\ne x_2\\).'; const a = Math.pow(p.y2 / p.y1, 1 / (p.x2 - p.x1)), b = p.y1 / Math.pow(a, p.x1);
+      return `\\(a=\\left(\\frac{${p.y2}}{${p.y1}}\\right)^{1/${p.x2 - p.x1}}\\approx${tx(a, 4)}\\), \\(b\\approx${tx(b, 3)}\\) ⇒ \\(y\\approx${tx(b, 3)}\\cdot${tx(a, 4)}^x\\)`; },
+    desafio(p) { if (p.x1 === p.x2) return { q: '—', ans: 0 }; const a = Math.pow(p.y2 / p.y1, 1 / (p.x2 - p.x1)); return { q: 'Qual o fator multiplicativo \\(a\\)?', ans: a, tol: 0.005 }; }
   });
 })();

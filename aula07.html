@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aula 7: Função Afim (1.º Grau) e Aplicações – Matemática 1 (FAMAT39101)</title>
+<title>Aula 7: Funções Afim, Quadrática e Polinomiais – Matemática 1 (FAMAT39101)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -14,7 +14,7 @@
 <header class="topo">
   <div class="in">
     <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
-    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 7: Função Afim (1.º Grau) e Aplicações</b></div>
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 7: Funções Afim, Quadrática e Polinomiais</b></div>
     <div class="botoes-topo">
       <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
       <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
@@ -26,11 +26,11 @@
 
 <section class="heroi">
   <div class="in">
-    <span class="selo">📘 Aula 7 de 14 · 28/04/2027</span>
-    <h1>Aula 7: <span>Função Afim (1.º Grau) e Aplicações</span></h1>
-    <div class="chips"><span class="chip">⏱ 120–140 min</span><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
-    <p class="prog"><b>Programa:</b> 3. Funções – 3.3 Funções afins (modelos lineares: custo, receita, lucro, demanda, oferta, juros simples, depreciação).</p>
-    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – Cap. 2 – Função do 1.º Grau (pp. 19–36)</p>
+    <span class="selo">📘 Aula 7 de 13 · 28/04/2027</span>
+    <h1>Aula 7: <span>Funções Afim, Quadrática e Polinomiais</span></h1>
+    <div class="chips"><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
+    <p class="prog"><b>Programa:</b> 3. Funções – 3.3 Funções afins, quadráticas e polinomiais (modelos de custo, receita, lucro, demanda, oferta, juros simples, depreciação; receita e lucro máximos; funções potência).</p>
+    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – Cap. 2 – Função do 1.º Grau (pp. 19–36), Cap. 3 – Função do 2.º Grau (pp. 45–61) e Cap. 5 – Funções Potência e Polinomial (pp. 103–121)</p>
   </div>
 </section>
 
@@ -38,10 +38,11 @@
   <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
   <main id="conteudo">
     <div class="grade-abertura">
-      <div class="cartao"><h3>🎯 Objetivos</h3><p>Reconhecer a função afim e interpretar seus coeficientes como valor inicial e taxa de variação; esboçar o gráfico; obter a função a partir de dois pontos ou de uma tabela; resolver problemas de custo, receita, lucro, ponto de equilíbrio, oferta e demanda, juros simples, restrição orçamentária e depreciação.</p></div>
-      <div class="cartao"><h3>🗓 Roteiro sugerido</h3><ul class="linha-tempo"><li><span class="t">0–25 min</span><span>Resumo: forma \(f(x)=ax+b\), significado de \(a\) e \(b\), gráfico, obtenção da reta por dois pontos.</span></li><li><span class="t">25–50 min</span><span>Exercícios resolvidos 1 a 4 (obtenção da função, juros simples, restrição orçamentária).</span></li><li><span class="t">50–75 min</span><span>Exercícios resolvidos 5 a 8 (break-even, equilíbrio de mercado, depreciação).</span></li><li><span class="t">75–135 min</span><span>Exercícios propostos; correção dos Exercícios 2, 7, 8 e 10.</span></li><li><span class="t">135–140 min</span><span>Fechamento.</span></li></ul></div>
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Interpretar os coeficientes da função afim como valor inicial e taxa de variação; obter retas a partir de dois pontos; resolver problemas de custo, receita, lucro, break-even, oferta e demanda, juros simples e depreciação; esboçar a parábola a partir de concavidade, raízes e vértice; determinar receita e lucro máximos; reconhecer funções polinomiais e potência (taxas crescentes e decrescentes).</p></div>
+      <div class="cartao"><h3>🗓 Roteiro da aula</h3><ul class="linha-tempo"><li><span class="t">1</span><span>Resumo: função afim – coeficientes, gráfico, obtenção pela reta por dois pontos e modelos lineares (Seção 1.1).</span></li><li><span class="t">2</span><span>Exercícios resolvidos 1 a 7 (afim: obtenção da função, juros simples, restrição orçamentária, break-even, equilíbrio de mercado, depreciação).</span></li><li><span class="t">3</span><span>Exercícios propostos 1 a 9 (afim), em duplas, com correção dos Exercícios 2, 6 e 8.</span></li><li><span class="t">4</span><span>Resumo: função quadrática, roteiro de esboço, receita e lucro máximos; funções polinomiais e potência (Seções 1.2 e 1.3).</span></li><li><span class="t">5</span><span>Exercícios resolvidos 8 a 11 (quadrática e potência).</span></li><li><span class="t">6</span><span>Exercícios propostos 10 a 17 (quadrática e polinomiais) e exercícios complementares; correção dos Exercícios 11, 13 e 16.</span></li><li><span class="t">7</span><span>Fechamento: comparação entre modelos lineares e quadráticos.</span></li></ul></div>
     </div>
 <h2 id="sec1"><span class="num">1</span>Resumo da teoria</h2>
+<h3 id="função-afim-1.º-grau">Função afim (1.º grau)</h3>
 <div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: função afim</div><div class="box-body">
 <p>Uma função <span class="math inline">\(f:\mathbb{R}\to\mathbb{R}\)</span> dada por <span class="math inline">\(f(x)=ax+b\)</span>, com <span class="math inline">\(a,b\in\mathbb{R}\)</span> e <span class="math inline">\(a\neq0\)</span>, é chamada <strong>função afim</strong> ou <strong>função do 1.º grau</strong>. Se <span class="math inline">\(b=0\)</span>, <span class="math inline">\(f(x)=ax\)</span> é chamada <strong>linear</strong>. Seu gráfico é uma <strong>reta</strong>.</p>
 </div></div>
@@ -92,6 +93,43 @@
 </tbody>
 </table>
 </div></div>
+<h3 id="função-quadrática-2.º-grau">Função quadrática (2.º grau)</h3>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: função quadrática</div><div class="box-body">
+<p><span class="math inline">\(f(x)=ax^2+bx+c\)</span>, com <span class="math inline">\(a,b,c\in\mathbb{R}\)</span> e <span class="math inline">\(a\neq0\)</span>. Seu gráfico é uma <strong>parábola</strong>.</p>
+</div></div>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: roteiro para o esboço</div><div class="box-body">
+<ol>
+<li><p><strong>Concavidade</strong>: <span class="math inline">\(a&gt;0\)</span>, para cima (<span class="math inline">\(\cup\)</span>);  <span class="math inline">\(a&lt;0\)</span>, para baixo (<span class="math inline">\(\cap\)</span>).</p></li>
+<li><p><strong>Corte no eixo <span class="math inline">\(y\)</span></strong>: o ponto <span class="math inline">\((0,c)\)</span>.</p></li>
+<li><p><strong>Raízes</strong> (cortes no eixo <span class="math inline">\(x\)</span>): <span class="math inline">\(\Delta=b^2-4ac\)</span> e <span class="math inline">\(x=\frac{-b\pm\sqrt\Delta}{2a}\)</span> (se <span class="math inline">\(\Delta\ge0\)</span>).</p></li>
+<li><p><strong>Vértice</strong>: <span class="math inline">\(V=(x_V,y_V)\)</span>, com <span class="math inline">\(\displaystyle x_V=-\frac{b}{2a}\)</span>  e  <span class="math inline">\(\displaystyle y_V=f(x_V)=-\frac{\Delta}{4a}\)</span>. A reta <span class="math inline">\(x=x_V\)</span> é o <strong>eixo de simetria</strong>.</p></li>
+<li><p><strong>Imagem e extremos</strong>: se <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(y_V\)</span> é o valor <strong>mínimo</strong> e <span class="math inline">\(\operatorname{Im}(f)=[y_V,+\infty)\)</span>; se <span class="math inline">\(a&lt;0\)</span>, <span class="math inline">\(y_V\)</span> é o valor <strong>máximo</strong> e <span class="math inline">\(\operatorname{Im}(f)=(-\infty,y_V]\)</span>.</p></li>
+<li><p><strong>Crescimento</strong>: se <span class="math inline">\(a&gt;0\)</span>, decresce para <span class="math inline">\(x&lt;x_V\)</span> e cresce para <span class="math inline">\(x&gt;x_V\)</span> (o contrário se <span class="math inline">\(a&lt;0\)</span>).</p></li>
+</ol>
+</div></div>
+<figure>
+<img src="fig/aula07_fig2.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 2.</b> Parábola <span class="math inline">\(y=x^2-4x-5\)</span>: raízes <span class="math inline">\(-1\)</span> e <span class="math inline">\(5\)</span>, vértice <span class="math inline">\((2,-9)\)</span>, corte em <span class="math inline">\((0,-5)\)</span>.</figcaption>
+</figure>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: receita e lucro máximos</div><div class="box-body">
+<p>Se o preço depende da quantidade de forma linear, <span class="math inline">\(p=-mq+n\)</span>, então a receita <span class="math inline">\(R=p\cdot q=-mq^2+nq\)</span> é quadrática com <span class="math inline">\(a&lt;0\)</span>: há uma <strong>receita máxima</strong> no vértice. Analogamente, se <span class="math inline">\(L(q)=R(q)-C(q)\)</span> é quadrática com <span class="math inline">\(a&lt;0\)</span>, o <strong>lucro máximo</strong> ocorre em <span class="math inline">\(q_V=-\frac{b}{2a}\)</span>. Os zeros do lucro são os <strong>break-even points</strong>.</p>
+</div></div>
+<h3 id="funções-polinomiais-e-funções-potência">Funções polinomiais e funções potência</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: funções polinomiais e potência</div><div class="box-body">
+<ul>
+<li><p><strong>Polinomial</strong> de grau <span class="math inline">\(n\)</span>: <span class="math inline">\(f(x)=a_nx^n+\dots+a_1x+a_0\)</span>. As de grau 1 e 2 são a afim e a quadrática. O gráfico de uma polinomial de grau <span class="math inline">\(n\)</span> corta o eixo <span class="math inline">\(x\)</span> no máximo <span class="math inline">\(n\)</span> vezes e, para <span class="math inline">\(|x|\)</span> grande, comporta-se como o termo <span class="math inline">\(a_nx^n\)</span>.</p></li>
+<li><p><strong>Potência</strong>: <span class="math inline">\(y=a\cdot x^n\)</span>, com <span class="math inline">\(x\ge0\)</span> e <span class="math inline">\(a&gt;0\)</span> (Murolo, Cap. 5):</p>
+<ul>
+<li><p><span class="math inline">\(n&gt;1\)</span>: cresce a <strong>taxas crescentes</strong> (concavidade para cima) – ex.: <span class="math inline">\(y=0{,}25x^4\)</span>;</p></li>
+<li><p><span class="math inline">\(0&lt;n&lt;1\)</span>: cresce a <strong>taxas decrescentes</strong> (concavidade para baixo) – ex.: <span class="math inline">\(y=10\sqrt x\)</span> (rendimentos decrescentes);</p></li>
+<li><p><span class="math inline">\(n=1\)</span>: cresce a taxa constante (reta).</p></li>
+</ul></li>
+</ul>
+</div></div>
+<figure>
+<img src="fig/aula07_fig3.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 3.</b> À esquerda, <span class="math inline">\(y=(x+2)(x-1)(x-2)\)</span>; à direita, funções potência.</figcaption>
+</figure>
 <h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
 <div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – reta por dois pontos</div><div class="box-body">
 <p>Obtenha a função afim cujo gráfico passa por <span class="math inline">\(A(1;15)\)</span> e <span class="math inline">\(B(4;30)\)</span>.</p>
@@ -138,7 +176,7 @@
 <details class="sol"><summary>Ver solução</summary><div>
 <p>Com <span class="math inline">\(x\)</span> kg de legumes e <span class="math inline">\(y\)</span> kg de frutas: <span class="math inline">\(3x+4y=24\)</span>. Cortes: <span class="math inline">\(x=0\Rightarrow y=6\)</span>;  <span class="math inline">\(y=0\Rightarrow x=8\)</span>. Isolando <span class="math inline">\(y\)</span>: <span class="math inline">\(y=6-0{,}75x\)</span>, com <span class="math inline">\(0\le x\le8\)</span>.</p>
 <div class="center">
-<figure class="inline"><img src="fig/aula07_fig2.svg" alt="figura" loading="lazy"></figure>
+<figure class="inline"><img src="fig/aula07_fig4.svg" alt="figura" loading="lazy"></figure>
 </div>
 </div></details>
 </div></div>
@@ -147,7 +185,7 @@
 <details class="sol"><summary>Ver solução</summary><div>
 <p><span class="math inline">\(5q=3q+90\Rightarrow q=45\)</span>,  com <span class="math inline">\(R=C=225\)</span>.  <span class="math inline">\(L(q)=5q-(3q+90)=2q-90\)</span>. Lucro negativo para <span class="math inline">\(0\le q&lt;45\)</span>, nulo em <span class="math inline">\(q=45\)</span> e positivo para <span class="math inline">\(q&gt;45\)</span>.</p>
 <div class="center">
-<figure class="inline"><img src="fig/aula07_fig3.svg" alt="figura" loading="lazy"></figure>
+<figure class="inline"><img src="fig/aula07_fig5.svg" alt="figura" loading="lazy"></figure>
 </div>
 </div></details>
 </div></div>
@@ -156,7 +194,7 @@
 <details class="sol"><summary>Ver solução</summary><div>
 <p><span class="math inline">\(20-p=-\frac{20}3+\frac53p\)</span>. Multiplicando por 3: <span class="math inline">\(60-3p=-20+5p\Rightarrow 8p=80\Rightarrow p=10\)</span>. Quantidade: <span class="math inline">\(D(10)=10\)</span>.</p>
 <div class="center">
-<figure class="inline"><img src="fig/aula07_fig4.svg" alt="figura" loading="lazy"></figure>
+<figure class="inline"><img src="fig/aula07_fig6.svg" alt="figura" loading="lazy"></figure>
 </div>
 </div></details>
 </div></div>
@@ -166,10 +204,64 @@
 <p><span class="math inline">\(V(t)=20000-1250t\)</span>.  <span class="math inline">\(V(t)=10000\Rightarrow1250t=10000\Rightarrow t=8\)</span> anos.</p>
 </div></details>
 </div></div>
-<div class="box box-exres" id="exres8"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 8 – custo fixo e variável a partir de dois dados</div><div class="box-body">
-<p>Produzir 100 unidades custa <span class="math inline">\(\textrm{R\$}\,2.500{,}00\)</span> e produzir 300 unidades custa <span class="math inline">\(\textrm{R\$}\,4.500{,}00\)</span>. Supondo custo linear, determine o custo fixo e o custo variável unitário.</p>
+<div class="box box-exres" id="exres8"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 8 – esboço completo</div><div class="box-body">
+<p>Esboce <span class="math inline">\(y=-3x^2+6x+9\)</span>, indicando raízes, vértice, imagem e intervalos de crescimento.</p>
 <details class="sol"><summary>Ver solução</summary><div>
-<p><span class="math inline">\(c_v=a=\frac{4500-2500}{300-100}=10\)</span> reais por unidade.  <span class="math inline">\(2500=10\cdot100+C_F\Rightarrow C_F=1500\)</span>.  <span class="math inline">\(C(q)=10q+1500\)</span>.</p>
+<p><span class="math inline">\(a=-3&lt;0\)</span>: concavidade para baixo. Corte no eixo <span class="math inline">\(y\)</span>: <span class="math inline">\((0,9)\)</span>. Raízes: <span class="math inline">\(-3(x^2-2x-3)=0\Rightarrow x=-1\)</span> ou <span class="math inline">\(x=3\)</span>. Vértice: <span class="math inline">\(x_V=-\frac{6}{2(-3)}=1\)</span> e <span class="math inline">\(y_V=-3+6+9=12\)</span>. <span class="math inline">\(\operatorname{Im}(f)=(-\infty,12]\)</span>; crescente para <span class="math inline">\(x\le1\)</span> e decrescente para <span class="math inline">\(x\ge1\)</span>; máximo <span class="math inline">\(12\)</span> em <span class="math inline">\(x=1\)</span>.</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula07_fig7.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres9"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 9 – receita e lucro do vinho – Murolo, Cap. 3</div><div class="box-body">
+<p>O preço da garrafa de um vinho é <span class="math inline">\(p=-2q+400\)</span>, e o custo de produção é <span class="math inline">\(C=240q+2400\)</span>. (a) Obtenha a receita, a quantidade de receita máxima e a receita máxima. (b) Obtenha o lucro, os break-even points, o lucro máximo e as quantidades com lucro positivo.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) <span class="math inline">\(R=p\cdot q=-2q^2+400q\)</span>.  <span class="math inline">\(q_V=-\frac{400}{2(-2)}=100\)</span> garrafas e <span class="math inline">\(R(100)=-20000+40000=\textrm{R\$}\,20.000{,}00\)</span>.<br />
+(b) <span class="math inline">\(L=R-C=-2q^2+160q-2400\)</span>. Zeros: <span class="math inline">\(q^2-80q+1200=0\)</span>, <span class="math inline">\(\Delta=1600\)</span>, <span class="math inline">\(q=\frac{80\pm40}{2}\)</span>:  <span class="math inline">\(q=20\)</span> e <span class="math inline">\(q=60\)</span> (break-even). <span class="math inline">\(q_V=40\)</span> e <span class="math inline">\(L(40)=-3200+6400-2400=\textrm{R\$}\,800{,}00\)</span> (lucro máximo). Lucro positivo para <span class="math inline">\(20&lt;q&lt;60\)</span>.</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula07_fig8.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres10"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 10 – valor mínimo – Murolo, Cap. 3</div><div class="box-body">
+<p>O valor de uma ação é <span class="math inline">\(v=0{,}5t^2-8t+45\)</span>, com <span class="math inline">\(t\)</span> em dias de pregão. Após quanto tempo o valor é mínimo? Qual é esse valor? Em que período o valor decresce?</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(t_V=-\frac{-8}{2\cdot0{,}5}=8\)</span> dias e <span class="math inline">\(v(8)=32-64+45=\textrm{R\$}\,13{,}00\)</span>. Como <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(v\)</span> decresce para <span class="math inline">\(0\le t\le8\)</span> e cresce para <span class="math inline">\(t\ge8\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres11"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 11 – potência: taxas crescentes e decrescentes</div><div class="box-body">
+<p>A produção <span class="math inline">\(P\)</span> (toneladas) de uma fábrica em função do capital investido <span class="math inline">\(q\)</span> (milhares de reais) é modelada por (a) <span class="math inline">\(P=0{,}25q^4\)</span> ou por (b) <span class="math inline">\(P=0{,}25q^{0{,}5}\)</span>. Construa tabelas para <span class="math inline">\(q=0,1,2,3\)</span> e classifique o crescimento.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(q\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(0{,}25q^4\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0,25</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">20,25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(0{,}25q^{0{,}5}\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0,25</td>
+<td style="text-align: center;">0,354</td>
+<td style="text-align: center;">0,433</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Em (a) os acréscimos são <span class="math inline">\(0{,}25;\ 3{,}75;\ 16{,}25\)</span> (cada vez maiores): <strong>taxas crescentes</strong>. Em (b) os acréscimos são <span class="math inline">\(0{,}25;\ 0{,}104;\ 0{,}079\)</span> (cada vez menores): <strong>taxas decrescentes</strong>.</p>
 </div></details>
 </div></div>
 <h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
@@ -177,37 +269,71 @@
 <li><p>Para cada função, identifique <span class="math inline">\(a\)</span> e <span class="math inline">\(b\)</span>, diga se é crescente ou decrescente, determine o zero e esboce o gráfico: (a) <span class="math inline">\(y=2x-6\)</span>;  (b) <span class="math inline">\(y=-3x+9\)</span>;  (c) <span class="math inline">\(y=\frac x2+1\)</span>.</p></li>
 <li><p>Obtenha a equação da reta que passa por: (a) <span class="math inline">\(A(2;18)\)</span> e <span class="math inline">\(B(6;6)\)</span>;  (b) <span class="math inline">\(A(-2;10)\)</span> e <span class="math inline">\(B(6;30)\)</span>.</p></li>
 <li><p>(Murolo, Cap. 2) Um vendedor de planos de saúde recebe <span class="math inline">\(\textrm{R\$}\,300{,}00\)</span> de salário mais <span class="math inline">\(\textrm{R\$}\,5{,}00\)</span> por plano vendido. (a) Escreva o salário <span class="math inline">\(S\)</span> em função do número <span class="math inline">\(x\)</span> de planos. (b) Em um mês em que recebeu <span class="math inline">\(\textrm{R\$}\,1.550{,}00\)</span>, quantos planos vendeu? (c) Esboce o gráfico.</p></li>
-<li><p>(Murolo, Cap. 2) Um vendedor recebe <span class="math inline">\(\textrm{R\$}\,350{,}00\)</span> mais 3% do valor <span class="math inline">\(v\)</span> das vendas. Obtenha <span class="math inline">\(S(v)\)</span> e o valor das vendas em um mês em que o salário foi <span class="math inline">\(\textrm{R\$}\,800{,}00\)</span>.</p></li>
 <li><p>(Murolo, Cap. 2) Um capital de <span class="math inline">\(\textrm{R\$}\,250.000{,}00\)</span> é aplicado a juros simples de 3% ao mês. Obtenha <span class="math inline">\(J(t)\)</span> e <span class="math inline">\(M(t)\)</span>, o montante após um ano e o tempo necessário para o capital dobrar.</p></li>
 <li><p>(Murolo, Cap. 2) Um pintor dispõe de <span class="math inline">\(\textrm{R\$}\,1.200{,}00\)</span> para comprar tinta (<span class="math inline">\(\textrm{R\$}\,4{,}00\)</span>/litro) e verniz (<span class="math inline">\(\textrm{R\$}\,6{,}00\)</span>/litro). (a) Obtenha e represente a restrição orçamentária. (b) Represente no mesmo gráfico a nova restrição se o valor disponível passar a <span class="math inline">\(\textrm{R\$}\,1.500{,}00\)</span>. (c) E se, com <span class="math inline">\(\textrm{R\$}\,1.200{,}00\)</span>, o preço da tinta subir para <span class="math inline">\(\textrm{R\$}\,5{,}00\)</span>?</p></li>
 <li><p>Quando o preço de um produto é <span class="math inline">\(\textrm{R\$}\,40{,}00\)</span> a demanda é de 300 unidades; quando é <span class="math inline">\(\textrm{R\$}\,50{,}00\)</span>, a demanda é de 250 unidades. A oferta é <span class="math inline">\(q_o=10p-250\)</span>. (a) Obtenha a função demanda, supondo-a afim. (b) Determine o ponto de equilíbrio de mercado.</p></li>
 <li><p>Um produto é vendido por <span class="math inline">\(\textrm{R\$}\,25{,}00\)</span>, com custo variável de <span class="math inline">\(\textrm{R\$}\,15{,}00\)</span> por unidade e custo fixo de <span class="math inline">\(\textrm{R\$}\,4.000{,}00\)</span>. (a) Obtenha <span class="math inline">\(C\)</span>, <span class="math inline">\(R\)</span> e <span class="math inline">\(L\)</span>. (b) Determine o break-even point. (c) Qual o lucro com 600 unidades? (d) Quantas unidades geram lucro de <span class="math inline">\(\textrm{R\$}\,3.000{,}00\)</span>?</p></li>
-<li><p>Uma empresa tinha 120 funcionários em 2020 e 168 em 2026. Supondo crescimento linear, obtenha o número de funcionários em função do tempo e estime-o para 2030.</p></li>
 <li><p>Uma máquina comprada por <span class="math inline">\(\textrm{R\$}\,50.000{,}00\)</span> vale <span class="math inline">\(\textrm{R\$}\,14.000{,}00\)</span> após 8 anos (depreciação linear). Obtenha <span class="math inline">\(V(t)\)</span>, a depreciação anual e após quanto tempo a máquina terá valor contábil zero.</p></li>
 <li><p>A locadora <span class="math inline">\(A\)</span> cobra <span class="math inline">\(\textrm{R\$}\,100{,}00\)</span> por dia mais <span class="math inline">\(\textrm{R\$}\,0{,}80\)</span> por km; a locadora <span class="math inline">\(B\)</span> cobra <span class="math inline">\(\textrm{R\$}\,150{,}00\)</span> por dia mais <span class="math inline">\(\textrm{R\$}\,0{,}50\)</span> por km. Para um dia de aluguel, a partir de quantos quilômetros a locadora <span class="math inline">\(B\)</span> é mais vantajosa? Represente graficamente.</p></li>
+<li><p>(Murolo, Cap. 3) Esboce o gráfico a partir da concavidade, dos cortes nos eixos e do vértice, e dê a imagem:</p>
+<ol>
+<li><p><span class="math inline">\(y=x^2-8x+16\)</span></p></li>
+<li><p><span class="math inline">\(y=-x^2+4x-6\)</span></p></li>
+<li><p><span class="math inline">\(y=4x^2+12x+16\)</span></p></li>
+<li><p><span class="math inline">\(y=-2x^2-4x-2\)</span></p></li>
+<li><p><span class="math inline">\(y=x^2-6x+5\)</span></p></li>
+</ol></li>
+<li><p>(Murolo, Cap. 3) Para um produto, <span class="math inline">\(R=-2q^2+1000q\)</span> e <span class="math inline">\(C=200q+35000\)</span>. Obtenha:</p>
+<ol>
+<li><p>a quantidade de receita máxima e a receita máxima;</p></li>
+<li><p>os break-even points;</p></li>
+<li><p>as quantidades para as quais o lucro é positivo;</p></li>
+<li><p>a função lucro, a quantidade de lucro máximo e o lucro máximo.</p></li>
+</ol></li>
+<li><p>(Murolo, Cap. 3) O número de apólices vendidas por um corretor é <span class="math inline">\(N=-t^2+14t+32\)</span>, sendo <span class="math inline">\(t\)</span> o mês. (a) Faça uma tabela para <span class="math inline">\(t=1,\dots,10\)</span> e esboce o gráfico. (b) Em que mês as vendas são máximas e qual o máximo? (c) Qual a média mensal nos cinco primeiros meses?</p></li>
+<li><p>(Murolo, Cap. 3) A produção de um funcionário em função das horas trabalhadas é <span class="math inline">\(P=-2t^2+24t+128\)</span>. (a) Em que momento a produção é máxima? Qual o máximo? (b) Em que momento a função se anula? Interprete.</p></li>
+<li><p>(Murolo, Cap. 3) Uma pessoa investiu em ações de duas empresas por 12 meses; os valores seguiram <span class="math inline">\(A=t+10\)</span> e <span class="math inline">\(B=t^2-4t+10\)</span>. (a) Em que momentos as ações têm o mesmo valor? (b) Esboce os gráficos no mesmo sistema. (c) Qual a melhor aplicação após 3 meses? E após um ano?</p></li>
+<li><p>A demanda de um produto é <span class="math inline">\(q=200-4p\)</span>. (a) Escreva a receita em função do preço, <span class="math inline">\(R(p)=p\cdot q\)</span>. (b) Qual preço maximiza a receita? Qual a receita máxima e a quantidade vendida nesse caso?</p></li>
+<li><p>(a) Para <span class="math inline">\(P=2q^3\)</span> e <span class="math inline">\(P=10\sqrt q\)</span>, calcule <span class="math inline">\(P\)</span> em <span class="math inline">\(q=0,1,4,9\)</span> (e <span class="math inline">\(16\)</span> para a segunda) e classifique o crescimento (taxas crescentes ou decrescentes). (b) Esboce os gráficos.</p></li>
+<li><p>Determine <span class="math inline">\(k\)</span> para que a parábola <span class="math inline">\(y=x^2-6x+k\)</span>: (a) tenha uma única raiz; (b) não corte o eixo <span class="math inline">\(x\)</span>; (c) tenha valor mínimo igual a <span class="math inline">\(-4\)</span>.</p></li>
+</ol>
+<h2 id="sec4"><span class="num">4</span>Exercícios complementares</h2>
+<ol start="18">
+<li><p>Um táxi cobra bandeirada de <span class="math inline">\(\textrm{R\$}\,5{,}50\)</span> mais <span class="math inline">\(\textrm{R\$}\,3{,}20\)</span> por km. Escreva o custo <span class="math inline">\(C(x)\)</span> e determine quantos quilômetros é possível percorrer com <span class="math inline">\(\textrm{R\$}\,50{,}00\)</span>.</p></li>
+<li><p>O lucro de uma empresa, em função do preço <span class="math inline">\(p\)</span> cobrado, é <span class="math inline">\(L(p)=-5p^2+400p-6000\)</span>. Qual preço maximiza o lucro? Qual o lucro máximo? Para que preços há lucro?</p></li>
+<li><p>A oferta de um produto é <span class="math inline">\(S=-50+10p\)</span> e a demanda é <span class="math inline">\(D=250-5p\)</span>. Determine o equilíbrio de mercado e esboce as duas retas.</p></li>
 </ol>
 <h3 id="casa">Para estudar em casa</h3>
 <ul>
 <li><p>Murolo e Bonetto, Cap. 2: exercícios das pp. 31–36 (salários, juros simples, restrição orçamentária, custo/receita/lucro, obtenção da reta).</p></li>
-<li><p>Ler a seção “Sistemas Lineares e Funções do 1.º Grau” (p. 31) – ela será retomada na Aula 14.</p></li>
+<li><p>Murolo e Bonetto, Cap. 3: exercícios das pp. 58–61; Cap. 5: “Modelos de Função Potência” e “Função Polinomial e Preço de um Produto” (pp. 104–121).</p></li>
 </ul>
 <h2 id="respostas"><span class="num">✓</span>Respostas dos exercícios propostos</h2><details class="resp"><summary>Mostrar respostas (tente resolver antes!)</summary>
 <ol>
 <li><p>(a) <span class="math inline">\(a=2\)</span>, <span class="math inline">\(b=-6\)</span>, crescente, zero <span class="math inline">\(x=3\)</span>;  (b) <span class="math inline">\(a=-3\)</span>, <span class="math inline">\(b=9\)</span>, decrescente, zero <span class="math inline">\(x=3\)</span>;  (c) <span class="math inline">\(a=\frac12\)</span>, <span class="math inline">\(b=1\)</span>, crescente, zero <span class="math inline">\(x=-2\)</span>.</p></li>
 <li><p>(a) <span class="math inline">\(y=-3x+24\)</span>;  (b) <span class="math inline">\(y=2{,}5x+15\)</span>.</p></li>
 <li><p>(a) <span class="math inline">\(S=5x+300\)</span>;  (b) <span class="math inline">\(250\)</span> planos.</p></li>
-<li><p><span class="math inline">\(S(v)=0{,}03v+350\)</span>;  <span class="math inline">\(v=\textrm{R\$}\,15.000{,}00\)</span>.</p></li>
 <li><p><span class="math inline">\(J=7500t\)</span>;  <span class="math inline">\(M=250000+7500t\)</span>;  <span class="math inline">\(M(12)=\textrm{R\$}\,340.000{,}00\)</span>;  dobra quando <span class="math inline">\(7500t=250000\)</span>, isto é, <span class="math inline">\(t\approx33{,}3\)</span> meses.</p></li>
 <li><p>(a) <span class="math inline">\(4x+6y=1200\)</span> (cortes em <span class="math inline">\(x=300\)</span> e <span class="math inline">\(y=200\)</span>);  (b) <span class="math inline">\(4x+6y=1500\)</span>, reta paralela (cortes 375 e 250);  (c) <span class="math inline">\(5x+6y=1200\)</span> (cortes 240 e 200).</p></li>
 <li><p>(a) <span class="math inline">\(q_d=-5p+500\)</span>;  (b) <span class="math inline">\(p=\textrm{R\$}\,50{,}00\)</span> e <span class="math inline">\(q=250\)</span> unidades.</p></li>
 <li><p>(a) <span class="math inline">\(C=15q+4000\)</span>, <span class="math inline">\(R=25q\)</span>, <span class="math inline">\(L=10q-4000\)</span>;  (b) <span class="math inline">\(q=400\)</span>;  (c) <span class="math inline">\(\textrm{R\$}\,2.000{,}00\)</span>;  (d) <span class="math inline">\(700\)</span> unidades.</p></li>
-<li><p><span class="math inline">\(N(t)=120+8t\)</span> (<span class="math inline">\(t\)</span> em anos após 2020); em 2030: <span class="math inline">\(200\)</span> funcionários.</p></li>
 <li><p><span class="math inline">\(V(t)=50000-4500t\)</span>; depreciação de <span class="math inline">\(\textrm{R\$}\,4.500{,}00\)</span> por ano; valor zero em <span class="math inline">\(t\approx11{,}1\)</span> anos.</p></li>
 <li><p><span class="math inline">\(100+0{,}8x&gt;150+0{,}5x\iff x&gt;166{,}7\)</span>: a partir de 167 km.</p></li>
+<li><p>(a) raiz dupla <span class="math inline">\(4\)</span>, <span class="math inline">\(V(4,0)\)</span>, <span class="math inline">\(\operatorname{Im}=[0,+\infty)\)</span>;  (b) <span class="math inline">\(\Delta&lt;0\)</span>, <span class="math inline">\(V(2,-2)\)</span>, <span class="math inline">\(\operatorname{Im}=(-\infty,-2]\)</span>;  (c) <span class="math inline">\(\Delta&lt;0\)</span>, <span class="math inline">\(V(-\frac32,7)\)</span>, <span class="math inline">\(\operatorname{Im}=[7,+\infty)\)</span>;  (d) raiz dupla <span class="math inline">\(-1\)</span>, <span class="math inline">\(V(-1,0)\)</span>, <span class="math inline">\(\operatorname{Im}=(-\infty,0]\)</span>;  (e) raízes <span class="math inline">\(1\)</span> e <span class="math inline">\(5\)</span>, <span class="math inline">\(V(3,-4)\)</span>, <span class="math inline">\(\operatorname{Im}=[-4,+\infty)\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(q=250\)</span>, <span class="math inline">\(R=\textrm{R\$}\,125.000{,}00\)</span>;  (b) <span class="math inline">\(q=50\)</span> e <span class="math inline">\(q=350\)</span>;  (c) <span class="math inline">\(50&lt;q&lt;350\)</span>;  (d) <span class="math inline">\(L=-2q^2+800q-35000\)</span>, máximo em <span class="math inline">\(q=200\)</span>, <span class="math inline">\(L=\textrm{R\$}\,45.000{,}00\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(N\)</span>: <span class="math inline">\(45,56,65,72,77,80,81,80,77,72\)</span>;  (b) mês 7, com 81 apólices;  (c) <span class="math inline">\(315/5=63\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(t=6\)</span> h, <span class="math inline">\(P=200\)</span>;  (b) <span class="math inline">\(t=16\)</span> h (a raiz negativa <span class="math inline">\(t=-4\)</span> não tem sentido): fim da produção útil.</p></li>
+<li><p>(a) <span class="math inline">\(t^2-5t=0\)</span>: <span class="math inline">\(t=0\)</span> (valor 10) e <span class="math inline">\(t=5\)</span> (valor 15);  (c) após 3 meses: <span class="math inline">\(A=13\)</span> e <span class="math inline">\(B=7\)</span>, melhor <span class="math inline">\(A\)</span>; após 12 meses: <span class="math inline">\(A=22\)</span> e <span class="math inline">\(B=106\)</span>, melhor <span class="math inline">\(B\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(R(p)=-4p^2+200p\)</span>;  (b) <span class="math inline">\(p=\textrm{R\$}\,25{,}00\)</span>, <span class="math inline">\(R=\textrm{R\$}\,2.500{,}00\)</span>, <span class="math inline">\(q=100\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(2q^3\)</span>: <span class="math inline">\(0,2,128,1458\)</span> – taxas crescentes;  <span class="math inline">\(10\sqrt q\)</span>: <span class="math inline">\(0,10,20,30,40\)</span> (em <span class="math inline">\(q=0,1,4,9,16\)</span>) – para acréscimos iguais de <span class="math inline">\(q\)</span> os acréscimos de <span class="math inline">\(P\)</span> diminuem: taxas decrescentes.</p></li>
+<li><p>(a) <span class="math inline">\(\Delta=36-4k=0\Rightarrow k=9\)</span>;  (b) <span class="math inline">\(k&gt;9\)</span>;  (c) <span class="math inline">\(y_V=k-9=-4\Rightarrow k=5\)</span>.</p></li>
+<li><p><span class="math inline">\(C(x)=5{,}50+3{,}20x\)</span>;  <span class="math inline">\(x\approx13{,}9\)</span> km.</p></li>
+<li><p><span class="math inline">\(p=\textrm{R\$}\,40{,}00\)</span>;  <span class="math inline">\(L=\textrm{R\$}\,2.000{,}00\)</span>;  lucro para <span class="math inline">\(20&lt;p&lt;60\)</span>.</p></li>
+<li><p><span class="math inline">\(p=\textrm{R\$}\,20{,}00\)</span> e <span class="math inline">\(q=150\)</span> unidades.</p></li>
 </ol>
 
 </details>
-    <div class="nav-aulas"><a href="aula06.html"><small>← Aula anterior</small>Aula 6: Funções: Conceito, Gráfico, Operações, Composta e Inversa</a><a class="prox" href="aula08.html"><small>Próxima aula →</small>Aula 8: Função Quadrática e Funções Polinomiais</a></div>
+    <div class="nav-aulas"><a href="aula06.html"><small>← Aula anterior</small>Aula 6: Funções: Conceito, Gráfico, Operações, Composta e Inversa</a><a class="prox" href="aula08.html"><small>Próxima aula →</small>Aula 8: Funções Exponencial e Logarítmica</a></div>
   </main>
 </div>
 <footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>
