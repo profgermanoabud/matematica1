@@ -31,7 +31,7 @@
     info(p) { if (!p.c) return '—'; const xv = -p.d / p.c, yh = p.a / p.c; const num = p.a * xv + p.b;
       if (Math.abs(num) < 1e-9) return `O numerador também zera em \\(x=${tx(xv)}\\): a função é constante \\(=${tx(yh)}\\) (com um “buraco”), sem assíntota vertical.`;
       return `\\(\\lim_{x\\to${tx(xv)}^{\\pm}}f(x)=\\dfrac{${tx(num)}}{0^{\\pm}}=\\pm\\infty\\) ⇒ assíntota vertical \\(x=${tx(xv, 3)}\\)<br>\\(\\lim_{x\\to\\pm\\infty}f(x)=\\dfrac{${tx(p.a)}}{${tx(p.c)}}=${tx(yh, 3)}\\) ⇒ assíntota horizontal \\(y=${tx(yh, 3)}\\)`; },
-    desafio(p) { return p.c ? { q: 'Quanto vale \\(f(1000)\\)? (compare com a assíntota horizontal)', ans: (1000 * p.a + p.b) / (1000 * p.c + p.d), tol: 0.001 } : { q: 'f(0)?', ans: p.b / p.d }; }
+    desafio(p) { return p.c ? { q: 'Quanto vale \\(f(1000)\\)? (compare com a assíntota horizontal)', ans: (1000 * p.a + p.b) / (1000 * p.c + p.d), tol: 0.001 } : { q: 'Quanto vale \\(f(0)\\)?', ans: p.b / p.d }; }
   });
 
   /* LAB 3 – despoluição */

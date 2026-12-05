@@ -63,6 +63,6 @@
       P.pt(p.x1, p.y1, { color: C.laranja, label: `(${p.x1} ; ${p.y1})` }); P.pt(p.x2, p.y2, { color: C.verde, label: `(${p.x2} ; ${p.y2})` }); },
     info(p) { if (p.x1 === p.x2) return 'Escolha \\(x_1\\ne x_2\\).'; const a = Math.pow(p.y2 / p.y1, 1 / (p.x2 - p.x1)), b = p.y1 / Math.pow(a, p.x1);
       return `\\(a=\\left(\\frac{${p.y2}}{${p.y1}}\\right)^{1/${p.x2 - p.x1}}\\approx${tx(a, 4)}\\), \\(b\\approx${tx(b, 3)}\\) ⇒ \\(y\\approx${tx(b, 3)}\\cdot${tx(a, 4)}^x\\)`; },
-    desafio(p) { if (p.x1 === p.x2) return { q: '—', ans: 0 }; const a = Math.pow(p.y2 / p.y1, 1 / (p.x2 - p.x1)); return { q: 'Qual o fator multiplicativo \\(a\\)?', ans: a, tol: 0.005 }; }
+    desafio(p) { if (p.x1 === p.x2) return { q: 'Escolha dois pontos com abscissas \\(x_1\\neq x_2\\) para gerar um desafio.', ans: 0 }; const a = Math.pow(p.y2 / p.y1, 1 / (p.x2 - p.x1)); return { q: 'Qual o fator multiplicativo \\(a\\)?', ans: a, tol: 0.005 }; }
   });
 })();

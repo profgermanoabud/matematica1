@@ -46,7 +46,10 @@
       const A = { a: p.a1, fa: p.tA[0] === 'c', b: p.b1, fb: p.tA[1] === 'c' }, B = { a: p.a2, fa: p.tB[0] === 'c', b: p.b2, fb: p.tB[1] === 'c' };
       return `\\(A=${itex(A)}\\), \\(B=${itex(B)}\\)<br>\\(${nm}=${r.length ? r.map(itex).join('\\cup') : '\\varnothing'}\\)`; },
     desafio(p) { const r = opInt(Object.assign({}, p, { op: 'int' })); const comp = r.reduce((s, I) => s + (I.b - I.a), 0);
-      return { q: 'Qual o comprimento total de \\(A\\cap B\\) (diferença entre os extremos; 0 se for vazio ou um ponto)?', ans: comp }; }
+      const A = { a: p.a1, fa: p.tA[0] === 'c', b: p.b1, fb: p.tA[1] === 'c' }, B = { a: p.a2, fa: p.tB[0] === 'c', b: p.b2, fb: p.tB[1] === 'c' };
+      const res = r.length ? r.map(itex).join('\\cup') : '\\varnothing';
+      return { q: `Com \\(A=${itex(A)}\\) e \\(B=${itex(B)}\\), determine \\(A\\cap B\\) e responda: qual é o <b>comprimento</b> desse intervalo, isto é, extremo direito menos extremo esquerdo? <small>(Se a interseção for vazia, o comprimento é 0.)</small>`,
+        ans: comp, show: `\\(A\\cap B=${res}\\), comprimento \\(=${Lab.tx(comp,3)}\\)` }; }
   });
 
   /* LAB 2 – porcentagens sucessivas */
