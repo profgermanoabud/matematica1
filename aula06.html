@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 6: Funções: Conceito, Gráfico, Operações, Composta e Inversa – Matemática 1 (FAMAT39101)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem('mat1-escuro')==='1')document.documentElement.classList.add('escuro')}catch(e){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 6: Funções: Conceito, Gráfico, Operações, Composta e Inversa</b></div>
+    <div class="botoes-topo">
+      <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
+      <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
+    </div>
+    <img class="logo-ime" src="assets/ime_compacta.png" alt="IME-UFU">
+  </div>
+  <div class="progresso" id="barra"></div>
+</header>
+
+<section class="heroi">
+  <div class="in">
+    <span class="selo">📘 Aula 6 de 14 · 14/04/2027</span>
+    <h1>Aula 6: <span>Funções: Conceito, Gráfico, Operações, Composta e Inversa</span></h1>
+    <div class="chips"><span class="chip">⏱ 120–140 min</span><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
+    <p class="prog"><b>Programa:</b> 3. Funções – 3.1 Domínio, contradomínio, imagem e gráfico; 3.2 Operações com funções; 3.4 Funções injetoras, sobrejetoras e bijetoras; 3.5 Composição e inversão de funções.</p>
+    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – Cap. 1 – Conceito de Função e Função Composta (pp. 1–11) e Cap. 5 – Função Inversa (pp. 128–131)</p>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
+  <main id="conteudo">
+    <div class="grade-abertura">
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Compreender função como relação de dependência entre grandezas; determinar domínio e imagem; ler gráficos (zeros, crescimento, máximos e mínimos); operar com funções (lucro, custo médio); classificar funções em injetoras, sobrejetoras e bijetoras; compor funções e obter inversas, com aplicações a demanda, custo e preço.</p></div>
+      <div class="cartao"><h3>🗓 Roteiro sugerido</h3><ul class="linha-tempo"><li><span class="t">0–20 min</span><span>Resumo: conceito, domínio, imagem, gráfico e operações (Seções 1.1–1.3).</span></li><li><span class="t">20–50 min</span><span>Exercícios resolvidos 1 a 5.</span></li><li><span class="t">50–65 min</span><span>Resumo: injetora/sobrejetora/bijetora, composta e inversa (Seções 1.4–1.5).</span></li><li><span class="t">65–85 min</span><span>Exercícios resolvidos 6 a 9.</span></li><li><span class="t">85–135 min</span><span>Exercícios propostos; correção dos Exercícios 2, 5, 8 e 10.</span></li><li><span class="t">135–140 min</span><span>Fechamento.</span></li></ul></div>
+    </div>
+<h2 id="sec1"><span class="num">1</span>Resumo da teoria</h2>
+<h3 id="conceito-de-função-domínio-e-imagem">Conceito de função, domínio e imagem</h3>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: função</div><div class="box-body">
+<p>Uma <strong>função</strong> <span class="math inline">\(f:A\to B\)</span> associa <strong>a cada</strong> <span class="math inline">\(x\in A\)</span> <strong>um único</strong> <span class="math inline">\(y=f(x)\in B\)</span>.  <span class="math inline">\(A=\operatorname{Dom}(f)\)</span> é o <strong>domínio</strong>, <span class="math inline">\(B\)</span> o <strong>contradomínio</strong> e <span class="math inline">\(\operatorname{Im}(f)=\{f(x)\mid x\in A\}\)</span> a <strong>imagem</strong>. <span class="math inline">\(x\)</span> é a variável independente; <span class="math inline">\(y\)</span>, a dependente.</p>
+</div></div>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: restrições para o domínio (em <span class="math inline">\(\mathbb{R}\)</span>)</div><div class="box-body">
+<p>Denominador <span class="math inline">\(\neq0\)</span>;  radicando de raiz de índice par <span class="math inline">\(\ge0\)</span>;  logaritmando <span class="math inline">\(&gt;0\)</span>.  Em problemas práticos há também o <strong>domínio prático</strong> (quantidades e preços não negativos, capacidade máxima etc.).</p>
+</div></div>
+<h3 id="gráfico-e-leitura-de-gráficos">Gráfico e leitura de gráficos</h3>
+<p>O <strong>gráfico</strong> de <span class="math inline">\(f\)</span> é o conjunto dos pontos <span class="math inline">\((x,f(x))\)</span>. Uma curva é gráfico de função de <span class="math inline">\(x\)</span> se <strong>toda reta vertical a corta no máximo uma vez</strong>. No gráfico lemos: domínio (projeção no eixo <span class="math inline">\(x\)</span>), imagem (projeção no eixo <span class="math inline">\(y\)</span>), zeros (cortes no eixo <span class="math inline">\(x\)</span>), intervalos de crescimento/decrescimento, máximos/mínimos e sinal.</p>
+<figure>
+<img src="fig/aula06_fig1.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 1.</b> Gráfico de uma função <span class="math inline">\(f\)</span> (Exercício resolvido 2).</figcaption>
+</figure>
+<h3 id="operações-com-funções">Operações com funções</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: operações e aplicações</div><div class="box-body">
+<p>Para <span class="math inline">\(x\in\operatorname{Dom}(f)\cap\operatorname{Dom}(g)\)</span>:  <span class="math inline">\((f\pm g)(x)=f(x)\pm g(x)\)</span>,  <span class="math inline">\((f\cdot g)(x)=f(x)g(x)\)</span>,  <span class="math inline">\(\left(\frac fg\right)(x)=\frac{f(x)}{g(x)}\)</span> (<span class="math inline">\(g(x)\neq0\)</span>).</p>
+<p><strong>Na Administração:</strong> lucro <span class="math inline">\(L=R-C\)</span> (diferença); receita <span class="math inline">\(R(q)=p(q)\cdot q\)</span> (produto); custo médio <span class="math inline">\(C_{me}(q)=\frac{C(q)}{q}\)</span> (quociente).</p>
+</div></div>
+<h3 id="funções-injetoras-sobrejetoras-e-bijetoras">Funções injetoras, sobrejetoras e bijetoras</h3>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição</div><div class="box-body">
+<p><span class="math inline">\(f:A\to B\)</span> é <strong>injetora</strong> se <span class="math inline">\(x_1\neq x_2\Rightarrow f(x_1)\neq f(x_2)\)</span>; <strong>sobrejetora</strong> se <span class="math inline">\(\operatorname{Im}(f)=B\)</span>; <strong>bijetora</strong> se for injetora e sobrejetora. <strong>Pelo gráfico:</strong> injetora <span class="math inline">\(\iff\)</span> toda reta horizontal corta o gráfico no máximo uma vez; sobrejetora <span class="math inline">\(\iff\)</span> toda reta horizontal <span class="math inline">\(y=k\)</span>, <span class="math inline">\(k\in B\)</span>, corta o gráfico pelo menos uma vez.</p>
+</div></div>
+<figure>
+<img src="fig/aula06_fig2.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 2.</b> Classificação por diagramas de flechas.</figcaption>
+</figure>
+<h3 id="função-composta-e-função-inversa">Função composta e função inversa</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: composta</div><div class="box-body">
+<p><span class="math inline">\((f\circ g)(x)=f\big(g(x)\big)\)</span>: primeiro aplica-se <span class="math inline">\(g\)</span>, depois <span class="math inline">\(f\)</span>. O domínio é formado pelos <span class="math inline">\(x\in\operatorname{Dom}(g)\)</span> com <span class="math inline">\(g(x)\in\operatorname{Dom}(f)\)</span>. Em geral <span class="math inline">\(f\circ g\neq g\circ f\)</span>. <strong>Exemplo:</strong> se <span class="math inline">\(q=q(n)\)</span> (produção em função do número de funcionários) e <span class="math inline">\(C=C(q)\)</span>, então o custo em função de <span class="math inline">\(n\)</span> é <span class="math inline">\(C(q(n))\)</span>.</p>
+</div></div>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: inversa</div><div class="box-body">
+<p>Se <span class="math inline">\(f:A\to B\)</span> é <strong>bijetora</strong>, existe <span class="math inline">\(f^{-1}:B\to A\)</span> com <span class="math inline">\(f^{-1}(y)=x\iff f(x)=y\)</span>.  <strong>Como obter:</strong> escreva <span class="math inline">\(y=f(x)\)</span>, isole <span class="math inline">\(x\)</span> e (opcionalmente) troque as letras.  Os gráficos de <span class="math inline">\(f\)</span> e <span class="math inline">\(f^{-1}\)</span> são <strong>simétricos em relação à reta</strong> <span class="math inline">\(y=x\)</span>. <strong>Exemplo:</strong> a demanda <span class="math inline">\(q=100-4p\)</span> tem inversa <span class="math inline">\(p=25-\frac q4\)</span> (preço para vender <span class="math inline">\(q\)</span> unidades).</p>
+</div></div>
+<figure>
+<img src="fig/aula06_fig3.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 3.</b> Uma função e sua inversa: simetria em relação a <span class="math inline">\(y=x\)</span>.</figcaption>
+</figure>
+<h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
+<div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – valor numérico e domínios</div><div class="box-body">
+<p>Para <span class="math inline">\(f(x)=x^2-3x+1\)</span>, calcule <span class="math inline">\(f(-2)\)</span> e <span class="math inline">\(f(a+1)\)</span>. Determine o domínio de <span class="math inline">\(g(x)=\dfrac{\sqrt{x+2}}{x-5}\)</span> e de <span class="math inline">\(h(x)=\ln(x-1)\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(f(-2)=4+6+1=11\)</span>;  <span class="math inline">\(f(a+1)=a^2+2a+1-3a-3+1=a^2-a-1\)</span>. <span class="math inline">\(\operatorname{Dom}(g)\)</span>: <span class="math inline">\(x+2\ge0\)</span> e <span class="math inline">\(x\neq5\)</span>, ou seja, <span class="math inline">\([-2,5)\cup(5,+\infty)\)</span>.  <span class="math inline">\(\operatorname{Dom}(h)=(1,+\infty)\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres2"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 2 – leitura de gráfico</div><div class="box-body">
+<p>Para a função da figura indicada, determine domínio, imagem, zeros, intervalos de crescimento e de decrescimento, máximo e mínimo.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(\operatorname{Dom}=[-2,5]\)</span>, <span class="math inline">\(\operatorname{Im}=[-1,3]\)</span>. Zeros: no trecho <span class="math inline">\(y=3-\frac43x\)</span> (de <span class="math inline">\(x=0\)</span> a <span class="math inline">\(3\)</span>), <span class="math inline">\(x=\frac94\)</span>; no trecho <span class="math inline">\(y=-1+\frac32(x-3)\)</span>, <span class="math inline">\(x=\frac{11}3\)</span>. Crescente em <span class="math inline">\([-2,0]\)</span> e <span class="math inline">\([3,5]\)</span>; decrescente em <span class="math inline">\([0,3]\)</span>. Máximo <span class="math inline">\(3\)</span> (em <span class="math inline">\(x=0\)</span>), mínimo <span class="math inline">\(-1\)</span> (em <span class="math inline">\(x=3\)</span>).</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres3"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 3 – demanda – Murolo, Cap. 1</div><div class="box-body">
+<p>A demanda é <span class="math inline">\(q=100-4p\)</span>. Calcule <span class="math inline">\(q(5)\)</span>, o preço para <span class="math inline">\(q=32\)</span> e o domínio prático.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(q(5)=80\)</span>;  <span class="math inline">\(32=100-4p\Rightarrow p=17\)</span>;  <span class="math inline">\(p\ge0\)</span> e <span class="math inline">\(q\ge0\Rightarrow0\le p\le25\)</span>. A função é decrescente.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – operações: lucro e custo médio</div><div class="box-body">
+<p>Com <span class="math inline">\(R(q)=50q\)</span> e <span class="math inline">\(C(q)=20q+1500\)</span>, obtenha o lucro e o custo médio, e calcule-os para <span class="math inline">\(q=100\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(L(q)=30q-1500\)</span>,  <span class="math inline">\(L(100)=\textrm{R\$}\,1.500{,}00\)</span>.  <span class="math inline">\(C_{me}(q)=20+\frac{1500}{q}\)</span>,  <span class="math inline">\(C_{me}(100)=\textrm{R\$}\,35{,}00\)</span> por unidade.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – função por partes</div><div class="box-body">
+<p>Uma conta de água cobra <span class="math inline">\(\textrm{R\$}\,30{,}00\)</span> até <span class="math inline">\(10\,\text{m}^3\)</span> e <span class="math inline">\(\textrm{R\$}\,5{,}00\)</span> por m<span class="math inline">\(^3\)</span> excedente. Escreva <span class="math inline">\(f(x)\)</span> e calcule <span class="math inline">\(f(8)\)</span> e <span class="math inline">\(f(16)\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(f(x)=30\)</span> se <span class="math inline">\(0\le x\le10\)</span>;  <span class="math inline">\(f(x)=30+5(x-10)\)</span> se <span class="math inline">\(x&gt;10\)</span>.  <span class="math inline">\(f(8)=30\)</span> e <span class="math inline">\(f(16)=60\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres6"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 6 – classificação</div><div class="box-body">
+<p>Classifique: (a) <span class="math inline">\(f:\mathbb{R}\to\mathbb{R}\)</span>, <span class="math inline">\(f(x)=2x+3\)</span>;  (b) <span class="math inline">\(f:\mathbb{R}\to\mathbb{R}\)</span>, <span class="math inline">\(f(x)=x^2\)</span>;  (c) <span class="math inline">\(f:[0,+\infty)\to[0,+\infty)\)</span>, <span class="math inline">\(f(x)=x^2\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) Bijetora (crescente e, para cada <span class="math inline">\(y\)</span>, <span class="math inline">\(x=\frac{y-3}2\)</span>).  (b) Nenhuma: <span class="math inline">\(f(-2)=f(2)\)</span> e <span class="math inline">\(-1\notin\operatorname{Im}(f)\)</span>.  (c) Bijetora.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres7"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 7 – compostas</div><div class="box-body">
+<p>Sendo <span class="math inline">\(f(x)=x^2+1\)</span> e <span class="math inline">\(g(x)=2x-3\)</span>, calcule <span class="math inline">\(f(g(x))\)</span> e <span class="math inline">\(g(f(x))\)</span>. Se <span class="math inline">\(q=20n\)</span> e <span class="math inline">\(C(q)=5q+300\)</span>, obtenha o custo em função de <span class="math inline">\(n\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(f(g(x))=(2x-3)^2+1=4x^2-12x+10\)</span>;  <span class="math inline">\(g(f(x))=2x^2-1\)</span>.  <span class="math inline">\(C(q(n))=100n+300\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres8"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 8 – inversas</div><div class="box-body">
+<p>Obtenha a inversa de <span class="math inline">\(f(x)=3x-6\)</span> e de <span class="math inline">\(g(x)=\dfrac{2x+1}{x-3}\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(y=3x-6\Rightarrow x=\frac{y+6}3\)</span>:  <span class="math inline">\(f^{-1}(x)=\frac{x+6}3\)</span>.<br />
+<span class="math inline">\(y(x-3)=2x+1\Rightarrow x(y-2)=3y+1\Rightarrow g^{-1}(x)=\dfrac{3x+1}{x-2}\)</span>, <span class="math inline">\(x\neq2\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres9"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 9 – custo unitário como composta – Murolo, Cap. 1</div><div class="box-body">
+<p>Com <span class="math inline">\(C=3q+60\)</span> e <span class="math inline">\(c_u=\frac Cq\)</span>, obtenha <span class="math inline">\(c_u(q)\)</span> e calcule para <span class="math inline">\(q=10\)</span>, <span class="math inline">\(100\)</span> e <span class="math inline">\(1000\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(c_u=3+\frac{60}q\)</span>:  <span class="math inline">\(9\)</span>; <span class="math inline">\(3{,}60\)</span>; <span class="math inline">\(3{,}06\)</span>. O custo fixo se “dilui” e <span class="math inline">\(c_u\)</span> se aproxima de <span class="math inline">\(3\)</span> – ideia formalizada com limites na Aula 12.</p>
+</div></details>
+</div></div>
+<h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
+<ol>
+<li><p>Para <span class="math inline">\(f(x)=2x^2-x+3\)</span>, calcule <span class="math inline">\(f(-1)\)</span>, <span class="math inline">\(f\!\left(\frac12\right)\)</span> e simplifique <span class="math inline">\(f(x+h)-f(x)\)</span>.</p></li>
+<li><p>Determine o domínio:</p>
+<ol>
+<li><p><span class="math inline">\(\dfrac{2x}{x^2-9}\)</span></p></li>
+<li><p><span class="math inline">\(\sqrt{10-2x}\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{\sqrt{x-1}}{x-4}\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{1}{\sqrt{x^2-4}}\)</span></p></li>
+<li><p><span class="math inline">\(\log(5-x)\)</span></p></li>
+<li><p><span class="math inline">\(\sqrt{x^2-5x+6}\)</span></p></li>
+</ol></li>
+<li><p>(Murolo, Cap. 1) O custo unitário para produzir <span class="math inline">\(q\)</span> unidades é <span class="math inline">\(c_u=\dfrac{200}{q}+10\)</span>. (a) Calcule <span class="math inline">\(c_u\)</span> para <span class="math inline">\(q=10\)</span>, <span class="math inline">\(100\)</span> e <span class="math inline">\(1.000\)</span>. (b) Para que <span class="math inline">\(q\)</span> temos <span class="math inline">\(c_u=\textrm{R\$}\,14{,}00\)</span>? (c) A função é crescente ou decrescente?</p></li>
+<li><p>(Murolo, Cap. 1) O lucro unitário é <span class="math inline">\(l=-p^2+10p-21\)</span>. (a) Tabele <span class="math inline">\(l\)</span> para <span class="math inline">\(p=0,1,\dots,10\)</span> e esboce o gráfico. (b) Qual preço dá o maior lucro unitário? (c) Para que preços há lucro?</p></li>
+<li><p>Sejam <span class="math inline">\(f(x)=x-2\)</span> e <span class="math inline">\(g(x)=x^2-4\)</span>. Determine <span class="math inline">\(f+g\)</span>, <span class="math inline">\(f\cdot g\)</span>, <span class="math inline">\(\frac gf\)</span> e <span class="math inline">\(\frac fg\)</span>, com os domínios.</p></li>
+<li><p>O gráfico mostra o valor (R$) de uma ação de janeiro (<span class="math inline">\(t=1\)</span>) a dezembro (<span class="math inline">\(t=12\)</span>).</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula06_fig4.svg" alt="figura" loading="lazy"></figure>
+</div>
+<p>Determine: (a) o valor em abril e em setembro; (b) os meses em que valeu <span class="math inline">\(\textrm{R\$}\,2{,}00\)</span>; (c) os meses de maior e de menor valor; (d) os períodos de alta e de baixa.</p></li>
+<li><p>Classifique em injetora, sobrejetora, bijetora ou nenhuma: (a) <span class="math inline">\(f:\mathbb{R}\to\mathbb{R}\)</span>, <span class="math inline">\(f(x)=5-2x\)</span>;  (b) <span class="math inline">\(f:\mathbb{R}\to\mathbb{R}\)</span>, <span class="math inline">\(f(x)=|x|\)</span>;  (c) <span class="math inline">\(f:\mathbb{R}\to(0,+\infty)\)</span>, <span class="math inline">\(f(x)=2^x\)</span>;  (d) <span class="math inline">\(f:\mathbb{R}\to\mathbb{R}\)</span>, <span class="math inline">\(f(x)=2^x\)</span>.</p></li>
+<li><p>Sendo <span class="math inline">\(f(x)=2x-1\)</span>, <span class="math inline">\(g(x)=x^2\)</span> e <span class="math inline">\(h(x)=\frac1x\)</span>, calcule: (a) <span class="math inline">\(f(g(3))\)</span>; (b) <span class="math inline">\(g(f(3))\)</span>; (c) <span class="math inline">\(f\circ g\)</span>; (d) <span class="math inline">\(g\circ f\)</span>; (e) <span class="math inline">\(f\circ h\)</span>; (f) <span class="math inline">\(f\circ f\)</span>.</p></li>
+<li><p>O lucro mensal de uma loja é <span class="math inline">\(L=0{,}2v-5000\)</span>, com <span class="math inline">\(v\)</span> as vendas (R$), e <span class="math inline">\(v=40000+8x\)</span>, com <span class="math inline">\(x\)</span> o investimento em propaganda. Obtenha <span class="math inline">\(L(x)\)</span> e o lucro para <span class="math inline">\(x=\textrm{R\$}\,5.000{,}00\)</span>.</p></li>
+<li><p>Determine a inversa: (a) <span class="math inline">\(f(x)=4x+8\)</span>;  (b) <span class="math inline">\(f(x)=x^3+2\)</span>;  (c) <span class="math inline">\(f(x)=\dfrac{x+2}{x-1}\)</span>;  (d) <span class="math inline">\(f:[0,+\infty)\to[-3,+\infty)\)</span>, <span class="math inline">\(f(x)=x^2-3\)</span>.</p></li>
+<li><p>A oferta é <span class="math inline">\(p=2q+10\)</span> e a demanda é <span class="math inline">\(p=60-0{,}5q\)</span>. (a) Escreva a quantidade em função do preço em cada caso (inversas). (b) Determine o equilíbrio de mercado.</p></li>
+</ol>
+<h3 id="casa">Para estudar em casa</h3>
+<ul>
+<li><p>Murolo e Bonetto, Cap. 1: exercícios das pp. 9–11 (Exercícios 1 a 8).</p></li>
+<li><p>Murolo e Bonetto, Cap. 5: “Função Inversa” e “Existência da Função Inversa” (pp. 128–131).</p></li>
+</ul>
+<h2 id="respostas"><span class="num">✓</span>Respostas dos exercícios propostos</h2><details class="resp"><summary>Mostrar respostas (tente resolver antes!)</summary>
+<ol>
+<li><p><span class="math inline">\(f(-1)=6\)</span>;  <span class="math inline">\(f(\frac12)=3\)</span>;  <span class="math inline">\(4xh+2h^2-h\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(\mathbb{R}-\{\pm3\}\)</span>; (b) <span class="math inline">\((-\infty,5]\)</span>; (c) <span class="math inline">\([1,4)\cup(4,+\infty)\)</span>; (d) <span class="math inline">\((-\infty,-2)\cup(2,+\infty)\)</span>; (e) <span class="math inline">\((-\infty,5)\)</span>; (f) <span class="math inline">\((-\infty,2]\cup[3,+\infty)\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(30\)</span>; <span class="math inline">\(12\)</span>; <span class="math inline">\(10{,}20\)</span>;  (b) <span class="math inline">\(q=50\)</span>;  (c) decrescente.</p></li>
+<li><p>(a) <span class="math inline">\(-21,-12,-5,0,3,4,3,0,-5,-12,-21\)</span>;  (b) <span class="math inline">\(p=5\)</span> (<span class="math inline">\(l=4\)</span>);  (c) <span class="math inline">\(3&lt;p&lt;7\)</span>.</p></li>
+<li><p><span class="math inline">\(x^2+x-6\)</span>;  <span class="math inline">\(x^3-2x^2-4x+8\)</span>;  <span class="math inline">\(x+2\)</span> (<span class="math inline">\(x\neq2\)</span>);  <span class="math inline">\(\frac1{x+2}\)</span> (<span class="math inline">\(x\neq\pm2\)</span>).</p></li>
+<li><p>(a) <span class="math inline">\(\textrm{R\$}\,4{,}00\)</span> e <span class="math inline">\(\textrm{R\$}\,3{,}00\)</span>; (b) <span class="math inline">\(t=1,6,8\)</span>; (c) maior em abril e dezembro, menor em julho; (d) alta: jan–fev, mar–abr, jul–out, nov–dez; baixa: fev–mar, abr–jul, out–nov.</p></li>
+<li><p>(a) bijetora; (b) nenhuma; (c) bijetora; (d) injetora, não sobrejetora.</p></li>
+<li><p>(a) <span class="math inline">\(17\)</span>; (b) <span class="math inline">\(25\)</span>; (c) <span class="math inline">\(2x^2-1\)</span>; (d) <span class="math inline">\(4x^2-4x+1\)</span>; (e) <span class="math inline">\(\frac2x-1\)</span>; (f) <span class="math inline">\(4x-3\)</span>.</p></li>
+<li><p><span class="math inline">\(L(x)=3000+1{,}6x\)</span>;  <span class="math inline">\(\textrm{R\$}\,11.000{,}00\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(\frac{x-8}4\)</span>; (b) <span class="math inline">\(\sqrt[3]{x-2}\)</span>; (c) <span class="math inline">\(\frac{x+2}{x-1}\)</span> (é a própria inversa); (d) <span class="math inline">\(\sqrt{x+3}\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(q=\frac{p-10}2\)</span> e <span class="math inline">\(q=120-2p\)</span>;  (b) <span class="math inline">\(q=20\)</span>, <span class="math inline">\(p=\textrm{R\$}\,50{,}00\)</span>.</p></li>
+</ol>
+
+</details>
+    <div class="nav-aulas"><a href="aula05.html"><small>← Aula anterior</small>Aula 5: Valor Absoluto e Logaritmos</a><a class="prox" href="aula07.html"><small>Próxima aula →</small>Aula 7: Função Afim (1.º Grau) e Aplicações</a></div>
+  </main>
+</div>
+<footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>
+
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/lab.js"></script>
+<script defer src="assets/aula06.js"></script>
+<script defer src="assets/pagina.js"></script>
+</body>
+</html>

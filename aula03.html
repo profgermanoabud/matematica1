@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 3: Equações e Inequações de 1.º e 2.º Graus – Matemática 1 (FAMAT39101)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem('mat1-escuro')==='1')document.documentElement.classList.add('escuro')}catch(e){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 3: Equações e Inequações de 1.º e 2.º Graus</b></div>
+    <div class="botoes-topo">
+      <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
+      <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
+    </div>
+    <img class="logo-ime" src="assets/ime_compacta.png" alt="IME-UFU">
+  </div>
+  <div class="progresso" id="barra"></div>
+</header>
+
+<section class="heroi">
+  <div class="in">
+    <span class="selo">📘 Aula 3 de 14 · 17/03/2027</span>
+    <h1>Aula 3: <span>Equações e Inequações de 1.º e 2.º Graus</span></h1>
+    <div class="chips"><span class="chip">⏱ 120–140 min</span><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
+    <p class="prog"><b>Programa:</b> 2. Números Reais – 2.3 Equações e inequações de 1.º e 2.º graus.</p>
+    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – material complementar “Apêndice E – Equações” e “Apêndice F – Inequações”; Cap. 2 (break-even point)</p>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
+  <main id="conteudo">
+    <div class="grade-abertura">
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Resolver equações de 1.º e 2.º graus e equações redutíveis (biquadradas); resolver inequações de 1.º e 2.º graus e sistemas de inequações, apresentando o conjunto solução na forma de intervalo; modelar problemas de custo, receita e lucro.</p></div>
+      <div class="cartao"><h3>🗓 Roteiro sugerido</h3><ul class="linha-tempo"><li><span class="t">0–20 min</span><span>Resumo: equações de 1.º e 2.º graus (Bhaskara, discriminante, soma e produto).</span></li><li><span class="t">20–45 min</span><span>Exercícios resolvidos 1 a 5.</span></li><li><span class="t">45–60 min</span><span>Resumo: inequações (estudo do sinal da reta e da parábola).</span></li><li><span class="t">60–80 min</span><span>Exercícios resolvidos 6 a 9.</span></li><li><span class="t">80–135 min</span><span>Exercícios propostos; correção dos Exercícios 3, 8, 9 e 11.</span></li><li><span class="t">135–140 min</span><span>Fechamento.</span></li></ul></div>
+    </div>
+<h2 id="sec1"><span class="num">1</span>Resumo da teoria</h2>
+<h3 id="equações-de-1.º-grau">Equações de 1.º grau</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: equação do 1.º grau</div><div class="box-body">
+<p>Toda equação que pode ser escrita como <span class="math inline">\(ax+b=0\)</span>, com <span class="math inline">\(a\neq0\)</span>, tem solução única <span class="math inline">\(x=-\dfrac{b}{a}\)</span>. Estratégia: eliminar parênteses e denominadores (multiplicando ambos os membros pelo MMC), isolar <span class="math inline">\(x\)</span>.</p>
+</div></div>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: ponto de equilíbrio – <em>break-even point</em></div><div class="box-body">
+<p>Com custo fixo <span class="math inline">\(C_F\)</span>, custo variável unitário <span class="math inline">\(c_v\)</span> e preço de venda <span class="math inline">\(p\)</span>, temos <span class="math inline">\(C(q)=C_F+c_v\,q\)</span> e <span class="math inline">\(R(q)=p\,q\)</span>. O ponto de equilíbrio é a quantidade com <span class="math inline">\(R(q)=C(q)\)</span>, isto é, <span class="math inline">\(L(q)=0\)</span>: <span class="math display">\[p\,q=C_F+c_v\,q\quad\Longrightarrow\quad q=\frac{C_F}{p-c_v}.\]</span></p>
+</div></div>
+<h3 id="equações-de-2.º-grau">Equações de 2.º grau</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: equação do 2.º grau <span class="math inline">\(ax^2+bx+c=0\)</span>, <span class="math inline">\(a\neq0\)</span></div><div class="box-body">
+<p><span class="math display">\[\Delta=b^2-4ac,\qquad x=\frac{-b\pm\sqrt{\Delta}}{2a}\]</span></p>
+<ul>
+<li><p><span class="math inline">\(\Delta&gt;0\)</span>: duas raízes reais distintas;  <span class="math inline">\(\Delta=0\)</span>: uma raiz real (dupla);  <span class="math inline">\(\Delta&lt;0\)</span>: nenhuma raiz real.</p></li>
+<li><p>Soma e produto das raízes: <span class="math inline">\(x_1+x_2=-\dfrac ba\)</span>  e  <span class="math inline">\(x_1\cdot x_2=\dfrac ca\)</span>.</p></li>
+<li><p>Incompletas: <span class="math inline">\(ax^2+bx=0\Rightarrow x(ax+b)=0\)</span>; <span class="math inline">\(ax^2+c=0\Rightarrow x^2=-\frac ca\)</span>.</p></li>
+<li><p>Biquadrada <span class="math inline">\(ax^4+bx^2+c=0\)</span>: substitua <span class="math inline">\(y=x^2\)</span>, resolva em <span class="math inline">\(y\)</span> e volte com <span class="math inline">\(x=\pm\sqrt y\)</span> (só para <span class="math inline">\(y\ge0\)</span>).</p></li>
+</ul>
+</div></div>
+<h3 id="inequações">Inequações</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: inequações de 1.º grau</div><div class="box-body">
+<p>Resolvem-se como equações, com uma única diferença: <strong>ao multiplicar ou dividir por um número negativo, o sentido da desigualdade se inverte</strong>. A solução é dada por um intervalo.</p>
+</div></div>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: sinal do trinômio <span class="math inline">\(f(x)=ax^2+bx+c\)</span></div><div class="box-body">
+<p>O sinal é lido no gráfico (parábola): com raízes <span class="math inline">\(x_1&lt;x_2\)</span>,</p>
+<ul>
+<li><p><span class="math inline">\(f(x)\)</span> tem o <strong>mesmo sinal de <span class="math inline">\(a\)</span></strong> fora das raízes (<span class="math inline">\(x&lt;x_1\)</span> ou <span class="math inline">\(x&gt;x_2\)</span>);</p></li>
+<li><p><span class="math inline">\(f(x)\)</span> tem <strong>sinal contrário ao de <span class="math inline">\(a\)</span></strong> entre as raízes (<span class="math inline">\(x_1&lt;x&lt;x_2\)</span>).</p></li>
+</ul>
+<p>Se <span class="math inline">\(\Delta&lt;0\)</span>, <span class="math inline">\(f(x)\)</span> tem sempre o sinal de <span class="math inline">\(a\)</span>; se <span class="math inline">\(\Delta=0\)</span>, tem o sinal de <span class="math inline">\(a\)</span> exceto na raiz, onde vale zero.</p>
+</div></div>
+<figure>
+<img src="fig/aula03_fig1.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 1.</b> Estudo do sinal da função do 2.º grau.</figcaption>
+</figure>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: sistemas e inequações simultâneas</div><div class="box-body">
+<p>Num sistema, resolve-se cada inequação separadamente e toma-se a <strong>interseção</strong> das soluções. Uma inequação dupla <span class="math inline">\(m&lt;ax+b\le n\)</span> pode ser resolvida operando nos três membros ao mesmo tempo.</p>
+</div></div>
+<h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
+<div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – 1.º grau</div><div class="box-body">
+<p>Resolva: (a) <span class="math inline">\(3(x-2)-2(x+1)=4\)</span>; (b) <span class="math inline">\(\dfrac{x-1}{2}+\dfrac{x+2}{3}=4\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) <span class="math inline">\(3x-6-2x-2=4\Rightarrow x-8=4\Rightarrow x=12\)</span>.<br />
+(b) Multiplicando por 6: <span class="math inline">\(3(x-1)+2(x+2)=24\Rightarrow 5x+1=24\Rightarrow x=\frac{23}{5}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres2"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 2 – break-even</div><div class="box-body">
+<p>Uma empresa tem custo fixo mensal de <span class="math inline">\(\textrm{R\$}\,1.800{,}00\)</span> e custo variável de <span class="math inline">\(\textrm{R\$}\,12{,}00\)</span> por unidade, e vende cada unidade por <span class="math inline">\(\textrm{R\$}\,30{,}00\)</span>. Quantas unidades deve vender para não ter prejuízo? E para lucrar <span class="math inline">\(\textrm{R\$}\,2.700{,}00\)</span>?</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(C(q)=1800+12q\)</span>,  <span class="math inline">\(R(q)=30q\)</span>,  <span class="math inline">\(L(q)=R-C=18q-1800\)</span>. Equilíbrio: <span class="math inline">\(18q-1800=0\Rightarrow q=100\)</span> unidades. Para <span class="math inline">\(L=2700\)</span>: <span class="math inline">\(18q=4500\Rightarrow q=250\)</span> unidades.</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula03_fig2.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres3"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 3 – 2.º grau</div><div class="box-body">
+<p>Resolva: (a) <span class="math inline">\(2x^2+3x-2=0\)</span>;  (b) <span class="math inline">\(x^2-4x+4=0\)</span>;  (c) <span class="math inline">\(x^2+x+1=0\)</span>;  (d) <span class="math inline">\(3x^2-12=0\)</span>;  (e) <span class="math inline">\(x^2-7x=0\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) <span class="math inline">\(\Delta=9+16=25\)</span>;  <span class="math inline">\(x=\frac{-3\pm5}{4}\)</span>,  ou seja, <span class="math inline">\(x=\frac12\)</span> ou <span class="math inline">\(x=-2\)</span>.<br />
+(b) <span class="math inline">\(\Delta=0\)</span>; <span class="math inline">\(x=2\)</span> (raiz dupla). (c) <span class="math inline">\(\Delta=1-4=-3&lt;0\)</span>: <span class="math inline">\(S=\varnothing\)</span> em <span class="math inline">\(\mathbb{R}\)</span>.<br />
+(d) <span class="math inline">\(x^2=4\Rightarrow x=\pm2\)</span>. (e) <span class="math inline">\(x(x-7)=0\Rightarrow x=0\)</span> ou <span class="math inline">\(x=7\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – biquadrada</div><div class="box-body">
+<p>Resolva <span class="math inline">\(x^4-5x^2+4=0\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Com <span class="math inline">\(y=x^2\)</span>: <span class="math inline">\(y^2-5y+4=0\Rightarrow y=1\)</span> ou <span class="math inline">\(y=4\)</span>. Logo <span class="math inline">\(x^2=1\)</span> ou <span class="math inline">\(x^2=4\)</span>, e <span class="math inline">\(S=\{-2,-1,1,2\}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – problema de 2.º grau</div><div class="box-body">
+<p>Um grupo fretou um ônibus por <span class="math inline">\(\textrm{R\$}\,3.600{,}00\)</span>, a ser dividido igualmente. Se fossem 10 pessoas a mais, cada uma pagaria <span class="math inline">\(\textrm{R\$}\,30{,}00\)</span> a menos. Quantas pessoas há no grupo?</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Com <span class="math inline">\(n\)</span> pessoas: <span class="math inline">\(\dfrac{3600}{n}-\dfrac{3600}{n+10}=30\)</span>. Multiplicando por <span class="math inline">\(n(n+10)\)</span>: <span class="math inline">\(3600(n+10)-3600n=30n(n+10)\Rightarrow 36000=30n^2+300n\Rightarrow n^2+10n-1200=0\)</span>. <span class="math inline">\(\Delta=100+4800=4900\)</span>;  <span class="math inline">\(n=\frac{-10\pm70}{2}\)</span>; como <span class="math inline">\(n&gt;0\)</span>,  <span class="math inline">\(n=30\)</span> pessoas.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres6"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 6 – inequação de 1.º grau</div><div class="box-body">
+<p>Resolva <span class="math inline">\(5-2x\ge3x-10\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(-2x-3x\ge-10-5\Rightarrow-5x\ge-15\)</span>. Dividindo por <span class="math inline">\(-5\)</span> (inverte!): <span class="math inline">\(x\le3\)</span>.  <span class="math inline">\(S=(-\infty,3]\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres7"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 7 – inequação dupla</div><div class="box-body">
+<p>Resolva <span class="math inline">\(-1&lt;2x+3\le7\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Subtraindo 3: <span class="math inline">\(-4&lt;2x\le4\)</span>; dividindo por 2: <span class="math inline">\(-2&lt;x\le2\)</span>.  <span class="math inline">\(S=(-2,2]\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres8"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 8 – inequações de 2.º grau</div><div class="box-body">
+<p>Resolva (a) <span class="math inline">\(x^2-x-6&lt;0\)</span>  e  (b) <span class="math inline">\(-x^2+4x\ge0\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) Raízes <span class="math inline">\(-2\)</span> e <span class="math inline">\(3\)</span>; <span class="math inline">\(a=1&gt;0\)</span>, logo a parábola é negativa <em>entre</em> as raízes: <span class="math inline">\(S=(-2,3)\)</span>.<br />
+(b) <span class="math inline">\(-x^2+4x=x(4-x)\)</span>, raízes <span class="math inline">\(0\)</span> e <span class="math inline">\(4\)</span>; <span class="math inline">\(a=-1&lt;0\)</span>: positiva entre as raízes: <span class="math inline">\(S=[0,4]\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres9"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 9 – lucro positivo</div><div class="box-body">
+<p>O lucro de uma empresa é <span class="math inline">\(L(q)=-q^2+40q-300\)</span>. Para que quantidades há lucro?</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Raízes de <span class="math inline">\(L\)</span>: <span class="math inline">\(q^2-40q+300=0\Rightarrow q=10\)</span> ou <span class="math inline">\(q=30\)</span>. Como <span class="math inline">\(a=-1&lt;0\)</span>, <span class="math inline">\(L&gt;0\)</span> entre as raízes: <span class="math inline">\(10&lt;q&lt;30\)</span>.</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula03_fig3.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></details>
+</div></div>
+<h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
+<ol>
+<li><p>Resolva: (a) <span class="math inline">\(4x-7=2x+5\)</span>;  (b) <span class="math inline">\(2(3x-1)=5(x+2)-3\)</span>;  (c) <span class="math inline">\(\dfrac{x}{3}-\dfrac{x-1}{4}=2\)</span>;  (d) <span class="math inline">\(0{,}2x+1{,}5=0{,}5x-0{,}3\)</span>.</p></li>
+<li><p>Um vendedor recebe salário fixo de <span class="math inline">\(\textrm{R\$}\,1.500{,}00\)</span> mais comissão de 4% sobre as vendas. Quanto deve vender para receber <span class="math inline">\(\textrm{R\$}\,3.100{,}00\)</span>?</p></li>
+<li><p>O custo de produção de <span class="math inline">\(q\)</span> unidades é <span class="math inline">\(C(q)=5q+2400\)</span> e cada unidade é vendida por <span class="math inline">\(\textrm{R\$}\,13{,}00\)</span>. (a) Determine o ponto de equilíbrio. (b) Quantas unidades devem ser vendidas para um lucro de <span class="math inline">\(\textrm{R\$}\,1.600{,}00\)</span>? (c) Esboce <span class="math inline">\(R\)</span> e <span class="math inline">\(C\)</span> no mesmo sistema.</p></li>
+<li><p>Resolva em <span class="math inline">\(\mathbb{R}\)</span>:</p>
+<ol>
+<li><p><span class="math inline">\(x^2-9x+20=0\)</span></p></li>
+<li><p><span class="math inline">\(3x^2-2x-1=0\)</span></p></li>
+<li><p><span class="math inline">\(4x^2-12x+9=0\)</span></p></li>
+<li><p><span class="math inline">\(x^2+2x+5=0\)</span></p></li>
+<li><p><span class="math inline">\(5x^2-20x=0\)</span></p></li>
+<li><p><span class="math inline">\(2x^2-50=0\)</span></p></li>
+</ol></li>
+<li><p>Resolva a equação biquadrada <span class="math inline">\(x^4-10x^2+9=0\)</span>.</p></li>
+<li><p>Determine dois números cuja soma é <span class="math inline">\(15\)</span> e cujo produto é <span class="math inline">\(56\)</span>.</p></li>
+<li><p>Resolva as inequações:</p>
+<ol>
+<li><p><span class="math inline">\(3x-4&gt;5x+2\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{x+1}{2}\le\dfrac{2x-1}{3}\)</span></p></li>
+<li><p><span class="math inline">\(-3\le1-2x&lt;5\)</span></p></li>
+</ol></li>
+<li><p>Resolva as inequações:</p>
+<ol>
+<li><p><span class="math inline">\(x^2-7x+10\ge0\)</span></p></li>
+<li><p><span class="math inline">\(-x^2+x+6&gt;0\)</span></p></li>
+<li><p><span class="math inline">\(x^2-6x+9\le0\)</span></p></li>
+<li><p><span class="math inline">\(x^2+x+1&gt;0\)</span></p></li>
+<li><p><span class="math inline">\(2x^2-8&lt;0\)</span></p></li>
+<li><p><span class="math inline">\(x^2&gt;3x\)</span></p></li>
+</ol></li>
+<li><p>A receita na venda de <span class="math inline">\(q\)</span> unidades é <span class="math inline">\(R(q)=-2q^2+200q\)</span>. Para que quantidades a receita supera <span class="math inline">\(\textrm{R\$}\,3.200{,}00\)</span>?</p></li>
+<li><p>A operadora <span class="math inline">\(A\)</span> cobra <span class="math inline">\(\textrm{R\$}\,40{,}00\)</span> fixos mais <span class="math inline">\(\textrm{R\$}\,0{,}10\)</span> por minuto; a operadora <span class="math inline">\(B\)</span> cobra <span class="math inline">\(\textrm{R\$}\,25{,}00\)</span> mais <span class="math inline">\(\textrm{R\$}\,0{,}15\)</span> por minuto. A partir de quantos minutos o plano <span class="math inline">\(A\)</span> é mais vantajoso?</p></li>
+<li><p>Resolva o sistema <span class="math inline">\(\begin{cases}2x-1&gt;x-4\\ x^2-4x\le0\end{cases}\)</span>  e interprete: a quantidade <span class="math inline">\(x\)</span> (em milhares) deve satisfazer ambas as restrições.</p></li>
+</ol>
+<h3 id="casa">Para estudar em casa</h3>
+<ul>
+<li><p>Material complementar do livro: <strong>Apêndice E – Equações</strong> e <strong>Apêndice F – Inequações</strong> (pasta <em>material referencia</em>).</p></li>
+<li><p>Murolo e Bonetto, Cap. 2, problemas de custo, receita, lucro e break-even (pp. 31–36).</p></li>
+</ul>
+<h2 id="respostas"><span class="num">✓</span>Respostas dos exercícios propostos</h2><details class="resp"><summary>Mostrar respostas (tente resolver antes!)</summary>
+<ol>
+<li><p>(a) <span class="math inline">\(6\)</span>;  (b) <span class="math inline">\(9\)</span>;  (c) <span class="math inline">\(21\)</span>;  (d) <span class="math inline">\(6\)</span>.</p></li>
+<li><p><span class="math inline">\(\textrm{R\$}\,40.000{,}00\)</span> em vendas.</p></li>
+<li><p>(a) <span class="math inline">\(q=300\)</span> unidades;  (b) <span class="math inline">\(q=500\)</span> unidades.</p></li>
+<li><p>(a) <span class="math inline">\(\{4,5\}\)</span>; (b) <span class="math inline">\(\{1,-\frac13\}\)</span>; (c) <span class="math inline">\(\{\frac32\}\)</span>; (d) <span class="math inline">\(\varnothing\)</span>; (e) <span class="math inline">\(\{0,4\}\)</span>; (f) <span class="math inline">\(\{-5,5\}\)</span>.</p></li>
+<li><p><span class="math inline">\(\{-3,-1,1,3\}\)</span>.</p></li>
+<li><p><span class="math inline">\(7\)</span> e <span class="math inline">\(8\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\((-\infty,-3)\)</span>;  (b) <span class="math inline">\([5,+\infty)\)</span>;  (c) <span class="math inline">\((-2,2]\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\((-\infty,2]\cup[5,+\infty)\)</span>; (b) <span class="math inline">\((-2,3)\)</span>; (c) <span class="math inline">\(\{3\}\)</span>; (d) <span class="math inline">\(\mathbb{R}\)</span>; (e) <span class="math inline">\((-2,2)\)</span>; (f) <span class="math inline">\((-\infty,0)\cup(3,+\infty)\)</span>.</p></li>
+<li><p><span class="math inline">\(q^2-100q+1600&lt;0\Rightarrow 20&lt;q&lt;80\)</span>.</p></li>
+<li><p><span class="math inline">\(40+0{,}10m&lt;25+0{,}15m\Rightarrow m&gt;300\)</span> minutos.</p></li>
+<li><p>1.ª: <span class="math inline">\(x&gt;-3\)</span>;  2.ª: <span class="math inline">\(0\le x\le4\)</span>;  interseção: <span class="math inline">\(S=[0,4]\)</span>.</p></li>
+</ol>
+
+</details>
+    <div class="nav-aulas"><a href="aula02.html"><small>← Aula anterior</small>Aula 2: Números Reais, Potências, Produtos Notáveis e Fatoração</a><a class="prox" href="aula04.html"><small>Próxima aula →</small>Aula 4: Equações e Inequações Polinomiais e Racionais</a></div>
+  </main>
+</div>
+<footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>
+
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/lab.js"></script>
+<script defer src="assets/aula03.js"></script>
+<script defer src="assets/pagina.js"></script>
+</body>
+</html>

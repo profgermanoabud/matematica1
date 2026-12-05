@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 5: Valor Absoluto e Logaritmos – Matemática 1 (FAMAT39101)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem('mat1-escuro')==='1')document.documentElement.classList.add('escuro')}catch(e){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 5: Valor Absoluto e Logaritmos</b></div>
+    <div class="botoes-topo">
+      <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
+      <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
+    </div>
+    <img class="logo-ime" src="assets/ime_compacta.png" alt="IME-UFU">
+  </div>
+  <div class="progresso" id="barra"></div>
+</header>
+
+<section class="heroi">
+  <div class="in">
+    <span class="selo">📘 Aula 5 de 14 · 31/03/2027</span>
+    <h1>Aula 5: <span>Valor Absoluto e Logaritmos</span></h1>
+    <div class="chips"><span class="chip">⏱ 120–140 min</span><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
+    <p class="prog"><b>Programa:</b> 2. Números Reais – 2.5 Valor absoluto e equações e inequações modulares; 2.6 Logaritmos (e equações exponenciais).</p>
+    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – Cap. 4, seção “Logaritmos e Logaritmo Natural” (pp. 86–90)</p>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
+  <main id="conteudo">
+    <div class="grade-abertura">
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Interpretar o valor absoluto como distância; resolver equações e inequações modulares; compreender a definição de logaritmo; aplicar as propriedades operatórias e a mudança de base; resolver equações exponenciais e logarítmicas simples, com aplicações a juros compostos.</p></div>
+      <div class="cartao"><h3>🗓 Roteiro sugerido</h3><ul class="linha-tempo"><li><span class="t">0–15 min</span><span>Resumo: valor absoluto, equações e inequações modulares.</span></li><li><span class="t">15–40 min</span><span>Exercícios resolvidos 1 a 4.</span></li><li><span class="t">40–55 min</span><span>Resumo: logaritmos, propriedades e mudança de base.</span></li><li><span class="t">55–80 min</span><span>Exercícios resolvidos 5 a 9.</span></li><li><span class="t">80–135 min</span><span>Exercícios propostos; correção dos Exercícios 3, 7, 8 e 10.</span></li><li><span class="t">135–140 min</span><span>Fechamento.</span></li></ul></div>
+    </div>
+<h2 id="sec1"><span class="num">1</span>Resumo da teoria</h2>
+<h3 id="valor-absoluto-módulo">Valor absoluto (módulo)</h3>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: módulo</div><div class="box-body">
+<p><span class="math display">\[|x|=\begin{cases} \ \ x, &amp; \text{se } x\ge0\\ -x, &amp; \text{se } x&lt;0\end{cases}\]</span> Geometricamente, <span class="math inline">\(|x|\)</span> é a <strong>distância</strong> de <span class="math inline">\(x\)</span> até <span class="math inline">\(0\)</span> na reta, e <span class="math inline">\(|x-a|\)</span> é a distância entre <span class="math inline">\(x\)</span> e <span class="math inline">\(a\)</span>. Em particular, <span class="math inline">\(|x|\ge0\)</span> e <span class="math inline">\(\sqrt{x^2}=|x|\)</span>.</p>
+</div></div>
+<figure>
+<img src="fig/aula05_fig1.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 1.</b> <span class="math inline">\(|x-a|&lt;r\)</span>: os pontos a uma distância menor que <span class="math inline">\(r\)</span> de <span class="math inline">\(a\)</span>, isto é, <span class="math inline">\(a-r&lt;x&lt;a+r\)</span>.</figcaption>
+</figure>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: equações e inequações modulares, com <span class="math inline">\(k&gt;0\)</span></div><div class="box-body">
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(|A|=k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\iff A=k\)</span>  ou  <span class="math inline">\(A=-k\)</span> (se <span class="math inline">\(k&lt;0\)</span>, não há solução)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(|A|=|B|\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\iff A=B\)</span>  ou  <span class="math inline">\(A=-B\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(|A|&lt;k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\iff -k&lt;A&lt;k\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(|A|&gt;k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\iff A&lt;-k\)</span>  ou  <span class="math inline">\(A&gt;k\)</span></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: tolerância em controle de qualidade</div><div class="box-body">
+<p>Um pacote deve ter 500 g, com tolerância de 2%. O peso <span class="math inline">\(p\)</span> é aceito se <span class="math inline">\(|p-500|\le10\)</span>, ou seja, <span class="math inline">\(490\le p\le510\)</span>.</p>
+</div></div>
+<h3 id="logaritmos">Logaritmos</h3>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: logaritmo</div><div class="box-body">
+<p>Para <span class="math inline">\(b&gt;0\)</span>, <span class="math inline">\(b\neq1\)</span> e <span class="math inline">\(a&gt;0\)</span>: <span class="math display">\[\boxed{\ \log_b a=x\iff b^x=a\ }\]</span> <span class="math inline">\(b\)</span> é a <strong>base</strong> e <span class="math inline">\(a\)</span> o <strong>logaritmando</strong>. Notações: <span class="math inline">\(\log a=\log_{10}a\)</span> (decimal) e <span class="math inline">\(\ln a=\log_e a\)</span> (natural, <span class="math inline">\(e\approx2{,}71828\)</span>).</p>
+</div></div>
+<div class="box box-exemplo" id="exemplo1"><div class="box-title"><span class="ico">E</span>Exemplo 1</div><div class="box-body">
+<p><span class="math inline">\(\log_2 32=5\)</span>, pois <span class="math inline">\(2^5=32\)</span>; <span class="math inline">\(\log_3\frac19=-2\)</span>, pois <span class="math inline">\(3^{-2}=\frac19\)</span>; <span class="math inline">\(\log 0{,}001=-3\)</span>; <span class="math inline">\(\ln e^3=3\)</span>; <span class="math inline">\(\log_4 8=\frac32\)</span>, pois <span class="math inline">\(4^{3/2}=(\sqrt4)^3=8\)</span>.</p>
+</div></div>
+<div class="box box-propriedades"><div class="box-title"><span class="ico">P</span>Propriedades: dos logaritmos (<span class="math inline">\(a,c&gt;0\)</span>; <span class="math inline">\(b&gt;0\)</span>, <span class="math inline">\(b\neq1\)</span>)</div><div class="box-body">
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\log_b 1=0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\log_b b=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\log_b b^x=x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b^{\log_b a}=a\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\log_b(a\cdot c)=\log_b a+\log_b c\)</span></td>
+<td style="text-align: left;">(produto)</td>
+<td style="text-align: left;"><span class="math inline">\(\log_b\dfrac ac=\log_b a-\log_b c\)</span></td>
+<td style="text-align: left;">(quociente)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\log_b a^n=n\cdot\log_b a\)</span></td>
+<td style="text-align: left;">(potência)</td>
+<td style="text-align: left;"><span class="math inline">\(\log_b a=\dfrac{\log a}{\log b}=\dfrac{\ln a}{\ln b}\)</span></td>
+<td style="text-align: left;">(mudança de base)</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="box box-atencao"><div class="box-title"><span class="ico">!</span>Atenção!</div><div class="box-body">
+<p><span class="math inline">\(\log(a+c)\neq\log a+\log c\)</span>; <span class="math inline">\(\dfrac{\log a}{\log c}\neq\log\dfrac ac\)</span>; <span class="math inline">\(\log_b a\)</span> só existe para <span class="math inline">\(a&gt;0\)</span> (verifique as condições nas equações!).</p>
+</div></div>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: equações exponenciais e juros compostos</div><div class="box-body">
+<p>Um capital <span class="math inline">\(C_0\)</span> aplicado a juros compostos à taxa <span class="math inline">\(i\)</span> por período gera o montante <span class="math inline">\(M=C_0(1+i)^t\)</span>. Para achar o <strong>tempo</strong> <span class="math inline">\(t\)</span> resolvemos uma equação exponencial aplicando <span class="math inline">\(\ln\)</span> (ou <span class="math inline">\(\log\)</span>) aos dois lados: <span class="math display">\[(1+i)^t=\frac{M}{C_0}\quad\Longrightarrow\quad t=\frac{\ln(M/C_0)}{\ln(1+i)}.\]</span></p>
+</div></div>
+<h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
+<div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – calculando módulos</div><div class="box-body">
+<p>Calcule <span class="math inline">\(|-7|\)</span>, <span class="math inline">\(|3-\pi|\)</span> e <span class="math inline">\(|\sqrt2-2|\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(|-7|=7\)</span>.  Como <span class="math inline">\(3-\pi&lt;0\)</span>, <span class="math inline">\(|3-\pi|=\pi-3\)</span>.  Como <span class="math inline">\(\sqrt2\approx1{,}41&lt;2\)</span>, <span class="math inline">\(|\sqrt2-2|=2-\sqrt2\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres2"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 2 – equações modulares</div><div class="box-body">
+<p>Resolva (a) <span class="math inline">\(|2x-3|=5\)</span>  e  (b) <span class="math inline">\(|x-1|=|2x+3|\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) <span class="math inline">\(2x-3=5\Rightarrow x=4\)</span>  ou  <span class="math inline">\(2x-3=-5\Rightarrow x=-1\)</span>.  <span class="math inline">\(S=\{-1,4\}\)</span>.<br />
+(b) <span class="math inline">\(x-1=2x+3\Rightarrow x=-4\)</span>  ou  <span class="math inline">\(x-1=-(2x+3)\Rightarrow 3x=-2\Rightarrow x=-\frac23\)</span>.  <span class="math inline">\(S=\{-4,-\frac23\}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres3"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 3 – inequações modulares</div><div class="box-body">
+<p>Resolva (a) <span class="math inline">\(|x-4|&lt;3\)</span>  e  (b) <span class="math inline">\(|2x+1|\ge5\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) <span class="math inline">\(-3&lt;x-4&lt;3\Rightarrow1&lt;x&lt;7\)</span>:  <span class="math inline">\(S=(1,7)\)</span> (pontos a menos de 3 unidades de 4).<br />
+(b) <span class="math inline">\(2x+1\ge5\Rightarrow x\ge2\)</span>  ou  <span class="math inline">\(2x+1\le-5\Rightarrow x\le-3\)</span>:  <span class="math inline">\(S=(-\infty,-3]\cup[2,+\infty)\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – gráfico de <span class="math inline">\(|x|\)</span></div><div class="box-body">
+<p>Esboce <span class="math inline">\(y=|x|\)</span> e <span class="math inline">\(y=|x-2|\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(y=|x|\)</span> coincide com <span class="math inline">\(y=x\)</span> para <span class="math inline">\(x\ge0\)</span> e com <span class="math inline">\(y=-x\)</span> para <span class="math inline">\(x&lt;0\)</span> (forma de “V”). O gráfico de <span class="math inline">\(y=|x-2|\)</span> é o mesmo “V” deslocado 2 unidades para a direita.</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula05_fig2.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – propriedades</div><div class="box-body">
+<p>Sabendo que <span class="math inline">\(\log2\approx0{,}301\)</span> e <span class="math inline">\(\log3\approx0{,}477\)</span>, calcule <span class="math inline">\(\log6\)</span>, <span class="math inline">\(\log1{,}5\)</span>, <span class="math inline">\(\log72\)</span> e <span class="math inline">\(\log_2 3\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(\log6=\log2+\log3\approx0{,}778\)</span>; <span class="math inline">\(\log1{,}5=\log\frac32=\log3-\log2\approx0{,}176\)</span>;<br />
+<span class="math inline">\(\log72=\log(2^3\cdot3^2)=3\log2+2\log3\approx0{,}903+0{,}954=1{,}857\)</span>; <span class="math inline">\(\log_2 3=\dfrac{\log3}{\log2}\approx\dfrac{0{,}477}{0{,}301}\approx1{,}585\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres6"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 6 – equações exponenciais</div><div class="box-body">
+<p>Resolva (a) <span class="math inline">\(2^{x+1}=32\)</span>;  (b) <span class="math inline">\(3^{2x-1}=\frac{1}{27}\)</span>;  (c) <span class="math inline">\(5^x=20\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) <span class="math inline">\(2^{x+1}=2^5\Rightarrow x+1=5\Rightarrow x=4\)</span>.<br />
+(b) <span class="math inline">\(3^{2x-1}=3^{-3}\Rightarrow2x-1=-3\Rightarrow x=-1\)</span>.<br />
+(c) Não há base comum: aplicamos <span class="math inline">\(\ln\)</span>: <span class="math inline">\(x\ln5=\ln20\Rightarrow x=\dfrac{\ln20}{\ln5}\approx\dfrac{2{,}9957}{1{,}6094}\approx1{,}861\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres7"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 7 – tempo para dobrar um capital</div><div class="box-body">
+<p>Em quanto tempo um capital dobra, aplicado a juros compostos de 1% ao mês?</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(C_0(1{,}01)^t=2C_0\Rightarrow1{,}01^t=2\Rightarrow t=\dfrac{\ln2}{\ln1{,}01}\approx\dfrac{0{,}6931}{0{,}00995}\approx69{,}7\)</span> meses, ou seja, cerca de 70 meses (quase 6 anos).</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres8"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 8 – equação logarítmica</div><div class="box-body">
+<p>Resolva <span class="math inline">\(\log_2(x-1)+\log_2(x+1)=3\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Condições: <span class="math inline">\(x-1&gt;0\)</span> e <span class="math inline">\(x+1&gt;0\)</span>, isto é, <span class="math inline">\(x&gt;1\)</span>. Pela propriedade do produto: <span class="math inline">\(\log_2\big[(x-1)(x+1)\big]=3\Rightarrow x^2-1=2^3=8\Rightarrow x=\pm3\)</span>. Pela condição, <span class="math inline">\(S=\{3\}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres9"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 9 – isolando o expoente</div><div class="box-body">
+<p>Resolva <span class="math inline">\(2\cdot(1{,}05)^x=3\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(1{,}05^x=1{,}5\Rightarrow x=\dfrac{\ln1{,}5}{\ln1{,}05}\approx\dfrac{0{,}4055}{0{,}0488}\approx8{,}31\)</span>.</p>
+</div></details>
+</div></div>
+<h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
+<ol>
+<li><p>Calcule: (a) <span class="math inline">\(|-12|+|5-8|-|-3|\)</span>;  (b) <span class="math inline">\(|1-\sqrt3|\)</span>;  (c) <span class="math inline">\(\big|\,|-4|-|6|\,\big|\)</span>.</p></li>
+<li><p>Resolva:</p>
+<ol>
+<li><p><span class="math inline">\(|x+2|=7\)</span></p></li>
+<li><p><span class="math inline">\(|3x-1|=8\)</span></p></li>
+<li><p><span class="math inline">\(|x-5|=-2\)</span></p></li>
+<li><p><span class="math inline">\(|2x-1|=|x+4|\)</span></p></li>
+</ol></li>
+<li><p>Resolva e represente na reta:</p>
+<ol>
+<li><p><span class="math inline">\(|x|\le4\)</span></p></li>
+<li><p><span class="math inline">\(|x-3|&lt;2\)</span></p></li>
+<li><p><span class="math inline">\(|2x-5|\ge3\)</span></p></li>
+<li><p><span class="math inline">\(|x+1|&gt;-1\)</span></p></li>
+<li><p><span class="math inline">\(|4-x|\le0\)</span></p></li>
+<li><p><span class="math inline">\(|3-2x|&lt;1\)</span></p></li>
+</ol></li>
+<li><p>A temperatura <span class="math inline">\(T\)</span> (em <span class="math inline">\(^\circ\)</span>C) de uma câmara fria deve satisfazer <span class="math inline">\(|T+18|\le2\)</span>. Qual o intervalo de temperaturas permitido?</p></li>
+<li><p>Escreva com módulo e resolva: “o preço <span class="math inline">\(p\)</span> difere de <span class="math inline">\(\textrm{R\$}\,50{,}00\)</span> em no máximo <span class="math inline">\(\textrm{R\$}\,3{,}00\)</span>”.</p></li>
+<li><p>Calcule pela definição:</p>
+<ol>
+<li><p><span class="math inline">\(\log_5125\)</span></p></li>
+<li><p><span class="math inline">\(\log_2\frac1{16}\)</span></p></li>
+<li><p><span class="math inline">\(\log10000\)</span></p></li>
+<li><p><span class="math inline">\(\ln\frac{1}{e^2}\)</span></p></li>
+<li><p><span class="math inline">\(\log_9 27\)</span></p></li>
+<li><p><span class="math inline">\(\log_{1/2}8\)</span></p></li>
+</ol></li>
+<li><p>Com <span class="math inline">\(\log2\approx0{,}301\)</span> e <span class="math inline">\(\log3\approx0{,}477\)</span>, calcule: (a) <span class="math inline">\(\log12\)</span>;  (b) <span class="math inline">\(\log5\)</span> (sugestão: <span class="math inline">\(5=\frac{10}2\)</span>);  (c) <span class="math inline">\(\log0{,}6\)</span>;  (d) <span class="math inline">\(\log\sqrt3\)</span>;  (e) <span class="math inline">\(\log_3 2\)</span>.</p></li>
+<li><p>Resolva as equações exponenciais (use calculadora quando necessário):</p>
+<ol>
+<li><p><span class="math inline">\(2^x=64\)</span></p></li>
+<li><p><span class="math inline">\(4^x=8\)</span></p></li>
+<li><p><span class="math inline">\(\left(\frac13\right)^x=81\)</span></p></li>
+<li><p><span class="math inline">\(3^x=10\)</span></p></li>
+<li><p><span class="math inline">\(100\cdot1{,}02^x=150\)</span></p></li>
+<li><p><span class="math inline">\(e^{0{,}1x}=5\)</span></p></li>
+</ol></li>
+<li><p>Resolva: (a) <span class="math inline">\(\log_3(2x+1)=2\)</span>;  (b) <span class="math inline">\(\log(x+3)+\log x=1\)</span>;  (c) <span class="math inline">\(\ln(x-2)=0\)</span>.</p></li>
+<li><p>Um capital de <span class="math inline">\(\textrm{R\$}\,5.000{,}00\)</span> é aplicado a juros compostos de 2% ao mês. Em quanto tempo o montante atinge <span class="math inline">\(\textrm{R\$}\,8.000{,}00\)</span>?</p></li>
+<li><p>A população de uma cidade cresce 3% ao ano. Em quantos anos ela dobra?</p></li>
+</ol>
+<h3 id="casa">Para estudar em casa</h3>
+<ul>
+<li><p>Murolo e Bonetto, Cap. 4: “Logaritmos” e “Propriedades dos Logaritmos” (pp. 86–90), com os exercícios dessa seção.</p></li>
+<li><p>Material complementar do livro: <strong>Apêndice E</strong> (equações modulares, exponenciais e logarítmicas) e <strong>Apêndice F</strong> (inequações modulares).</p></li>
+</ul>
+<h2 id="respostas"><span class="num">✓</span>Respostas dos exercícios propostos</h2><details class="resp"><summary>Mostrar respostas (tente resolver antes!)</summary>
+<ol>
+<li><p>(a) <span class="math inline">\(12\)</span>;  (b) <span class="math inline">\(\sqrt3-1\)</span>;  (c) <span class="math inline">\(2\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(\{-9,5\}\)</span>;  (b) <span class="math inline">\(\{-\frac73,3\}\)</span>;  (c) <span class="math inline">\(\varnothing\)</span>;  (d) <span class="math inline">\(\{-1,5\}\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\([-4,4]\)</span>; (b) <span class="math inline">\((1,5)\)</span>; (c) <span class="math inline">\((-\infty,1]\cup[4,+\infty)\)</span>; (d) <span class="math inline">\(\mathbb{R}\)</span>; (e) <span class="math inline">\(\{4\}\)</span>; (f) <span class="math inline">\((1,2)\)</span>.</p></li>
+<li><p><span class="math inline">\(-20\le T\le-16\)</span>.</p></li>
+<li><p><span class="math inline">\(|p-50|\le3\)</span>, isto é, <span class="math inline">\(47\le p\le53\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(3\)</span>; (b) <span class="math inline">\(-4\)</span>; (c) <span class="math inline">\(4\)</span>; (d) <span class="math inline">\(-2\)</span>; (e) <span class="math inline">\(\frac32\)</span>; (f) <span class="math inline">\(-3\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(1{,}079\)</span>;  (b) <span class="math inline">\(0{,}699\)</span>;  (c) <span class="math inline">\(-0{,}222\)</span>;  (d) <span class="math inline">\(0{,}2385\)</span>;  (e) <span class="math inline">\(\approx0{,}631\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(6\)</span>; (b) <span class="math inline">\(\frac32\)</span>; (c) <span class="math inline">\(-4\)</span>; (d) <span class="math inline">\(\frac{\ln10}{\ln3}\approx2{,}096\)</span>; (e) <span class="math inline">\(\frac{\ln1{,}5}{\ln1{,}02}\approx20{,}48\)</span>; (f) <span class="math inline">\(10\ln5\approx16{,}09\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(4\)</span>;  (b) <span class="math inline">\(x^2+3x-10=0\)</span>, com <span class="math inline">\(x&gt;0\)</span>: <span class="math inline">\(\{2\}\)</span>;  (c) <span class="math inline">\(\{3\}\)</span>.</p></li>
+<li><p><span class="math inline">\(1{,}02^t=1{,}6\Rightarrow t=\frac{\ln1{,}6}{\ln1{,}02}\approx23{,}7\)</span>, ou seja, 24 meses.</p></li>
+<li><p><span class="math inline">\(t=\frac{\ln2}{\ln1{,}03}\approx23{,}4\)</span> anos.</p></li>
+</ol>
+
+</details>
+    <div class="nav-aulas"><a href="aula04.html"><small>← Aula anterior</small>Aula 4: Equações e Inequações Polinomiais e Racionais</a><a class="prox" href="aula06.html"><small>Próxima aula →</small>Aula 6: Funções: Conceito, Gráfico, Operações, Composta e Inversa</a></div>
+  </main>
+</div>
+<footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>
+
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/lab.js"></script>
+<script defer src="assets/aula05.js"></script>
+<script defer src="assets/pagina.js"></script>
+</body>
+</html>

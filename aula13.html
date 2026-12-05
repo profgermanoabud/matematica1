@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 13: Matrizes: Tipos, Operações e Determinantes – Matemática 1 (FAMAT39101)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem('mat1-escuro')==='1')document.documentElement.classList.add('escuro')}catch(e){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 13: Matrizes: Tipos, Operações e Determinantes</b></div>
+    <div class="botoes-topo">
+      <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
+      <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
+    </div>
+    <img class="logo-ime" src="assets/ime_compacta.png" alt="IME-UFU">
+  </div>
+  <div class="progresso" id="barra"></div>
+</header>
+
+<section class="heroi">
+  <div class="in">
+    <span class="selo">📘 Aula 13 de 14 · 16/06/2027</span>
+    <h1>Aula 13: <span>Matrizes: Tipos, Operações e Determinantes</span></h1>
+    <div class="chips"><span class="chip">⏱ 120–140 min</span><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
+    <p class="prog"><b>Programa:</b> 5. Matrizes e Sistemas Lineares – 5.1 Matrizes e tipos de matrizes; 5.2 Operações com matrizes; 5.3 Determinantes.</p>
+    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – tema não abordado no livro-texto; ver J. L. Boldrini et al., <i>Álgebra Linear</i>, Cap. 1 e 2 (bibliografia complementar) e as listas de 2015 na pasta <i>material referencia</i></p>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
+  <main id="conteudo">
+    <div class="grade-abertura">
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Representar dados em matrizes; reconhecer os tipos especiais de matrizes; efetuar adição, multiplicação por escalar, transposição e multiplicação de matrizes; calcular determinantes de ordens 2 e 3 e usar suas propriedades; interpretar produtos de matrizes em problemas de receita e custo.</p></div>
+      <div class="cartao"><h3>🗓 Roteiro sugerido</h3><ul class="linha-tempo"><li><span class="t">0–20 min</span><span>Resumo: matrizes, notação \(a_ij\), tipos, igualdade, soma, escalar e transposta.</span></li><li><span class="t">20–35 min</span><span>Exercícios resolvidos 1 e 2.</span></li><li><span class="t">35–55 min</span><span>Resumo: produto de matrizes (linha por coluna); Exercícios resolvidos 3 e 4.</span></li><li><span class="t">55–80 min</span><span>Resumo: determinantes (Sarrus e propriedades); Exercícios resolvidos 5 a 7.</span></li><li><span class="t">80–135 min</span><span>Exercícios propostos; correção dos Exercícios 2, 6, 7 e 8.</span></li><li><span class="t">135–140 min</span><span>Fechamento.</span></li></ul></div>
+    </div>
+<div class="box box-atencao"><div class="box-title"><span class="ico">!</span>Atenção!</div><div class="box-body">
+<p><strong>Avaliação deste conteúdo:</strong> matrizes e sistemas lineares <strong>não</strong> serão cobrados nas provas. Eles serão avaliados por um <strong>trabalho em grupo</strong>, entregue fora do horário de aula (prazo: 30/06/2027, data da prova de recuperação). Os exercícios desta nota servem de preparação para o trabalho.</p>
+</div></div>
+<h2 id="sec1"><span class="num">1</span>Resumo da teoria</h2>
+<h3 id="matrizes-e-tipos-de-matrizes">Matrizes e tipos de matrizes</h3>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: matriz</div><div class="box-body">
+<p>Uma <strong>matriz</strong> <span class="math inline">\(m\times n\)</span> é uma tabela de números com <span class="math inline">\(m\)</span> linhas e <span class="math inline">\(n\)</span> colunas. Escrevemos <span class="math inline">\(A=(a_{ij})_{m\times n}\)</span>, em que <span class="math inline">\(a_{ij}\)</span> é o elemento da <strong>linha <span class="math inline">\(i\)</span></strong> e da <strong>coluna <span class="math inline">\(j\)</span></strong>: <span class="math display">\[A=\begin{bmatrix}a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\ a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n}\\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ a_{m1}&amp;a_{m2}&amp;\cdots&amp;a_{mn}\end{bmatrix}.\]</span></p>
+</div></div>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: matriz como tabela de dados</div><div class="box-body">
+<p>Vendas (unidades) de três produtos em duas filiais: <span class="math display">\[\begin{array}{c|ccc} &amp; P_1 &amp; P_2 &amp; P_3\\ \hline \text{Filial 1}&amp;10&amp;20&amp;15\\ \text{Filial 2}&amp;8&amp;25&amp;10\end{array}
+\qquad\Longrightarrow\qquad Q=\begin{bmatrix}10&amp;20&amp;15\\8&amp;25&amp;10\end{bmatrix}_{2\times3}.\]</span> O elemento <span class="math inline">\(q_{23}=10\)</span> indica que a filial 2 vendeu 10 unidades do produto 3.</p>
+</div></div>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: tipos de matrizes</div><div class="box-body">
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Linha / coluna</strong></td>
+<td style="text-align: left;">uma única linha (<span class="math inline">\(1\times n\)</span>) / coluna (<span class="math inline">\(m\times1\)</span>)</td>
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix}1&amp;4&amp;2\end{bmatrix}\)</span>,  <span class="math inline">\(\begin{bmatrix}3\\-1\end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Nula</strong></td>
+<td style="text-align: left;">todos os elementos iguais a zero</td>
+<td style="text-align: left;"><span class="math inline">\(O\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Quadrada</strong> de ordem <span class="math inline">\(n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m=n\)</span>; diagonal principal: <span class="math inline">\(a_{11},a_{22},\dots,a_{nn}\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Diagonal</strong></td>
+<td style="text-align: left;">quadrada, com <span class="math inline">\(a_{ij}=0\)</span> para <span class="math inline">\(i\neq j\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix}2&amp;0\\0&amp;5\end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Identidade</strong> <span class="math inline">\(I_n\)</span></td>
+<td style="text-align: left;">diagonal com todos os <span class="math inline">\(a_{ii}=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(I_2=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Triangular superior</strong></td>
+<td style="text-align: left;"><span class="math inline">\(a_{ij}=0\)</span> para <span class="math inline">\(i&gt;j\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix}1&amp;4\\0&amp;3\end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Transposta</strong> <span class="math inline">\(A^T\)</span></td>
+<td style="text-align: left;">troca linhas por colunas: <span class="math inline">\((A^T)_{ij}=a_{ji}\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Simétrica</strong></td>
+<td style="text-align: left;"><span class="math inline">\(A^T=A\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix}1&amp;7\\7&amp;2\end{bmatrix}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<h3 id="operações-com-matrizes">Operações com matrizes</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: igualdade, soma e multiplicação por escalar</div><div class="box-body">
+<p>Sejam <span class="math inline">\(A=(a_{ij})\)</span> e <span class="math inline">\(B=(b_{ij})\)</span> do <strong>mesmo tipo</strong> <span class="math inline">\(m\times n\)</span> e <span class="math inline">\(k\in\mathbb{R}\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(A=B\iff a_{ij}=b_{ij}\)</span> para todos <span class="math inline">\(i,j\)</span>;</p></li>
+<li><p><span class="math inline">\(A+B=(a_{ij}+b_{ij})\)</span>  e  <span class="math inline">\(A-B=(a_{ij}-b_{ij})\)</span>: soma-se elemento a elemento;</p></li>
+<li><p><span class="math inline">\(k\cdot A=(k\,a_{ij})\)</span>: multiplica-se cada elemento por <span class="math inline">\(k\)</span>.</p></li>
+</ul>
+<p>Propriedades: <span class="math inline">\(A+B=B+A\)</span>;  <span class="math inline">\((A+B)+C=A+(B+C)\)</span>;  <span class="math inline">\(k(A+B)=kA+kB\)</span>;  <span class="math inline">\((A+B)^T=A^T+B^T\)</span>.</p>
+</div></div>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: produto de matrizes</div><div class="box-body">
+<p>Se <span class="math inline">\(A\)</span> é <span class="math inline">\(m\times\mathbf{n}\)</span> e <span class="math inline">\(B\)</span> é <span class="math inline">\(\mathbf{n}\times p\)</span> (o número de <strong>colunas de <span class="math inline">\(A\)</span></strong> é igual ao número de <strong>linhas de <span class="math inline">\(B\)</span></strong>), o produto <span class="math inline">\(C=AB\)</span> é <span class="math inline">\(m\times p\)</span>, com <span class="math display">\[c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\dots+a_{in}b_{nj}\qquad(\text{linha } i \text{ de } A \text{ ``vezes&#39;&#39; coluna } j \text{ de } B).\]</span></p>
+</div></div>
+<figure>
+<p><span class="math display">\[\begin{bmatrix}\color{azulufu}\mathbf{1}&amp;\color{azulufu}\mathbf{2}\\3&amp;4\end{bmatrix}
+\cdot
+\begin{bmatrix}0&amp;\color{laranja}\mathbf{-1}\\2&amp;\color{laranja}\mathbf{5}\end{bmatrix}
+=
+\begin{bmatrix}4&amp;\color{roxoime}\mathbf{9}\\8&amp;17\end{bmatrix}
+\qquad\qquad
+c_{12}=\textcolor{azulufu}{1}\cdot(\textcolor{laranja}{-1})+\textcolor{azulufu}{2}\cdot\textcolor{laranja}{5}=\textcolor{roxoime}{9}\]</span></p>
+<figcaption><b>Figura 1.</b> O elemento <span class="math inline">\(c_{12}\)</span> é obtido da linha 1 de <span class="math inline">\(A\)</span> (azul) e da coluna 2 de <span class="math inline">\(B\)</span> (laranja).</figcaption>
+</figure>
+<div class="box box-atencao"><div class="box-title"><span class="ico">!</span>Atenção!</div><div class="box-body">
+<ul>
+<li><p>Em geral <span class="math inline">\(AB\neq BA\)</span> (o produto <strong>não é comutativo</strong>); pode até existir <span class="math inline">\(AB\)</span> e não existir <span class="math inline">\(BA\)</span>.</p></li>
+<li><p><span class="math inline">\(AI=IA=A\)</span> (a identidade é o elemento neutro);  <span class="math inline">\((AB)^T=B^TA^T\)</span>.</p></li>
+<li><p>Pode ocorrer <span class="math inline">\(AB=O\)</span> com <span class="math inline">\(A\neq O\)</span> e <span class="math inline">\(B\neq O\)</span>.</p></li>
+</ul>
+</div></div>
+<h3 id="determinantes">Determinantes</h3>
+<p>O <strong>determinante</strong> é um número associado a uma matriz <strong>quadrada</strong>; indicamos <span class="math inline">\(\det A\)</span> ou <span class="math inline">\(|A|\)</span>.</p>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: cálculo de determinantes</div><div class="box-body">
+<p><strong>Ordem 2:</strong> <span class="math inline">\(\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}=ad-bc\)</span> (diagonal principal menos diagonal secundária).</p>
+<p><strong>Ordem 3 (regra de Sarrus):</strong> repetem-se as duas primeiras colunas à direita; somam-se os produtos das três diagonais “descendo” e subtraem-se os produtos das três diagonais “subindo”.</p>
+</div></div>
+<figure>
+<img src="fig/aula13_fig1.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 2.</b> Regra de Sarrus.</figcaption>
+</figure>
+<div class="box box-propriedades"><div class="box-title"><span class="ico">P</span>Propriedades: dos determinantes (<span class="math inline">\(A\)</span> quadrada de ordem <span class="math inline">\(n\)</span>)</div><div class="box-body">
+<ol>
+<li><p>Se <span class="math inline">\(A\)</span> tem uma linha (ou coluna) nula, ou duas linhas (colunas) iguais ou proporcionais, então <span class="math inline">\(\det A=0\)</span>.</p></li>
+<li><p><span class="math inline">\(\det A^T=\det A\)</span>.</p></li>
+<li><p>Trocar duas linhas de posição troca o sinal do determinante.</p></li>
+<li><p>Multiplicar uma linha por <span class="math inline">\(k\)</span> multiplica o determinante por <span class="math inline">\(k\)</span>; logo <span class="math inline">\(\det(kA)=k^n\det A\)</span>.</p></li>
+<li><p>Somar a uma linha um múltiplo de outra <strong>não altera</strong> o determinante.</p></li>
+<li><p>Matriz triangular (ou diagonal): o determinante é o produto dos elementos da diagonal principal.</p></li>
+<li><p><span class="math inline">\(\det(AB)=\det A\cdot\det B\)</span>.</p></li>
+</ol>
+</div></div>
+<h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
+<div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – construção pela lei de formação</div><div class="box-body">
+<p>Escreva <span class="math inline">\(A=(a_{ij})_{2\times3}\)</span> com <span class="math inline">\(a_{ij}=2i-j\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(a_{11}=1\)</span>, <span class="math inline">\(a_{12}=0\)</span>, <span class="math inline">\(a_{13}=-1\)</span>, <span class="math inline">\(a_{21}=3\)</span>, <span class="math inline">\(a_{22}=2\)</span>, <span class="math inline">\(a_{23}=1\)</span>: <span class="math inline">\(A=\begin{bmatrix}1&amp;0&amp;-1\\3&amp;2&amp;1\end{bmatrix}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres2"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 2 – operações</div><div class="box-body">
+<p>Sendo <span class="math inline">\(A=\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}\)</span> e <span class="math inline">\(B=\begin{bmatrix}0&amp;-1\\2&amp;5\end{bmatrix}\)</span>, calcule <span class="math inline">\(A+B\)</span>, <span class="math inline">\(2A-3B\)</span> e <span class="math inline">\(A^T\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(A+B=\begin{bmatrix}1&amp;1\\5&amp;9\end{bmatrix}\)</span>; <span class="math inline">\(2A-3B=\begin{bmatrix}2&amp;4\\6&amp;8\end{bmatrix}-\begin{bmatrix}0&amp;-3\\6&amp;15\end{bmatrix}=\begin{bmatrix}2&amp;7\\0&amp;-7\end{bmatrix}\)</span>; <span class="math inline">\(A^T=\begin{bmatrix}1&amp;3\\2&amp;4\end{bmatrix}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres3"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 3 – produto não comutativo</div><div class="box-body">
+<p>Com <span class="math inline">\(A\)</span> e <span class="math inline">\(B\)</span> do exercício anterior, calcule <span class="math inline">\(AB\)</span> e <span class="math inline">\(BA\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(AB=\begin{bmatrix}1\cdot0+2\cdot2&amp;1(-1)+2\cdot5\\3\cdot0+4\cdot2&amp;3(-1)+4\cdot5\end{bmatrix}=\begin{bmatrix}4&amp;9\\8&amp;17\end{bmatrix}\)</span>; <span class="math inline">\(BA=\begin{bmatrix}0-3&amp;0-4\\2+15&amp;4+20\end{bmatrix}=\begin{bmatrix}-3&amp;-4\\17&amp;24\end{bmatrix}\)</span>. Logo <span class="math inline">\(AB\neq BA\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – receita das filiais</div><div class="box-body">
+<p>Com a matriz de vendas <span class="math inline">\(Q\)</span> (Seção 1.1) e os preços <span class="math inline">\(\textrm{R\$}\,50\)</span>, <span class="math inline">\(\textrm{R\$}\,30\)</span> e <span class="math inline">\(\textrm{R\$}\,40\)</span> dos produtos <span class="math inline">\(P_1,P_2,P_3\)</span>, calcule a receita de cada filial.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Escrevemos os preços como matriz coluna <span class="math inline">\(P\)</span> (<span class="math inline">\(3\times1\)</span>); o produto <span class="math inline">\(Q_{2\times3}\cdot P_{3\times1}\)</span> é <span class="math inline">\(2\times1\)</span>: <span class="math display">\[QP=\begin{bmatrix}10&amp;20&amp;15\\8&amp;25&amp;10\end{bmatrix}\begin{bmatrix}50\\30\\40\end{bmatrix}=\begin{bmatrix}500+600+600\\400+750+400\end{bmatrix}=\begin{bmatrix}1700\\1550\end{bmatrix}.\]</span> A filial 1 faturou <span class="math inline">\(\textrm{R\$}\,1.700{,}00\)</span> e a filial 2, <span class="math inline">\(\textrm{R\$}\,1.550{,}00\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – determinantes</div><div class="box-body">
+<p>Calcule <span class="math inline">\(\begin{vmatrix}3&amp;-2\\4&amp;5\end{vmatrix}\)</span>  e  <span class="math inline">\(\begin{vmatrix}1&amp;2&amp;3\\0&amp;1&amp;4\\5&amp;6&amp;0\end{vmatrix}\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(3\cdot5-(-2)\cdot4=15+8=23\)</span>.<br />
+Sarrus: <span class="math inline">\((1\cdot1\cdot0+2\cdot4\cdot5+3\cdot0\cdot6)-(3\cdot1\cdot5+1\cdot4\cdot6+2\cdot0\cdot0)=40-39=1\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres6"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 6 – usando propriedades</div><div class="box-body">
+<p>(a) Calcule <span class="math inline">\(\begin{vmatrix}2&amp;1&amp;3\\4&amp;2&amp;6\\1&amp;0&amp;5\end{vmatrix}\)</span>.  (b) Se <span class="math inline">\(A\)</span> é <span class="math inline">\(3\times3\)</span> e <span class="math inline">\(\det A=5\)</span>, calcule <span class="math inline">\(\det(2A)\)</span>, <span class="math inline">\(\det A^T\)</span> e <span class="math inline">\(\det(A^2)\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) A linha 2 é o dobro da linha 1: determinante <span class="math inline">\(0\)</span>.<br />
+(b) <span class="math inline">\(\det(2A)=2^3\cdot5=40\)</span>;  <span class="math inline">\(\det A^T=5\)</span>;  <span class="math inline">\(\det(A^2)=\det A\cdot\det A=25\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres7"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 7 – equação com determinante</div><div class="box-body">
+<p>Resolva <span class="math inline">\(\begin{vmatrix}x&amp;2\\3&amp;x+1\end{vmatrix}=14\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(x(x+1)-6=14\Rightarrow x^2+x-20=0\Rightarrow x=4\)</span> ou <span class="math inline">\(x=-5\)</span>.</p>
+</div></details>
+</div></div>
+<h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
+<ol>
+<li><p>Escreva <span class="math inline">\(A=(a_{ij})_{3\times3}\)</span> com <span class="math inline">\(a_{ij}=i^2-j\)</span>. Qual a soma dos elementos da diagonal principal (traço)?</p></li>
+<li><p>(Lista 1 – 2015) Dadas <span class="math inline">\(A=\begin{bmatrix}2&amp;3&amp;5\\4&amp;6&amp;1\\3&amp;3&amp;7\end{bmatrix}\)</span> e <span class="math inline">\(B=\begin{bmatrix}-1&amp;3&amp;-4\\9&amp;-5&amp;2\\-2&amp;5&amp;4\end{bmatrix}\)</span>, calcule <span class="math inline">\(2A+3B\)</span> e <span class="math inline">\(AB\)</span>.</p></li>
+<li><p>Determine <span class="math inline">\(x\)</span> e <span class="math inline">\(y\)</span> para que <span class="math inline">\(\begin{bmatrix}x+y&amp;3\\1&amp;x-y\end{bmatrix}=\begin{bmatrix}7&amp;3\\1&amp;1\end{bmatrix}\)</span>.</p></li>
+<li><p>Sendo <span class="math inline">\(A=\begin{bmatrix}1&amp;-2\\0&amp;3\end{bmatrix}\)</span> e <span class="math inline">\(B=\begin{bmatrix}3&amp;4\\-2&amp;1\end{bmatrix}\)</span>, determine a matriz <span class="math inline">\(X\)</span> tal que <span class="math inline">\(2X-A=B\)</span>.</p></li>
+<li><p>Sejam <span class="math inline">\(A_{2\times3}\)</span>, <span class="math inline">\(B_{3\times4}\)</span> e <span class="math inline">\(C_{4\times2}\)</span>. Quais produtos existem entre <span class="math inline">\(AB\)</span>, <span class="math inline">\(BA\)</span>, <span class="math inline">\(BC\)</span>, <span class="math inline">\(CA\)</span> e <span class="math inline">\(ABC\)</span>? Qual o tipo de cada um?</p></li>
+<li><p>Uma confecção produz camisas e calças nos tamanhos P, M e G. As produções de janeiro e fevereiro foram <span class="math inline">\(J=\begin{bmatrix}100&amp;150&amp;80\\60&amp;90&amp;50\end{bmatrix}\)</span> e <span class="math inline">\(F=\begin{bmatrix}120&amp;130&amp;90\\70&amp;80&amp;60\end{bmatrix}\)</span> (linha 1: camisas; linha 2: calças). (a) Obtenha a produção total do bimestre. (b) Se em março a produção for 10% maior que a de fevereiro, qual a matriz de março?</p></li>
+<li><p>Uma empresa fabrica os produtos <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span>. Cada <span class="math inline">\(X\)</span> usa 2 kg do insumo <span class="math inline">\(A\)</span> e 3 kg do insumo <span class="math inline">\(B\)</span>; cada <span class="math inline">\(Y\)</span> usa 4 kg de <span class="math inline">\(A\)</span> e 1 kg de <span class="math inline">\(B\)</span>. Os insumos custam <span class="math inline">\(\textrm{R\$}\,5{,}00\)</span>/kg (<span class="math inline">\(A\)</span>) e <span class="math inline">\(\textrm{R\$}\,8{,}00\)</span>/kg (<span class="math inline">\(B\)</span>). (a) Escreva a matriz de consumo <span class="math inline">\(M\)</span> (produtos <span class="math inline">\(\times\)</span> insumos) e a matriz coluna de preços. (b) Calcule o custo unitário de cada produto. (c) Qual o custo de um pedido de 100 unidades de <span class="math inline">\(X\)</span> e 50 de <span class="math inline">\(Y\)</span>?</p></li>
+<li><p>Calcule os determinantes:</p>
+<ol>
+<li><p><span class="math inline">\(\begin{vmatrix}2&amp;5\\-1&amp;3\end{vmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{vmatrix}1&amp;0&amp;2\\3&amp;1&amp;-1\\2&amp;4&amp;1\end{vmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{vmatrix}2&amp;1&amp;3\\4&amp;2&amp;6\\1&amp;0&amp;5\end{vmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{vmatrix}3&amp;1&amp;7\\0&amp;-2&amp;5\\0&amp;0&amp;4\end{vmatrix}\)</span></p></li>
+</ol></li>
+<li><p>Resolva: (a) <span class="math inline">\(\begin{vmatrix}x&amp;3\\2&amp;x-1\end{vmatrix}=0\)</span>; (b) <span class="math inline">\(\begin{vmatrix}1&amp;1&amp;1\\1&amp;x&amp;1\\1&amp;1&amp;x\end{vmatrix}=0\)</span>.</p></li>
+<li><p>Sendo <span class="math inline">\(A\)</span> uma matriz <span class="math inline">\(3\times3\)</span> com <span class="math inline">\(\det A=-2\)</span>, calcule <span class="math inline">\(\det(3A)\)</span>, <span class="math inline">\(\det(A^T)\)</span> e <span class="math inline">\(\det(A\cdot A^T)\)</span>.</p></li>
+</ol>
+<h3 id="casa">Para estudar em casa</h3>
+<ul>
+<li><p>J. L. Boldrini et al., <em>Álgebra Linear</em>: exercícios dos Capítulos 1 (Matrizes) e 2 (Determinantes) – arquivo <em>matrizes-boldrini.pdf</em> (com respostas) na pasta <em>material referencia</em>.</p></li>
+<li><p>Lista 1 de 2015 (<em>Lista1.pdf</em>), exercícios 1 a 6.</p></li>
+</ul>
+<h2 id="respostas"><span class="num">✓</span>Respostas dos exercícios propostos</h2><details class="resp"><summary>Mostrar respostas (tente resolver antes!)</summary>
+<ol>
+<li><p><span class="math inline">\(A=\begin{bmatrix}0&amp;-1&amp;-2\\3&amp;2&amp;1\\8&amp;7&amp;6\end{bmatrix}\)</span>; traço <span class="math inline">\(=0+2+6=8\)</span>.</p></li>
+<li><p><span class="math inline">\(2A+3B=\begin{bmatrix}1&amp;15&amp;-2\\35&amp;-3&amp;8\\0&amp;21&amp;26\end{bmatrix}\)</span>; <span class="math inline">\(AB=\begin{bmatrix}15&amp;16&amp;18\\48&amp;-13&amp;0\\10&amp;29&amp;22\end{bmatrix}\)</span>.</p></li>
+<li><p><span class="math inline">\(x=4\)</span> e <span class="math inline">\(y=3\)</span>.</p></li>
+<li><p><span class="math inline">\(X=\frac12(A+B)=\begin{bmatrix}2&amp;1\\-1&amp;2\end{bmatrix}\)</span>.</p></li>
+<li><p><span class="math inline">\(AB\)</span> (<span class="math inline">\(2\times4\)</span>), <span class="math inline">\(BC\)</span> (<span class="math inline">\(3\times2\)</span>), <span class="math inline">\(CA\)</span> (<span class="math inline">\(4\times3\)</span>), <span class="math inline">\(ABC\)</span> (<span class="math inline">\(2\times2\)</span>); <span class="math inline">\(BA\)</span> não existe.</p></li>
+<li><p>(a) <span class="math inline">\(J+F=\begin{bmatrix}220&amp;280&amp;170\\130&amp;170&amp;110\end{bmatrix}\)</span>;  (b) <span class="math inline">\(1{,}1F=\begin{bmatrix}132&amp;143&amp;99\\77&amp;88&amp;66\end{bmatrix}\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(M=\begin{bmatrix}2&amp;3\\4&amp;1\end{bmatrix}\)</span>, <span class="math inline">\(P=\begin{bmatrix}5\\8\end{bmatrix}\)</span>;  (b) <span class="math inline">\(MP=\begin{bmatrix}34\\28\end{bmatrix}\)</span>: <span class="math inline">\(X\)</span> custa <span class="math inline">\(\textrm{R\$}\,34{,}00\)</span> e <span class="math inline">\(Y\)</span>, <span class="math inline">\(\textrm{R\$}\,28{,}00\)</span>;  (c) <span class="math inline">\(\begin{bmatrix}100&amp;50\end{bmatrix}\begin{bmatrix}34\\28\end{bmatrix}=\textrm{R\$}\,4.800{,}00\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(11\)</span>;  (b) <span class="math inline">\(25\)</span>;  (c) <span class="math inline">\(0\)</span> (linhas proporcionais);  (d) <span class="math inline">\(-24\)</span> (triangular).</p></li>
+<li><p>(a) <span class="math inline">\(x^2-x-6=0\)</span>: <span class="math inline">\(x=3\)</span> ou <span class="math inline">\(x=-2\)</span>;  (b) <span class="math inline">\((x-1)^2=0\)</span>: <span class="math inline">\(x=1\)</span>.</p></li>
+<li><p><span class="math inline">\(\det(3A)=27\cdot(-2)=-54\)</span>;  <span class="math inline">\(\det A^T=-2\)</span>;  <span class="math inline">\(\det(AA^T)=4\)</span>.</p></li>
+</ol>
+
+</details>
+    <div class="nav-aulas"><a href="aula12.html"><small>← Aula anterior</small>Aula 12: Limites III: Limites Infinitos, Limites no Infinito e Assíntotas</a><a class="prox" href="aula14.html"><small>Próxima aula →</small>Aula 14: Matriz Inversa e Sistemas Lineares</a></div>
+  </main>
+</div>
+<footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>
+
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/lab.js"></script>
+<script defer src="assets/aula13.js"></script>
+<script defer src="assets/pagina.js"></script>
+</body>
+</html>

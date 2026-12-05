@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 1: Noções de Conjuntos – Matemática 1 (FAMAT39101)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem('mat1-escuro')==='1')document.documentElement.classList.add('escuro')}catch(e){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 1: Noções de Conjuntos</b></div>
+    <div class="botoes-topo">
+      <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
+      <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
+    </div>
+    <img class="logo-ime" src="assets/ime_compacta.png" alt="IME-UFU">
+  </div>
+  <div class="progresso" id="barra"></div>
+</header>
+
+<section class="heroi">
+  <div class="in">
+    <span class="selo">📘 Aula 1 de 14 · 03/03/2027</span>
+    <h1>Aula 1: <span>Noções de Conjuntos</span></h1>
+    <div class="chips"><span class="chip">⏱ 120–140 min</span><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
+    <p class="prog"><b>Programa:</b> 1. Noções de Conjuntos – 1.1 Conceitos de conjuntos e subconjuntos; 1.2 Operações: união, interseção, diferença e complemento; 1.3 Cardinalidade de conjuntos finitos e aplicações.</p>
+    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – Revisão de pré-requisitos (ver também Apêndice A do livro e Cap. 1 da apostila de A. A. Silva/UFPB)</p>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
+  <main id="conteudo">
+    <div class="grade-abertura">
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Ao final desta aula o aluno deverá ser capaz de: (i) representar conjuntos por enumeração, por propriedade e por diagramas de Venn; (ii) reconhecer as relações de pertinência e de inclusão; (iii) efetuar união, interseção, diferença e complemento; (iv) resolver problemas de contagem (pesquisas de mercado) usando a cardinalidade de conjuntos finitos.</p></div>
+      <div class="cartao"><h3>🗓 Roteiro sugerido</h3><ul class="linha-tempo"><li><span class="t">0–10 min</span><span>Apresentação da disciplina, critérios de avaliação e motivação: por que conjuntos aparecem em pesquisas de mercado.</span></li><li><span class="t">10–35 min</span><span>Resumo da teoria (Seção 1), com os Exemplos 1 a 4 no quadro.</span></li><li><span class="t">35–75 min</span><span>Exercícios resolvidos 1 a 5 (Seção 2), com participação dos alunos.</span></li><li><span class="t">75–130 min</span><span>Exercícios propostos (Seção 3) em duplas; correção no quadro dos Exercícios 4, 5 e 10.</span></li><li><span class="t">130–140 min</span><span>Fechamento: fórmula da cardinalidade e indicação dos exercícios para casa.</span></li></ul></div>
+    </div>
+<h2 id="sec1"><span class="num">1</span>Resumo da teoria</h2>
+<h3 id="conjunto-elemento-e-pertinência">Conjunto, elemento e pertinência</h3>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição</div><div class="box-body">
+<p>Um <strong>conjunto</strong> é uma coleção bem definida de objetos, chamados <strong>elementos</strong>. Indicamos conjuntos por letras maiúsculas (<span class="math inline">\(A, B, C,\dots\)</span>) e elementos por letras minúsculas. Escrevemos <span class="math display">\[x\in A \ (\text{$x$ pertence a $A$}) \qquad\text{ou}\qquad x\notin A \ (\text{$x$ não pertence a $A$}).\]</span></p>
+</div></div>
+<p>Um conjunto pode ser descrito de três maneiras:</p>
+<ul>
+<li><p><strong>por enumeração</strong> (listando os elementos): <span class="math inline">\(A=\{1,2,3,4,5\}\)</span>;</p></li>
+<li><p><strong>por uma propriedade</strong> característica: <span class="math inline">\(A=\{x\in\mathbb{N}\mid 1\le x\le 5\}\)</span>;</p></li>
+<li><p><strong>por diagrama de Venn</strong>: uma região fechada do plano, com os elementos no seu interior.</p></li>
+</ul>
+<p>Casos especiais: o <strong>conjunto vazio</strong> <span class="math inline">\(\varnothing=\{\ \}\)</span> não possui elementos; um <strong>conjunto unitário</strong> possui um único elemento; o <strong>conjunto universo</strong> <span class="math inline">\(U\)</span> contém todos os elementos considerados em um problema.</p>
+<h3 id="subconjuntos-inclusão">Subconjuntos (inclusão)</h3>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: subconjunto</div><div class="box-body">
+<p>Dizemos que <span class="math inline">\(A\)</span> é <strong>subconjunto</strong> de <span class="math inline">\(B\)</span> (ou que <span class="math inline">\(A\)</span> está contido em <span class="math inline">\(B\)</span>), e escrevemos <span class="math inline">\(A\subset B\)</span>, quando todo elemento de <span class="math inline">\(A\)</span> também é elemento de <span class="math inline">\(B\)</span>. Dois conjuntos são <strong>iguais</strong> quando <span class="math inline">\(A\subset B\)</span> e <span class="math inline">\(B\subset A\)</span>.</p>
+</div></div>
+<div class="box box-atencao"><div class="box-title"><span class="ico">!</span>Atenção!</div><div class="box-body">
+<p>O símbolo <span class="math inline">\(\in\)</span> relaciona <em>elemento</em> com <em>conjunto</em>; o símbolo <span class="math inline">\(\subset\)</span> relaciona <em>conjunto</em> com <em>conjunto</em>. Assim, <span class="math inline">\(2\in\{1,2,3\}\)</span> e <span class="math inline">\(\{2\}\subset\{1,2,3\}\)</span>, mas é <strong>errado</strong> escrever <span class="math inline">\(\{2\}\in\{1,2,3\}\)</span>.<br />
+Para qualquer conjunto <span class="math inline">\(A\)</span>:  <span class="math inline">\(\varnothing\subset A\)</span>  e  <span class="math inline">\(A\subset A\)</span>.</p>
+</div></div>
+<div class="box box-propriedades"><div class="box-title"><span class="ico">P</span>Propriedades: conjunto das partes</div><div class="box-body">
+<p>Se <span class="math inline">\(A\)</span> tem <span class="math inline">\(n\)</span> elementos, o conjunto de todos os subconjuntos de <span class="math inline">\(A\)</span>, chamado <strong>conjunto das partes</strong> <span class="math inline">\(\mathcal{P}(A)\)</span>, tem <span class="math inline">\(2^n\)</span> elementos.</p>
+</div></div>
+<div class="box box-exemplo" id="exemplo1"><div class="box-title"><span class="ico">E</span>Exemplo 1</div><div class="box-body">
+<p>Se <span class="math inline">\(A=\{a,b,c\}\)</span>, então <span class="math inline">\(\mathcal{P}(A)=\{\varnothing,\{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}\}\)</span>, com <span class="math inline">\(2^3=8\)</span> elementos.</p>
+</div></div>
+<h3 id="operações-com-conjuntos">Operações com conjuntos</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: operações</div><div class="box-body">
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>União:</strong></td>
+<td style="text-align: left;"><span class="math inline">\(A\cup B=\{x \mid x\in A \text{ ou } x\in B\}\)</span></td>
+<td style="text-align: left;">(está em pelo menos um)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Interseção:</strong></td>
+<td style="text-align: left;"><span class="math inline">\(A\cap B=\{x \mid x\in A \text{ e } x\in B\}\)</span></td>
+<td style="text-align: left;">(está nos dois)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Diferença:</strong></td>
+<td style="text-align: left;"><span class="math inline">\(A- B=\{x \mid x\in A \text{ e } x\notin B\}\)</span></td>
+<td style="text-align: left;">(está em <span class="math inline">\(A\)</span>, mas não em <span class="math inline">\(B\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Complemento:</strong></td>
+<td style="text-align: left;"><span class="math inline">\(A^c=\overline{A}=U-A\)</span></td>
+<td style="text-align: left;">(o que falta a <span class="math inline">\(A\)</span> para ser <span class="math inline">\(U\)</span>)</td>
+</tr>
+</tbody>
+</table>
+<p>Se <span class="math inline">\(A\cap B=\varnothing\)</span>, dizemos que <span class="math inline">\(A\)</span> e <span class="math inline">\(B\)</span> são <strong>disjuntos</strong>.</p>
+</div></div>
+<figure>
+<img src="fig/aula01_fig1.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 1.</b> Diagramas de Venn das operações (região sombreada).</figcaption>
+</figure>
+<div class="box box-propriedades"><div class="box-title"><span class="ico">P</span>Propriedades: leis de De Morgan</div><div class="box-body">
+<p><span class="math display">\[(A\cup B)^c = A^c\cap B^c \qquad\qquad (A\cap B)^c = A^c\cup B^c\]</span> Também valem: <span class="math inline">\(A\cup\varnothing=A\)</span>,  <span class="math inline">\(A\cap\varnothing=\varnothing\)</span>,  <span class="math inline">\(A\cup(B\cap C)=(A\cup B)\cap(A\cup C)\)</span>  e  <span class="math inline">\(A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\)</span>.</p>
+</div></div>
+<div class="box box-exemplo" id="exemplo2"><div class="box-title"><span class="ico">E</span>Exemplo 2</div><div class="box-body">
+<p>Sejam <span class="math inline">\(U=\{1,2,\dots,10\}\)</span>, <span class="math inline">\(A=\{1,2,3,4,5\}\)</span> e <span class="math inline">\(B=\{4,5,6,7\}\)</span>. Então <span class="math inline">\(A\cup B=\{1,2,3,4,5,6,7\}\)</span>,  <span class="math inline">\(A\cap B=\{4,5\}\)</span>,  <span class="math inline">\(A-B=\{1,2,3\}\)</span>,  <span class="math inline">\(B-A=\{6,7\}\)</span>,  <span class="math inline">\(A^c=\{6,7,8,9,10\}\)</span>  e  <span class="math inline">\((A\cup B)^c=\{8,9,10\}\)</span>. Observe que <span class="math inline">\(A-B\neq B-A\)</span>: a diferença <strong>não</strong> é comutativa.</p>
+</div></div>
+<h3 id="cardinalidade-de-conjuntos-finitos">Cardinalidade de conjuntos finitos</h3>
+<p>Indicamos por <span class="math inline">\(n(A)\)</span> o <strong>número de elementos</strong> (cardinalidade) de um conjunto finito <span class="math inline">\(A\)</span>.</p>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: princípio da inclusão-exclusão</div><div class="box-body">
+<p><span class="math display">\[\boxed{\,n(A\cup B)=n(A)+n(B)-n(A\cap B)\,}\]</span> <span class="math display">\[n(A\cup B\cup C)=n(A)+n(B)+n(C)-n(A\cap B)-n(A\cap C)-n(B\cap C)+n(A\cap B\cap C)\]</span> Além disso:  <span class="math inline">\(n(A-B)=n(A)-n(A\cap B)\)</span>  e  <span class="math inline">\(n(A^c)=n(U)-n(A)\)</span>.</p>
+</div></div>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: pesquisas de mercado</div><div class="box-body">
+<p>Em pesquisas, os consumidores que usam dois produtos são contados <em>duas vezes</em> quando somamos <span class="math inline">\(n(A)+n(B)\)</span>. Por isso subtraímos <span class="math inline">\(n(A\cap B)\)</span>. A estratégia mais segura é <strong>preencher o diagrama de Venn de dentro para fora</strong>: primeiro a interseção de todos os conjuntos, depois as interseções duas a duas, depois as regiões “só <span class="math inline">\(A\)</span>”, “só <span class="math inline">\(B\)</span>” etc.</p>
+</div></div>
+<div class="box box-exemplo" id="exemplo3"><div class="box-title"><span class="ico">E</span>Exemplo 3</div><div class="box-body">
+<p>Em uma pesquisa com 500 consumidores, 280 usam a marca <span class="math inline">\(A\)</span>, 250 usam a marca <span class="math inline">\(B\)</span> e 100 usam ambas. Então <span class="math inline">\(n(A\cup B)=280+250-100=430\)</span> usam pelo menos uma marca e <span class="math inline">\(500-430=70\)</span> não usam nenhuma.</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula01_fig2.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></div>
+<h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
+<div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – pertinência e inclusão</div><div class="box-body">
+<p>Classifique em verdadeira (V) ou falsa (F), sendo <span class="math inline">\(A=\{1,3,5\}\)</span>: (a) <span class="math inline">\(3\in A\)</span>;  (b) <span class="math inline">\(\{3\}\in A\)</span>;  (c) <span class="math inline">\(\{3\}\subset A\)</span>;  (d) <span class="math inline">\(\varnothing\subset A\)</span>;  (e) <span class="math inline">\(\{1,5\}\subset\{1,3\}\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) V, pois <span class="math inline">\(3\)</span> é elemento de <span class="math inline">\(A\)</span>.  (b) F: <span class="math inline">\(\{3\}\)</span> é um conjunto, e não um elemento de <span class="math inline">\(A\)</span>.  (c) V: o único elemento de <span class="math inline">\(\{3\}\)</span> está em <span class="math inline">\(A\)</span>.  (d) V: o vazio é subconjunto de qualquer conjunto.  (e) F: <span class="math inline">\(5\notin\{1,3\}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres2"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 2 – operações</div><div class="box-body">
+<p>Sejam <span class="math inline">\(U=\{0,1,2,\dots,9\}\)</span>, <span class="math inline">\(A=\{0,2,4,6,8\}\)</span>, <span class="math inline">\(B=\{1,2,3,4,5\}\)</span> e <span class="math inline">\(C=\{3,4,5,6\}\)</span>. Determine <span class="math inline">\((A\cap B)\cup C\)</span>,  <span class="math inline">\(A\cap(B\cup C)\)</span>  e verifique a lei de De Morgan <span class="math inline">\((A\cup B)^c=A^c\cap B^c\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(A\cap B=\{2,4\}\)</span>, logo <span class="math inline">\((A\cap B)\cup C=\{2,3,4,5,6\}\)</span>. <span class="math inline">\(B\cup C=\{1,2,3,4,5,6\}\)</span>, logo <span class="math inline">\(A\cap(B\cup C)=\{2,4,6\}\)</span>.</p>
+<p>Para De Morgan: <span class="math inline">\(A\cup B=\{0,1,2,3,4,5,6,8\}\)</span>, portanto <span class="math inline">\((A\cup B)^c=\{7,9\}\)</span>. Por outro lado, <span class="math inline">\(A^c=\{1,3,5,7,9\}\)</span> e <span class="math inline">\(B^c=\{0,6,7,8,9\}\)</span>, e <span class="math inline">\(A^c\cap B^c=\{7,9\}\)</span>. As duas expressões coincidem.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres3"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 3 – descobrindo a interseção</div><div class="box-body">
+<p>Uma empresa tem 120 funcionários. Sabe-se que 70 falam inglês, 45 falam espanhol e 20 não falam nenhuma dessas línguas. Quantos falam as duas línguas? Quantos falam apenas inglês?</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Sejam <span class="math inline">\(I\)</span> e <span class="math inline">\(E\)</span> os conjuntos dos que falam inglês e espanhol. Quem fala pelo menos uma língua: <span class="math inline">\(n(I\cup E)=120-20=100\)</span>. Pela fórmula, <span class="math display">\[100 = 70+45-n(I\cap E)\ \Longrightarrow\ n(I\cap E)=15.\]</span> Apenas inglês: <span class="math inline">\(n(I-E)=70-15=55\)</span>. (Apenas espanhol: <span class="math inline">\(45-15=30\)</span>. Confira: <span class="math inline">\(55+15+30+20=120\)</span>.)</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – pesquisa com três produtos</div><div class="box-body">
+<p>Uma pesquisa com 200 alunos sobre a leitura de três jornais, <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> e <span class="math inline">\(C\)</span>, revelou: 90 leem <span class="math inline">\(A\)</span>; 80 leem <span class="math inline">\(B\)</span>; 70 leem <span class="math inline">\(C\)</span>; 30 leem <span class="math inline">\(A\)</span> e <span class="math inline">\(B\)</span>; 25 leem <span class="math inline">\(A\)</span> e <span class="math inline">\(C\)</span>; 20 leem <span class="math inline">\(B\)</span> e <span class="math inline">\(C\)</span>; 10 leem os três. Determine: (a) quantos não leem nenhum jornal; (b) quantos leem apenas um jornal; (c) quantos leem exatamente dois jornais.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Preenchemos o diagrama de dentro para fora:</p>
+<ul>
+<li><p>os três: <span class="math inline">\(10\)</span>;</p></li>
+<li><p>só <span class="math inline">\(A\)</span> e <span class="math inline">\(B\)</span>: <span class="math inline">\(30-10=20\)</span>;  só <span class="math inline">\(A\)</span> e <span class="math inline">\(C\)</span>: <span class="math inline">\(25-10=15\)</span>;  só <span class="math inline">\(B\)</span> e <span class="math inline">\(C\)</span>: <span class="math inline">\(20-10=10\)</span>;</p></li>
+<li><p>só <span class="math inline">\(A\)</span>: <span class="math inline">\(90-20-15-10=45\)</span>;  só <span class="math inline">\(B\)</span>: <span class="math inline">\(80-20-10-10=40\)</span>;  só <span class="math inline">\(C\)</span>: <span class="math inline">\(70-15-10-10=35\)</span>.</p></li>
+</ul>
+<div class="center">
+<figure class="inline"><img src="fig/aula01_fig3.svg" alt="figura" loading="lazy"></figure>
+</div>
+<p>(a) <span class="math inline">\(n(A\cup B\cup C)=90+80+70-30-25-20+10=175\)</span>; logo, <span class="math inline">\(200-175=25\)</span> não leem nenhum.<br />
+(b) Apenas um: <span class="math inline">\(45+40+35=120\)</span>. (c) Exatamente dois: <span class="math inline">\(20+15+10=45\)</span>.<br />
+Conferência: <span class="math inline">\(120+45+10=175\)</span>. ✓</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – cardinalidade</div><div class="box-body">
+<p>Se <span class="math inline">\(n(A)=20\)</span>, <span class="math inline">\(n(B)=30\)</span> e <span class="math inline">\(n(A\cup B)=42\)</span>, determine <span class="math inline">\(n(A\cap B)\)</span>, <span class="math inline">\(n(A-B)\)</span> e <span class="math inline">\(n(B-A)\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(42=20+30-n(A\cap B)\Rightarrow n(A\cap B)=8\)</span>. Então <span class="math inline">\(n(A-B)=20-8=12\)</span> e <span class="math inline">\(n(B-A)=30-8=22\)</span>.</p>
+</div></details>
+</div></div>
+<h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
+<ol>
+<li><p>Escreva por enumeração: (a) <span class="math inline">\(A=\{x\in\mathbb{N}\mid x&lt;6\}\)</span>;  (b) <span class="math inline">\(B=\{x\in\mathbb{Z}\mid -2\le x&lt;3\}\)</span>;  (c) <span class="math inline">\(C=\{x\in\mathbb{N}\mid x \text{ é divisor de } 12\}\)</span>;  (d) <span class="math inline">\(D=\{x\in\mathbb{R}\mid x^2=-4\}\)</span>.</p></li>
+<li><p>Dados <span class="math inline">\(U=\{1,2,\dots,8\}\)</span>, <span class="math inline">\(A=\{1,2,3,4\}\)</span>, <span class="math inline">\(B=\{3,4,5,6\}\)</span> e <span class="math inline">\(C=\{2,4,6,8\}\)</span>, determine:</p>
+<ol>
+<li><p><span class="math inline">\(A\cup B\)</span></p></li>
+<li><p><span class="math inline">\(A\cap C\)</span></p></li>
+<li><p><span class="math inline">\(B-C\)</span></p></li>
+<li><p><span class="math inline">\(C-B\)</span></p></li>
+<li><p><span class="math inline">\(A^c\)</span></p></li>
+<li><p><span class="math inline">\((A\cap B)^c\)</span></p></li>
+<li><p><span class="math inline">\(A\cap B\cap C\)</span></p></li>
+<li><p><span class="math inline">\((A\cup C)-B\)</span></p></li>
+<li><p><span class="math inline">\(A^c\cap B^c\)</span></p></li>
+</ol></li>
+<li><p>Quantos subconjuntos possui o conjunto <span class="math inline">\(\{a,b,c,d\}\)</span>? Quantos deles têm exatamente dois elementos? Liste-os.</p></li>
+<li><p>Um banco tem 800 clientes; 450 têm cartão de crédito, 380 têm algum investimento e 160 têm os dois produtos. Quantos clientes: (a) têm pelo menos um dos produtos? (b) têm apenas cartão? (c) não têm nenhum dos dois?</p></li>
+<li><p>Em uma pesquisa com 1.000 consumidores sobre os produtos <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> e <span class="math inline">\(C\)</span>: 410 compram <span class="math inline">\(A\)</span>; 360 compram <span class="math inline">\(B\)</span>; 320 compram <span class="math inline">\(C\)</span>; 120 compram <span class="math inline">\(A\)</span> e <span class="math inline">\(B\)</span>; 100 compram <span class="math inline">\(A\)</span> e <span class="math inline">\(C\)</span>; 90 compram <span class="math inline">\(B\)</span> e <span class="math inline">\(C\)</span>; 40 compram os três. Determine quantos consumidores:</p>
+<ol>
+<li><p>não compram nenhum dos três produtos;</p></li>
+<li><p>compram apenas o produto <span class="math inline">\(A\)</span>;</p></li>
+<li><p>compram exatamente um dos produtos;</p></li>
+<li><p>compram exatamente dois dos produtos.</p></li>
+</ol></li>
+<li><p>Em uma turma de 50 alunos, 32 gostam de Matemática, 28 gostam de Contabilidade e 5 não gostam de nenhuma das duas. Quantos gostam das duas disciplinas? Quantos gostam apenas de Matemática?</p></li>
+<li><p>Desenhe três diagramas de Venn com os conjuntos <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> e <span class="math inline">\(C\)</span> e sombreie: (a) <span class="math inline">\(A\cap B^c\)</span>;  (b) <span class="math inline">\((A\cup B)^c\)</span>;  (c) <span class="math inline">\((A\cap B)-C\)</span>.</p></li>
+<li><p>Sejam <span class="math inline">\(A\)</span> e <span class="math inline">\(B\)</span> conjuntos com <span class="math inline">\(n(A)=35\)</span>, <span class="math inline">\(n(B)=25\)</span> e <span class="math inline">\(n(A\cap B)=10\)</span>. Sendo <span class="math inline">\(n(U)=70\)</span>, calcule <span class="math inline">\(n(A\cup B)\)</span>, <span class="math inline">\(n\big((A\cup B)^c\big)\)</span> e <span class="math inline">\(n(A^c\cap B)\)</span>.</p></li>
+<li><p>Em um levantamento com 100 investidores: 60 aplicam em ações, 50 em renda fixa e 30 em fundos imobiliários; 20 aplicam em ações e renda fixa, 15 em ações e fundos, 10 em renda fixa e fundos e 5 aplicam nos três. (a) Quantos não aplicam em nenhuma dessas modalidades? (b) Quantos aplicam somente em ações? (c) Quantos aplicam em renda fixa <em>ou</em> fundos, mas não em ações?</p></li>
+<li><p>Uma pesquisa sobre o uso de dois aplicativos de entrega, <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span>, entrevistou certo número de pessoas: 150 usam <span class="math inline">\(X\)</span>, 120 usam <span class="math inline">\(Y\)</span>, 50 usam os dois e 30 não usam nenhum. Quantas pessoas foram entrevistadas? Qual a porcentagem dos entrevistados que usam apenas um aplicativo?</p></li>
+</ol>
+<h3 id="casa">Para estudar em casa</h3>
+<ul>
+<li><p>Refazer os exercícios resolvidos 3 e 4 sem consultar a solução.</p></li>
+<li><p>Apostila de A. A. Silva (UFPB), Seção 1.1: exercícios sobre conjuntos.</p></li>
+<li><p>G. Iezzi e C. Murakami, <em>Fundamentos de Matemática Elementar</em>, vol. 1, capítulo de Conjuntos.</p></li>
+</ul>
+<h2 id="respostas"><span class="num">✓</span>Respostas dos exercícios propostos</h2><details class="resp"><summary>Mostrar respostas (tente resolver antes!)</summary>
+<ol>
+<li><p>(a) <span class="math inline">\(\{0,1,2,3,4,5\}\)</span>;  (b) <span class="math inline">\(\{-2,-1,0,1,2\}\)</span>;  (c) <span class="math inline">\(\{1,2,3,4,6,12\}\)</span>;  (d) <span class="math inline">\(\varnothing\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(\{1,2,3,4,5,6\}\)</span>; (b) <span class="math inline">\(\{2,4\}\)</span>; (c) <span class="math inline">\(\{3,5\}\)</span>; (d) <span class="math inline">\(\{2,8\}\)</span>; (e) <span class="math inline">\(\{5,6,7,8\}\)</span>; (f) <span class="math inline">\(\{1,2,5,6,7,8\}\)</span>; (g) <span class="math inline">\(\{4\}\)</span>; (h) <span class="math inline">\(\{1,2,8\}\)</span>; (i) <span class="math inline">\(\{7,8\}\)</span>.</p></li>
+<li><p><span class="math inline">\(2^4=16\)</span> subconjuntos; 6 com dois elementos: <span class="math inline">\(\{a,b\},\{a,c\},\{a,d\},\{b,c\},\{b,d\},\{c,d\}\)</span>.</p></li>
+<li><p>(a) 670;  (b) 290;  (c) 130.</p></li>
+<li><p>(a) 180;  (b) 230;  (c) <span class="math inline">\(230+190+170=590\)</span>;  (d) <span class="math inline">\(80+60+50=190\)</span>.</p></li>
+<li><p>15 gostam das duas; 17 apenas de Matemática.</p></li>
+<li><p>(a) parte de <span class="math inline">\(A\)</span> fora de <span class="math inline">\(B\)</span>; (b) tudo o que está fora de <span class="math inline">\(A\)</span> e de <span class="math inline">\(B\)</span>; (c) a “lente” <span class="math inline">\(A\cap B\)</span> sem a parte comum com <span class="math inline">\(C\)</span>.</p></li>
+<li><p><span class="math inline">\(n(A\cup B)=50\)</span>;  <span class="math inline">\(n((A\cup B)^c)=20\)</span>;  <span class="math inline">\(n(A^c\cap B)=n(B-A)=15\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(n(A\cup R\cup F)=60+50+30-20-15-10+5=100\)</span>, logo 0;  (b) 30;  (c) <span class="math inline">\(100-60=40\)</span>.</p></li>
+<li><p><span class="math inline">\(150+120-50+30=250\)</span> pessoas; apenas um aplicativo: <span class="math inline">\(100+70=170\)</span>, ou seja, <span class="math inline">\(68\%\)</span>.</p></li>
+</ol>
+
+</details>
+    <div class="nav-aulas"><a href="index.html"><small>← Início</small>Todas as aulas</a><a class="prox" href="aula02.html"><small>Próxima aula →</small>Aula 2: Números Reais, Potências, Produtos Notáveis e Fatoração</a></div>
+  </main>
+</div>
+<footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>
+
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/lab.js"></script>
+<script defer src="assets/aula01.js"></script>
+<script defer src="assets/pagina.js"></script>
+</body>
+</html>

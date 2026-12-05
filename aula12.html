@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 12: Limites III: Limites Infinitos, Limites no Infinito e Assíntotas – Matemática 1 (FAMAT39101)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem('mat1-escuro')==='1')document.documentElement.classList.add('escuro')}catch(e){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 12: Limites III: Limites Infinitos, Limites no Infinito e Assíntotas</b></div>
+    <div class="botoes-topo">
+      <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
+      <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
+    </div>
+    <img class="logo-ime" src="assets/ime_compacta.png" alt="IME-UFU">
+  </div>
+  <div class="progresso" id="barra"></div>
+</header>
+
+<section class="heroi">
+  <div class="in">
+    <span class="selo">📘 Aula 12 de 14 · 02/06/2027</span>
+    <h1>Aula 12: <span>Limites III: Limites Infinitos, Limites no Infinito e Assíntotas</span></h1>
+    <div class="chips"><span class="chip">⏱ 120–140 min</span><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
+    <p class="prog"><b>Programa:</b> 4. Limite e Continuidade – 4.4 Limites infinitos; 4.5 Limites no infinito (assíntotas e aplicações).</p>
+    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – Cap. 5 – A Lei de Pareto, Assíntotas e Limites (pp. 109–114), potências negativas (p. 117) e Cap. 12 – Capitalização Contínua (p. 376)</p>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
+  <main id="conteudo">
+    <div class="grade-abertura">
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Calcular limites infinitos (análise do sinal de \(\frac k0\)) e limites no infinito (termos dominantes); determinar assíntotas verticais e horizontais; interpretar o comportamento de longo prazo em modelos de custo médio, demanda, custo de despoluição, curva de aprendizagem, adoção de produtos, Lei de Pareto e capitalização contínua.</p></div>
+      <div class="cartao"><h3>🗓 Roteiro sugerido</h3><ul class="linha-tempo"><li><span class="t">0–20 min</span><span>Resumo: limites infinitos, limites no infinito e assíntotas.</span></li><li><span class="t">20–40 min</span><span>Exercícios resolvidos 1 a 3 (técnicas).</span></li><li><span class="t">40–80 min</span><span>Exercícios resolvidos 4 a 9 (aplicações).</span></li><li><span class="t">80–135 min</span><span>Exercícios propostos; correção dos Exercícios 3, 5, 7 e 9.</span></li><li><span class="t">135–140 min</span><span>Fechamento do conteúdo da Prova 2.</span></li></ul></div>
+    </div>
+<h2 id="sec1"><span class="num">1</span>Resumo da teoria</h2>
+<h3 id="limites-infinitos-e-assíntotas-verticais">Limites infinitos e assíntotas verticais</h3>
+<p>Quando <span class="math inline">\(x\to a\)</span> e a expressão tende a <span class="math inline">\(\frac{k}{0}\)</span> com <span class="math inline">\(k\neq0\)</span>, <span class="math inline">\(|f(x)|\)</span> cresce sem limite: escrevemos <span class="math inline">\(\lim f(x)=+\infty\)</span> ou <span class="math inline">\(-\infty\)</span> conforme o <strong>sinal</strong>.</p>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: regra prática para <span class="math inline">\(\frac{k}{0}\)</span></div><div class="box-body">
+<p><span class="math display">\[\frac{k&gt;0}{0^+}\to+\infty,\qquad \frac{k&gt;0}{0^-}\to-\infty,\qquad \frac{k&lt;0}{0^+}\to-\infty,\qquad \frac{k&lt;0}{0^-}\to+\infty.\]</span> Analise separadamente <span class="math inline">\(x\to a^-\)</span> e <span class="math inline">\(x\to a^+\)</span>. Se algum lateral é <span class="math inline">\(\pm\infty\)</span>, a reta <span class="math inline">\(x=a\)</span> é uma <strong>assíntota vertical</strong>.  <strong>Atenção:</strong> <span class="math inline">\(+\infty\)</span> não é número; “<span class="math inline">\(\lim=+\infty\)</span>” descreve um crescimento ilimitado (o limite, como número, não existe).</p>
+</div></div>
+<h3 id="limites-no-infinito-e-assíntotas-horizontais">Limites no infinito e assíntotas horizontais</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: limites no infinito</div><div class="box-body">
+<ul>
+<li><p><span class="math inline">\(\displaystyle\lim_{x\to\pm\infty}\frac{k}{x^n}=0\)</span> (<span class="math inline">\(n&gt;0\)</span>); <span class="math inline">\(\displaystyle\lim_{x\to+\infty}e^{-x}=0\)</span>; <span class="math inline">\(\displaystyle\lim_{x\to+\infty}a^x=0\)</span> se <span class="math inline">\(0&lt;a&lt;1\)</span>; <span class="math inline">\(\displaystyle\lim_{x\to+\infty}\ln x=+\infty\)</span>.</p></li>
+<li><p><strong>Polinômios</strong>: prevalece o termo de maior grau: <span class="math inline">\(\lim_{x\to\pm\infty}(a_nx^n+\dots+a_0)=\lim_{x\to\pm\infty}a_nx^n\)</span>.</p></li>
+<li><p><strong>Racionais</strong> <span class="math inline">\(\frac{P}{Q}\)</span> (divida tudo pela maior potência do denominador):  grau <span class="math inline">\(P&lt;\)</span> grau <span class="math inline">\(Q\)</span>: limite <span class="math inline">\(0\)</span>;  graus iguais: razão dos coeficientes líderes;  grau <span class="math inline">\(P&gt;\)</span> grau <span class="math inline">\(Q\)</span>: <span class="math inline">\(\pm\infty\)</span>.</p></li>
+<li><p>Se <span class="math inline">\(\lim_{x\to\pm\infty}f(x)=L\)</span>, a reta <span class="math inline">\(y=L\)</span> é uma <strong>assíntota horizontal</strong> (valor de longo prazo, patamar, saturação).</p></li>
+</ul>
+</div></div>
+<figure>
+<img src="fig/aula12_fig1.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 1.</b> Assíntota vertical <span class="math inline">\(x=3\)</span> e assíntota horizontal <span class="math inline">\(y=2\)</span>.</figcaption>
+</figure>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: o que os limites infinitos contam sobre os negócios</div><div class="box-body">
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Custo médio</td>
+<td style="text-align: left;"><span class="math inline">\(C_{me}=c_v+\frac{C_F}{q}\to c_v\)</span> quando <span class="math inline">\(q\to+\infty\)</span> (custo fixo diluído) e <span class="math inline">\(\to+\infty\)</span> quando <span class="math inline">\(q\to0^+\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Custo de despoluição</td>
+<td style="text-align: left;"><span class="math inline">\(C(p)=\frac{kp}{100-p}\to+\infty\)</span> quando <span class="math inline">\(p\to100^-\)</span>: eliminar 100% da poluição é inviável.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Curva de aprendizagem / saturação</td>
+<td style="text-align: left;">a produção ou o número de clientes se aproxima de um <strong>patamar</strong> (assíntota horizontal).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Demanda</td>
+<td style="text-align: left;"><span class="math inline">\(q=\frac{k}{p+c}\to0\)</span> quando <span class="math inline">\(p\to+\infty\)</span>: preços altíssimos zeram a demanda.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Capitalização contínua</td>
+<td style="text-align: left;"><span class="math inline">\(\left(1+\frac rn\right)^{n}\to e^{r}\)</span> quando <span class="math inline">\(n\to+\infty\)</span> (juros capitalizados a cada instante).</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
+<div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – limites infinitos</div><div class="box-body">
+<p>Calcule: (a) <span class="math inline">\(\lim_{x\to3^\pm}\frac{1}{x-3}\)</span>;  (b) <span class="math inline">\(\lim_{x\to0}\frac{1}{x^2}\)</span>;  (c) <span class="math inline">\(\lim_{x\to2^-}\frac{x+1}{x-2}\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) <span class="math inline">\(x\to3^+\)</span>: <span class="math inline">\(\frac1{0^+}\to+\infty\)</span>;  <span class="math inline">\(x\to3^-\)</span>: <span class="math inline">\(\frac1{0^-}\to-\infty\)</span>. (b) <span class="math inline">\(x^2\to0^+\)</span> dos dois lados: <span class="math inline">\(+\infty\)</span>. (c) <span class="math inline">\(\frac{3}{0^-}\to-\infty\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres2"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 2 – limites no infinito</div><div class="box-body">
+<p>Calcule: (a) <span class="math inline">\(\displaystyle\lim_{x\to+\infty}\frac{3x^2-5x+1}{2x^2+7}\)</span>;  (b) <span class="math inline">\(\displaystyle\lim_{x\to+\infty}\frac{5x+2}{x^2+1}\)</span>;  (c) <span class="math inline">\(\displaystyle\lim_{x\to+\infty}\frac{x^3}{x^2+1}\)</span>;  (d) <span class="math inline">\(\displaystyle\lim_{x\to-\infty}(x^3-100x^2)\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) Dividindo por <span class="math inline">\(x^2\)</span>: <span class="math inline">\(\dfrac{3-\frac5x+\frac1{x^2}}{2+\frac7{x^2}}\to\dfrac32\)</span>.  (b) <span class="math inline">\(0\)</span>.  (c) <span class="math inline">\(+\infty\)</span>.  (d) prevalece <span class="math inline">\(x^3\)</span>: <span class="math inline">\(-\infty\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres3"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 3 – assíntotas</div><div class="box-body">
+<p>Determine as assíntotas de <span class="math inline">\(f(x)=\dfrac{2x+1}{x-3}\)</span> (figura acima).</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Vertical: denominador nulo em <span class="math inline">\(x=3\)</span> com numerador <span class="math inline">\(7\neq0\)</span>: <span class="math inline">\(\lim_{x\to3^\pm}f=\pm\infty\)</span>, assíntota <span class="math inline">\(x=3\)</span>.  Horizontal: <span class="math inline">\(\lim_{x\to\pm\infty}\frac{2x+1}{x-3}=2\)</span>, assíntota <span class="math inline">\(y=2\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – custo médio no curto e no longo prazo</div><div class="box-body">
+<p>Para <span class="math inline">\(C(q)=5q+2000\)</span>, calcule <span class="math inline">\(\lim_{q\to+\infty}C_{me}\)</span> e <span class="math inline">\(\lim_{q\to0^+}C_{me}\)</span>. Repita para <span class="math inline">\(C(q)=q^2+20q+900\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(C_{me}=5+\frac{2000}{q}\)</span>: tende a <span class="math inline">\(5\)</span> (custo variável unitário; assíntota <span class="math inline">\(y=5\)</span>) quando <span class="math inline">\(q\to+\infty\)</span> e a <span class="math inline">\(+\infty\)</span> quando <span class="math inline">\(q\to0^+\)</span>.<br />
+Para <span class="math inline">\(C=q^2+20q+900\)</span>: <span class="math inline">\(C_{me}=q+20+\frac{900}{q}\to+\infty\)</span> nos dois casos. Há um custo médio <strong>mínimo</strong> entre esses extremos (<span class="math inline">\(q=30\)</span>, com <span class="math inline">\(C_{me}=80\)</span>, como visto na Aula 4): produzir pouco dilui mal o custo fixo; produzir demais encarece pelo termo <span class="math inline">\(q^2\)</span> (deseconomia de escala).</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula12_fig2.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – custo de despoluição</div><div class="box-body">
+<p>O custo (em mil reais) para remover <span class="math inline">\(p\%\)</span> dos poluentes emitidos por uma fábrica é <span class="math inline">\(C(p)=\dfrac{8000p}{100-p}\)</span>, <span class="math inline">\(0\le p&lt;100\)</span>. Calcule <span class="math inline">\(C(50)\)</span>, <span class="math inline">\(C(90)\)</span>, <span class="math inline">\(C(99)\)</span> e <span class="math inline">\(\lim_{p\to100^-}C(p)\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(C(50)=8000\)</span>;  <span class="math inline">\(C(90)=72000\)</span>;  <span class="math inline">\(C(99)=792000\)</span> (mil reais).  <span class="math inline">\(\lim_{p\to100^-}\frac{8000p}{100-p}=\frac{800000}{0^+}=+\infty\)</span>: assíntota vertical <span class="math inline">\(p=100\)</span>. Cada ponto percentual adicional custa cada vez mais; remover tudo é inviável.</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula12_fig3.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres6"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 6 – Lei de Pareto – Murolo, Cap. 5</div><div class="box-body">
+<p>Para <span class="math inline">\(y=5.000.000\,x^{-1{,}5}\)</span> (número de pessoas com renda superior a <span class="math inline">\(x\)</span>), calcule <span class="math inline">\(\lim_{x\to+\infty}y\)</span> e <span class="math inline">\(\lim_{x\to0^+}y\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(y=\frac{5.000.000}{x\sqrt x}\)</span>. Quando <span class="math inline">\(x\to+\infty\)</span>, <span class="math inline">\(y\to0^+\)</span> (assíntota <span class="math inline">\(y=0\)</span>: pouquíssimos têm rendas muito altas); quando <span class="math inline">\(x\to0^+\)</span>, <span class="math inline">\(y\to+\infty\)</span> (assíntota <span class="math inline">\(x=0\)</span>).</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres7"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 7 – adoção de um produto – saturação</div><div class="box-body">
+<p>O número de clientes de um aplicativo <span class="math inline">\(t\)</span> meses após o lançamento é <span class="math inline">\(N(t)=\dfrac{5000}{1+4e^{-0{,}3t}}\)</span>. Calcule <span class="math inline">\(N(0)\)</span>, <span class="math inline">\(N(10)\)</span> e <span class="math inline">\(\lim_{t\to+\infty}N(t)\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(N(0)=\frac{5000}{5}=1000\)</span>;  <span class="math inline">\(N(10)\approx4170\)</span>. Como <span class="math inline">\(e^{-0{,}3t}\to0\)</span>, <span class="math inline">\(N(t)\to5000\)</span>: o mercado <strong>satura</strong> em 5.000 clientes (assíntota horizontal).</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula12_fig4.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres8"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 8 – capitalização contínua</div><div class="box-body">
+<p>Calcule <span class="math inline">\(\left(1+\frac1n\right)^n\)</span> para <span class="math inline">\(n=1,\,12,\,365,\,8760\)</span> e estime o limite. Em seguida, compare o montante de <span class="math inline">\(\textrm{R\$}\,1.000\)</span> a 12% ao ano após um ano com capitalização anual, mensal, diária e contínua.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">12</th>
+<th style="text-align: center;">365</th>
+<th style="text-align: center;">8760</th>
+<th style="text-align: center;"><span class="math inline">\(\to+\infty\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\left(1+\frac1n\right)^n\)</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2<span>,</span>6130</td>
+<td style="text-align: center;">2<span>,</span>7146</td>
+<td style="text-align: center;">2<span>,</span>7181</td>
+<td style="text-align: center;"><span class="math inline">\(e\approx2{,}71828\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Com taxa <span class="math inline">\(r\)</span> dividida em <span class="math inline">\(n\)</span> períodos: <span class="math inline">\(M=1000\left(1+\frac{0{,}12}{n}\right)^n\)</span>: anual <span class="math inline">\(1120{,}00\)</span>; mensal <span class="math inline">\(1126{,}83\)</span>; diária <span class="math inline">\(1127{,}47\)</span>; contínua <span class="math inline">\(\lim_{n\to\infty}=1000\,e^{0{,}12}\approx1127{,}50\)</span>. Aumentar a frequência de capitalização tem efeito <strong>limitado</strong>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres9"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 9 – demanda</div><div class="box-body">
+<p>A demanda de um produto é <span class="math inline">\(q(p)=\dfrac{12000}{p+20}\)</span>. Calcule <span class="math inline">\(\lim_{p\to+\infty}q(p)\)</span> e a receita de longo prazo <span class="math inline">\(\lim_{p\to+\infty}R(p)\)</span>, onde <span class="math inline">\(R=p\cdot q\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(q\to0\)</span> (preço altíssimo, demanda nula).  <span class="math inline">\(R(p)=\frac{12000p}{p+20}\to12000\)</span>: mesmo subindo o preço indefinidamente, a receita nunca ultrapassa <span class="math inline">\(\textrm{R\$}\,12.000\)</span> (assíntota horizontal).</p>
+</div></details>
+</div></div>
+<h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
+<ol>
+<li><p>Calcule:</p>
+<ol>
+<li><p><span class="math inline">\(\lim\limits_{x\to1^+}\dfrac{2}{x-1}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to1^-}\dfrac{2}{x-1}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to-2}\dfrac{1}{(x+2)^2}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to0^+}\dfrac{x-3}{x}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to5^-}\dfrac{x}{5-x}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to0^+}\ln x\)</span></p></li>
+</ol></li>
+<li><p>Calcule:</p>
+<ol>
+<li><p><span class="math inline">\(\lim\limits_{x\to+\infty}\dfrac{4x^2+1}{2x^2-x}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to+\infty}\dfrac{3x+1}{x^2-2}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to+\infty}\dfrac{x^2+1}{x+1}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to-\infty}(2x^3-5x)\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to+\infty}\dfrac{6-x}{3x+2}\)</span></p></li>
+<li><p><span class="math inline">\(\lim\limits_{x\to+\infty}(1-e^{-x})\)</span></p></li>
+</ol></li>
+<li><p>Determine as assíntotas verticais e horizontais e esboce: (a) <span class="math inline">\(f(x)=\dfrac{3x-2}{x+1}\)</span>;  (b) <span class="math inline">\(g(x)=\dfrac{5}{x^2-4}\)</span>;  (c) <span class="math inline">\(h(x)=\dfrac{x^2}{x-1}\)</span>.</p></li>
+<li><p>O custo para produzir <span class="math inline">\(q\)</span> unidades é <span class="math inline">\(C(q)=4q+3600\)</span>. (a) Obtenha o custo médio. (b) Calcule <span class="math inline">\(C_{me}\)</span> para <span class="math inline">\(q=100\)</span>, <span class="math inline">\(1.000\)</span> e <span class="math inline">\(10.000\)</span>. (c) Calcule <span class="math inline">\(\lim_{q\to+\infty}C_{me}\)</span> e <span class="math inline">\(\lim_{q\to0^+}C_{me}\)</span> e interprete.</p></li>
+<li><p>(Curva de aprendizagem) Um funcionário produz <span class="math inline">\(P(t)=\dfrac{60t+20}{t+1}\)</span> peças por dia após <span class="math inline">\(t\)</span> dias de treinamento. (a) Calcule <span class="math inline">\(P(0)\)</span> e <span class="math inline">\(P(9)\)</span>. (b) Qual a produção máxima de longo prazo? (c) Após quantos dias ele produz pelo menos 55 peças?</p></li>
+<li><p>O custo (mil reais) para remover <span class="math inline">\(p\%\)</span> das impurezas de um lote é <span class="math inline">\(C(p)=\dfrac{5000p}{100-p}\)</span>. Calcule <span class="math inline">\(C(50)\)</span>, <span class="math inline">\(C(90)\)</span> e <span class="math inline">\(C(99)\)</span>, o limite quando <span class="math inline">\(p\to100^-\)</span> e interprete.</p></li>
+<li><p>Após o fim de uma campanha publicitária, as vendas diárias são <span class="math inline">\(V(t)=200+800e^{-0{,}5t}\)</span> (<span class="math inline">\(t\)</span> em semanas). Calcule <span class="math inline">\(V(0)\)</span>, <span class="math inline">\(V(4)\)</span> e <span class="math inline">\(\lim_{t\to+\infty}V(t)\)</span> e interprete.</p></li>
+<li><p>O preço de um eletrônico <span class="math inline">\(t\)</span> meses após o lançamento é <span class="math inline">\(p(t)=20+\dfrac{80}{t+1}\)</span> (centenas de reais). Calcule <span class="math inline">\(p(0)\)</span>, <span class="math inline">\(p(9)\)</span> e o preço de longo prazo. Há assíntota horizontal?</p></li>
+<li><p>Um capital de <span class="math inline">\(\textrm{R\$}\,5.000{,}00\)</span> é aplicado a 10% ao ano por 2 anos. Calcule o montante com capitalização anual, <span class="math inline">\(5000(1{,}1)^2\)</span>, mensal, <span class="math inline">\(5000\left(1+\frac{0{,}1}{12}\right)^{24}\)</span>, e contínua, <span class="math inline">\(5000\,e^{0{,}2}\)</span>.</p></li>
+<li><p>A receita acumulada (R$) com um novo serviço após <span class="math inline">\(t\)</span> meses é <span class="math inline">\(R(t)=\dfrac{50000t}{t+4}\)</span>. Calcule <span class="math inline">\(R(6)\)</span> e <span class="math inline">\(\lim_{t\to+\infty}R(t)\)</span>. Faz sentido a empresa projetar uma receita acumulada de <span class="math inline">\(\textrm{R\$}\,60.000\)</span> com esse modelo?</p></li>
+<li><p>Para o lucro médio <span class="math inline">\(\bar L(q)=\dfrac{L(q)}{q}\)</span>, com <span class="math inline">\(L(q)=30q-1500\)</span>, calcule <span class="math inline">\(\lim_{q\to+\infty}\bar L(q)\)</span> e <span class="math inline">\(\lim_{q\to0^+}\bar L(q)\)</span> e interprete.</p></li>
+</ol>
+<h3 id="casa">Para estudar em casa</h3>
+<ul>
+<li><p>Murolo e Bonetto, Cap. 5: “A Lei de Pareto, Assíntotas e Limites” (pp. 109–114) e “3.º Caso: Potências Inteiras e Negativas” (p. 117).</p></li>
+<li><p>Murolo e Bonetto, Cap. 12: “Capitalização Contínua” (p. 376) – leitura.</p></li>
+<li><p>Apostila de A. A. Silva (UFPB), Seção 5.3 – exercícios. <strong>Revisar Aulas 6 a 12 para a Prova 2.</strong></p></li>
+</ul>
+<h2 id="respostas"><span class="num">✓</span>Respostas dos exercícios propostos</h2><details class="resp"><summary>Mostrar respostas (tente resolver antes!)</summary>
+<ol>
+<li><p>(a) <span class="math inline">\(+\infty\)</span>; (b) <span class="math inline">\(-\infty\)</span>; (c) <span class="math inline">\(+\infty\)</span>; (d) <span class="math inline">\(-\infty\)</span>; (e) <span class="math inline">\(+\infty\)</span>; (f) <span class="math inline">\(-\infty\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(2\)</span>; (b) <span class="math inline">\(0\)</span>; (c) <span class="math inline">\(+\infty\)</span>; (d) <span class="math inline">\(-\infty\)</span>; (e) <span class="math inline">\(-\frac13\)</span>; (f) <span class="math inline">\(1\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(x=-1\)</span> e <span class="math inline">\(y=3\)</span>;  (b) <span class="math inline">\(x=\pm2\)</span> e <span class="math inline">\(y=0\)</span>;  (c) <span class="math inline">\(x=1\)</span>; sem assíntota horizontal.</p></li>
+<li><p>(a) <span class="math inline">\(C_{me}=4+\frac{3600}q\)</span>;  (b) <span class="math inline">\(40\)</span>; <span class="math inline">\(7{,}60\)</span>; <span class="math inline">\(4{,}36\)</span>;  (c) <span class="math inline">\(4\)</span> (custo variável unitário) e <span class="math inline">\(+\infty\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(20\)</span> e <span class="math inline">\(56\)</span>;  (b) <span class="math inline">\(60\)</span> peças/dia;  (c) <span class="math inline">\(\frac{60t+20}{t+1}\ge55\Rightarrow5t\ge35\Rightarrow t\ge7\)</span> dias.</p></li>
+<li><p><span class="math inline">\(5000\)</span>; <span class="math inline">\(45000\)</span>; <span class="math inline">\(495000\)</span> (mil reais); <span class="math inline">\(+\infty\)</span>: a remoção total é inviável.</p></li>
+<li><p><span class="math inline">\(V(0)=1000\)</span>; <span class="math inline">\(V(4)\approx308\)</span>; limite <span class="math inline">\(200\)</span> (patamar de vendas sem campanha).</p></li>
+<li><p><span class="math inline">\(p(0)=100\)</span>; <span class="math inline">\(p(9)=28\)</span>; limite <span class="math inline">\(20\)</span> (R$ 2.000): assíntota <span class="math inline">\(p=20\)</span>.</p></li>
+<li><p><span class="math inline">\(\textrm{R\$}\,6.050{,}00\)</span>;  <span class="math inline">\(\approx\textrm{R\$}\,6.101{,}96\)</span>;  <span class="math inline">\(\approx\textrm{R\$}\,6.107{,}01\)</span>.</p></li>
+<li><p><span class="math inline">\(R(6)=\textrm{R\$}\,30.000\)</span>; limite <span class="math inline">\(\textrm{R\$}\,50.000\)</span>: não, o modelo nunca passa de <span class="math inline">\(\textrm{R\$}\,50.000\)</span>.</p></li>
+<li><p><span class="math inline">\(\bar L=30-\frac{1500}{q}\to30\)</span> (lucro por unidade se aproxima da margem de contribuição) e <span class="math inline">\(\to-\infty\)</span> (produzir quase nada gera prejuízo por unidade enorme).</p></li>
+</ol>
+
+</details>
+    <div class="nav-aulas"><a href="aula11.html"><small>← Aula anterior</small>Aula 11: Limites II: Continuidade e Funções por Partes em Aplicações</a><a class="prox" href="aula13.html"><small>Próxima aula →</small>Aula 13: Matrizes: Tipos, Operações e Determinantes</a></div>
+  </main>
+</div>
+<footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>
+
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/lab.js"></script>
+<script defer src="assets/aula12.js"></script>
+<script defer src="assets/pagina.js"></script>
+</body>
+</html>

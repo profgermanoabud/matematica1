@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 11: Limites II: Continuidade e Funções por Partes em Aplicações – Matemática 1 (FAMAT39101)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem('mat1-escuro')==='1')document.documentElement.classList.add('escuro')}catch(e){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 11: Limites II: Continuidade e Funções por Partes em Aplicações</b></div>
+    <div class="botoes-topo">
+      <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
+      <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
+    </div>
+    <img class="logo-ime" src="assets/ime_compacta.png" alt="IME-UFU">
+  </div>
+  <div class="progresso" id="barra"></div>
+</header>
+
+<section class="heroi">
+  <div class="in">
+    <span class="selo">📘 Aula 11 de 14 · 26/05/2027</span>
+    <h1>Aula 11: <span>Limites II: Continuidade e Funções por Partes em Aplicações</span></h1>
+    <div class="chips"><span class="chip">⏱ 120–140 min</span><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
+    <p class="prog"><b>Programa:</b> 4. Limite e Continuidade – 4.2 Limites laterais (revisão em aplicações); 4.3 Continuidade de uma função em um ponto.</p>
+    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – Cap. 1 (funções em problemas práticos) e Cap. 5 (pp. 109–114); apostila de A. A. Silva (UFPB), Seção 5.4</p>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
+  <main id="conteudo">
+    <div class="grade-abertura">
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Verificar a continuidade de uma função em um ponto; identificar e interpretar descontinuidades (saltos) em modelos de tarifas, impostos, comissões, descontos por quantidade, custos com degraus e estoques; determinar parâmetros que tornam uma política de preços contínua; usar o Teorema do Valor Intermediário para garantir a existência de pontos de equilíbrio.</p></div>
+      <div class="cartao"><h3>🗓 Roteiro sugerido</h3><ul class="linha-tempo"><li><span class="t">0–20 min</span><span>Resumo: definição de continuidade, tipos de descontinuidade, funções contínuas usuais e TVI.</span></li><li><span class="t">20–40 min</span><span>Exercícios resolvidos 1 a 3.</span></li><li><span class="t">40–80 min</span><span>Exercícios resolvidos 4 a 8 (imposto, desconto por quantidade, custo com degrau, comissão, estoque).</span></li><li><span class="t">80–135 min</span><span>Exercícios propostos; correção dos Exercícios 2, 4, 6 e 8.</span></li><li><span class="t">135–140 min</span><span>Fechamento.</span></li></ul></div>
+    </div>
+<h2 id="sec1"><span class="num">1</span>Resumo da teoria</h2>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: função contínua em um ponto</div><div class="box-body">
+<p><span class="math inline">\(f\)</span> é <strong>contínua</strong> em <span class="math inline">\(x=a\)</span> quando: <span class="math display">\[\text{(i) } f(a) \text{ existe;}\qquad \text{(ii) } \lim_{x\to a}f(x) \text{ existe;}\qquad \text{(iii) } \lim_{x\to a}f(x)=f(a).\]</span> Se alguma condição falha, <span class="math inline">\(f\)</span> é <strong>descontínua</strong> em <span class="math inline">\(a\)</span>. Uma função contínua em um intervalo tem gráfico “sem saltos nem buracos” (pode ser traçado sem tirar o lápis do papel).</p>
+</div></div>
+<figure>
+<img src="fig/aula11_fig1.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 1.</b> Os três modos de a continuidade falhar em <span class="math inline">\(x=a=2\)</span>.</figcaption>
+</figure>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: funções contínuas e funções por partes</div><div class="box-body">
+<ul>
+<li><p>Polinômios, exponenciais, <span class="math inline">\(\sqrt[n]{x}\)</span>, logaritmos e quocientes de funções contínuas (onde o denominador não se anula) são contínuos em todo o seu domínio; somas, produtos e compostas de contínuas são contínuas.</p></li>
+<li><p>Numa função <strong>por partes</strong>, cada parte costuma ser contínua; a continuidade deve ser verificada <strong>nos pontos de troca de fórmula</strong>, comparando os dois limites laterais com o valor da função.</p></li>
+<li><p>O tamanho do salto em <span class="math inline">\(a\)</span> é <span class="math inline">\(\lim_{x\to a^+}f(x)-\lim_{x\to a^-}f(x)\)</span>.</p></li>
+</ul>
+</div></div>
+<div class="box box-propriedades"><div class="box-title"><span class="ico">P</span>Propriedades: Teorema do Valor Intermediário (TVI)</div><div class="box-body">
+<p>Se <span class="math inline">\(f\)</span> é contínua em <span class="math inline">\([a,b]\)</span> e <span class="math inline">\(f(a)\)</span> e <span class="math inline">\(f(b)\)</span> têm sinais contrários, então existe <span class="math inline">\(c\in(a,b)\)</span> com <span class="math inline">\(f(c)=0\)</span>.<br />
+<strong>Aplicação:</strong> se o lucro <span class="math inline">\(L(q)\)</span> é contínuo, <span class="math inline">\(L(q_1)&lt;0\)</span> e <span class="math inline">\(L(q_2)&gt;0\)</span>, existe um <strong>ponto de equilíbrio</strong> entre <span class="math inline">\(q_1\)</span> e <span class="math inline">\(q_2\)</span>.</p>
+</div></div>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: descontinuidades no mundo dos negócios</div><div class="box-body">
+<p>Saltos aparecem quando regras mudam “de uma vez”: faixas de tarifa (estacionamento, frete), alíquotas aplicadas sobre o <em>total</em>, descontos por quantidade, contratação de um novo turno ou aluguel de mais um galpão (custo fixo em degraus), reposição de estoque. Entender os saltos ajuda a evitar distorções (ex.: ganhar mais e receber menos).</p>
+</div></div>
+<h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
+<div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – descontinuidade removível</div><div class="box-body">
+<p>Verifique se <span class="math inline">\(f(x)=\dfrac{x^2-4}{x-2}\)</span> para <span class="math inline">\(x\neq2\)</span> e <span class="math inline">\(f(2)=3\)</span> é contínua em <span class="math inline">\(x=2\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(f(2)=3\)</span>, mas <span class="math inline">\(\lim_{x\to2}\frac{(x-2)(x+2)}{x-2}=4\neq3\)</span>: descontínua (tipo (iii)). Redefinindo <span class="math inline">\(f(2)=4\)</span> ela fica contínua.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres2"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 2 – função por partes</div><div class="box-body">
+<p>Verifique a continuidade de <span class="math inline">\(f(x)=2x+1\)</span> (<span class="math inline">\(x\le1\)</span>) e <span class="math inline">\(f(x)=4-x\)</span> (<span class="math inline">\(x&gt;1\)</span>) em <span class="math inline">\(x=1\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(f(1)=3\)</span>;  <span class="math inline">\(\lim_{x\to1^-}(2x+1)=3\)</span>;  <span class="math inline">\(\lim_{x\to1^+}(4-x)=3\)</span>. Logo <span class="math inline">\(\lim_{x\to1}f=3=f(1)\)</span>: contínua.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres3"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 3 – TVI e break-even</div><div class="box-body">
+<p>O lucro de uma empresa é <span class="math inline">\(L(q)=-q^2+50q-400\)</span>. Mostre, sem resolver a equação, que há um ponto de equilíbrio entre <span class="math inline">\(q=5\)</span> e <span class="math inline">\(q=15\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(L\)</span> é polinomial, logo contínua. <span class="math inline">\(L(5)=-25+250-400=-175&lt;0\)</span> e <span class="math inline">\(L(15)=-225+750-400=125&gt;0\)</span>. Pelo TVI, existe <span class="math inline">\(q\in(5,15)\)</span> com <span class="math inline">\(L(q)=0\)</span>. (De fato, <span class="math inline">\(q=10\)</span>.)</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – imposto: alíquota marginal <span class="math inline">\(\times\)</span> alíquota sobre o total</div><div class="box-body">
+<p>Compare dois modelos de imposto <span class="math inline">\(I(r)\)</span> sobre a renda mensal <span class="math inline">\(r\)</span>:<br />
+<strong>(A)</strong> 10% sobre o total se <span class="math inline">\(r\le5000\)</span> e 20% sobre o total se <span class="math inline">\(r&gt;5000\)</span>;<br />
+<strong>(B)</strong> isento até <span class="math inline">\(\textrm{R\$}\,2.000\)</span>, 10% sobre a parcela entre <span class="math inline">\(\textrm{R\$}\,2.000\)</span> e <span class="math inline">\(\textrm{R\$}\,5.000\)</span> e 20% sobre a parcela acima de <span class="math inline">\(\textrm{R\$}\,5.000\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(A) <span class="math inline">\(I(r)=0{,}1r\)</span> (<span class="math inline">\(r\le5000\)</span>) e <span class="math inline">\(I(r)=0{,}2r\)</span> (<span class="math inline">\(r&gt;5000\)</span>). Em <span class="math inline">\(r=5000\)</span>: laterais <span class="math inline">\(500\)</span> e <span class="math inline">\(1000\)</span>: <strong>salto de <span class="math inline">\(\textrm{R\$}\,500\)</span></strong>. Quem ganha <span class="math inline">\(\textrm{R\$}\,5.001\)</span> paga <span class="math inline">\(\textrm{R\$}\,1.000{,}20\)</span> e fica com menos do que quem ganha <span class="math inline">\(\textrm{R\$}\,5.000\)</span>!<br />
+(B) <span class="math inline">\(I(r)=0\)</span> se <span class="math inline">\(r\le2000\)</span>;  <span class="math inline">\(I(r)=0{,}1(r-2000)\)</span> se <span class="math inline">\(2000&lt;r\le5000\)</span>;  <span class="math inline">\(I(r)=300+0{,}2(r-5000)\)</span> se <span class="math inline">\(r&gt;5000\)</span>. Em <span class="math inline">\(r=2000\)</span>: laterais <span class="math inline">\(0\)</span> e <span class="math inline">\(0\)</span>; em <span class="math inline">\(r=5000\)</span>: laterais <span class="math inline">\(300\)</span> e <span class="math inline">\(300\)</span>. <strong>Contínua</strong>: é assim que funciona a tabela progressiva do Imposto de Renda.</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula11_fig2.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – custo com degrau</div><div class="box-body">
+<p>Uma fábrica produz até 500 unidades por mês em um turno, com custo <span class="math inline">\(C(q)=2000+15q\)</span>. Para produzir mais de 500 unidades é preciso abrir um segundo turno, que acrescenta <span class="math inline">\(\textrm{R\$}\,1.500{,}00\)</span> de custo fixo. (a) Escreva <span class="math inline">\(C(q)\)</span>. (b) Analise a continuidade em <span class="math inline">\(q=500\)</span>. (c) Compare o custo médio em <span class="math inline">\(q=500\)</span> e <span class="math inline">\(q=501\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) <span class="math inline">\(C(q)=2000+15q\)</span> (<span class="math inline">\(0\le q\le500\)</span>) e <span class="math inline">\(C(q)=3500+15q\)</span> (<span class="math inline">\(q&gt;500\)</span>).<br />
+(b) <span class="math inline">\(C(500)=9500=\lim_{q\to500^-}C\)</span>, mas <span class="math inline">\(\lim_{q\to500^+}C=11000\)</span>: salto de <span class="math inline">\(\textrm{R\$}\,1.500\)</span>; descontínua.<br />
+(c) <span class="math inline">\(C_{me}(500)=\frac{9500}{500}=19{,}00\)</span> e <span class="math inline">\(C_{me}(501)=\frac{11015}{501}\approx21{,}99\)</span>: a 501.ª unidade encarece a produção; só vale abrir o turno se a produção adicional for grande.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres6"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 6 – comissão contínua</div><div class="box-body">
+<p>Um vendedor recebe <span class="math inline">\(S(v)=1500+0{,}05v\)</span> para vendas <span class="math inline">\(v\le20000\)</span> e <span class="math inline">\(S(v)=a+0{,}08v\)</span> para <span class="math inline">\(v&gt;20000\)</span>. Determine <span class="math inline">\(a\)</span> para que o salário seja contínuo.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(S(20000)=1500+1000=2500\)</span> e <span class="math inline">\(\lim_{v\to20000^+}S=a+1600\)</span>. Continuidade: <span class="math inline">\(a+1600=2500\Rightarrow a=900\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres7"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 7 – estoque “dente de serra”</div><div class="box-body">
+<p>Uma loja começa a semana <span class="math inline">\(t=0\)</span> com 300 unidades, vende 100 por semana e repõe o estoque para 300 sempre que ele zera. Analise <span class="math inline">\(E(t)\)</span> em <span class="math inline">\(t=3\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Para <span class="math inline">\(0\le t&lt;3\)</span>: <span class="math inline">\(E(t)=300-100t\)</span>.  <span class="math inline">\(\lim_{t\to3^-}E=0\)</span>, mas no instante da reposição <span class="math inline">\(E(3)=300=\lim_{t\to3^+}E\)</span>: descontínua em <span class="math inline">\(t=3\)</span> (e em <span class="math inline">\(t=6,9,\dots\)</span>).</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula11_fig3.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres8"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 8 – racional</div><div class="box-body">
+<p>Onde é contínua <span class="math inline">\(C_{me}(q)=\dfrac{5q+2000}{q}\)</span>?</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>É quociente de polinômios; só falha onde o denominador se anula (<span class="math inline">\(q=0\)</span>). No domínio prático (<span class="math inline">\(q&gt;0\)</span>) é contínua.</p>
+</div></details>
+</div></div>
+<h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
+<ol>
+<li><p>Verifique a continuidade no ponto indicado: (a) <span class="math inline">\(f(x)=x^2-3x\)</span> em <span class="math inline">\(x=2\)</span>;  (b) <span class="math inline">\(f(x)=\frac{x^2-1}{x-1}\)</span> (<span class="math inline">\(x\neq1\)</span>) e <span class="math inline">\(f(1)=2\)</span>, em <span class="math inline">\(x=1\)</span>;  (c) <span class="math inline">\(f(x)=x+2\)</span> (<span class="math inline">\(x&lt;0\)</span>) e <span class="math inline">\(x^2+1\)</span> (<span class="math inline">\(x\ge0\)</span>), em <span class="math inline">\(x=0\)</span>;  (d) <span class="math inline">\(f(x)=\frac{1}{x-4}\)</span> em <span class="math inline">\(x=4\)</span>.</p></li>
+<li><p>Determine as constantes para que as funções sejam contínuas em <span class="math inline">\(\mathbb{R}\)</span>:</p>
+<ol>
+<li><p><span class="math inline">\(f(x)=kx+1\)</span> se <span class="math inline">\(x\le3\)</span>  e  <span class="math inline">\(2x-k\)</span> se <span class="math inline">\(x&gt;3\)</span>;</p></li>
+<li><p><span class="math inline">\(g(x)=\frac{x^2-9}{x-3}\)</span> se <span class="math inline">\(x\neq3\)</span>  e  <span class="math inline">\(g(3)=k\)</span>;</p></li>
+<li><p><span class="math inline">\(h(x)=x+a\)</span> se <span class="math inline">\(x&lt;1\)</span>;  <span class="math inline">\(3x\)</span> se <span class="math inline">\(1\le x\le2\)</span>;  <span class="math inline">\(bx-1\)</span> se <span class="math inline">\(x&gt;2\)</span>.</p></li>
+</ol></li>
+<li><p>Um estacionamento cobra <span class="math inline">\(\textrm{R\$}\,8{,}00\)</span> pela primeira hora (ou fração) e <span class="math inline">\(\textrm{R\$}\,5{,}00\)</span> por hora adicional (ou fração). Esboce <span class="math inline">\(P(t)\)</span> para <span class="math inline">\(0&lt;t\le4\)</span> e indique as descontinuidades e os saltos.</p></li>
+<li><p>Uma transportadora cobra frete de <span class="math inline">\(\textrm{R\$}\,20{,}00\)</span> para pacotes de até 5 kg; <span class="math inline">\(\textrm{R\$}\,20{,}00+\textrm{R\$}\,3{,}00\)</span> por kg excedente entre 5 e 20 kg; e um valor fixo de <span class="math inline">\(\textrm{R\$}\,80{,}00\)</span> acima de 20 kg. (a) Escreva <span class="math inline">\(F(x)\)</span>. (b) Analise a continuidade em <span class="math inline">\(x=5\)</span> e em <span class="math inline">\(x=20\)</span>. (c) Para qual peso o frete deveria ser fixado (em vez de 80) para tornar <span class="math inline">\(F\)</span> contínua em <span class="math inline">\(x=20\)</span>?</p></li>
+<li><p>Use a tabela progressiva (B) do Exercício resolvido 4 para calcular o imposto sobre rendas de <span class="math inline">\(\textrm{R\$}\,1.800\)</span>, <span class="math inline">\(\textrm{R\$}\,3.000\)</span> e <span class="math inline">\(\textrm{R\$}\,8.000\)</span> e a <strong>alíquota efetiva</strong> <span class="math inline">\(\frac{I(r)}{r}\)</span> em cada caso.</p></li>
+<li><p>Um fornecedor vende a <span class="math inline">\(\textrm{R\$}\,12{,}00\)</span> a unidade para pedidos de menos de 50 unidades e a <span class="math inline">\(\textrm{R\$}\,10{,}00\)</span> para pedidos a partir de 50. (a) Escreva o valor do pedido <span class="math inline">\(V(q)\)</span> e analise a continuidade em <span class="math inline">\(q=50\)</span>. (b) Quanto custam pedidos de 45 e de 50 unidades? (c) Proponha uma regra alternativa contínua: <span class="math inline">\(\textrm{R\$}\,12{,}00\)</span> por unidade até 50 e <span class="math inline">\(\textrm{R\$}\,10{,}00\)</span> por unidade <em>excedente</em>.</p></li>
+<li><p>O lucro de uma empresa é <span class="math inline">\(L(q)=q^3-12q^2+44q-48\)</span> (em milhares, <span class="math inline">\(0\le q\le8\)</span>). Calcule <span class="math inline">\(L(1)\)</span>, <span class="math inline">\(L(3)\)</span>, <span class="math inline">\(L(5)\)</span> e <span class="math inline">\(L(7)\)</span> e use o TVI para localizar intervalos com pontos de equilíbrio.</p></li>
+<li><p>Uma fábrica com custo <span class="math inline">\(C(q)=3000+20q\)</span> para <span class="math inline">\(q\le1000\)</span> precisa alugar um galpão extra (<span class="math inline">\(\textrm{R\$}\,4.000{,}00\)</span>/mês) para produzir mais. (a) Escreva <span class="math inline">\(C(q)\)</span> e determine o salto em <span class="math inline">\(q=1000\)</span>. (b) Calcule o custo médio em <span class="math inline">\(q=1000\)</span>, <span class="math inline">\(q=1001\)</span> e <span class="math inline">\(q=1400\)</span>. (c) A partir de que produção o custo médio com o galpão volta a ser menor que <span class="math inline">\(C_{me}(1000)\)</span>?</p></li>
+<li><p>Onde as funções abaixo são contínuas? (a) <span class="math inline">\(f(x)=\dfrac{x+1}{x^2-5x+6}\)</span>;  (b) <span class="math inline">\(g(x)=\sqrt{x-2}\)</span>;  (c) <span class="math inline">\(h(t)=5000\cdot1{,}02^t\)</span>;  (d) <span class="math inline">\(C_{me}(q)=q+20+\dfrac{900}{q}\)</span>.</p></li>
+</ol>
+<h3 id="casa">Para estudar em casa</h3>
+<ul>
+<li><p>Apostila de A. A. Silva (UFPB), Seção 5.4 (Continuidade) – exercícios.</p></li>
+<li><p>Rever a Aula 6 (funções definidas por partes) e a Aula 10 (limites laterais).</p></li>
+</ul>
+<h2 id="respostas"><span class="num">✓</span>Respostas dos exercícios propostos</h2><details class="resp"><summary>Mostrar respostas (tente resolver antes!)</summary>
+<ol>
+<li><p>(a) contínua; (b) contínua; (c) descontínua (laterais <span class="math inline">\(2\)</span> e <span class="math inline">\(1\)</span>); (d) descontínua (<span class="math inline">\(f(4)\)</span> não existe).</p></li>
+<li><p>(a) <span class="math inline">\(3k+1=6-k\Rightarrow k=\frac54\)</span>;  (b) <span class="math inline">\(k=6\)</span>;  (c) <span class="math inline">\(1+a=3\Rightarrow a=2\)</span> e <span class="math inline">\(6=2b-1\Rightarrow b=\frac72\)</span>.</p></li>
+<li><p><span class="math inline">\(P=8\)</span> em <span class="math inline">\((0,1]\)</span>, <span class="math inline">\(13\)</span> em <span class="math inline">\((1,2]\)</span>, <span class="math inline">\(18\)</span> em <span class="math inline">\((2,3]\)</span>, <span class="math inline">\(23\)</span> em <span class="math inline">\((3,4]\)</span>; saltos de <span class="math inline">\(\textrm{R\$}\,5\)</span> em <span class="math inline">\(t=1,2,3\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(F=20\)</span> (<span class="math inline">\(0&lt;x\le5\)</span>); <span class="math inline">\(20+3(x-5)\)</span> (<span class="math inline">\(5&lt;x\le20\)</span>); <span class="math inline">\(80\)</span> (<span class="math inline">\(x&gt;20\)</span>).  (b) contínua em <span class="math inline">\(5\)</span> (laterais <span class="math inline">\(20\)</span>); em <span class="math inline">\(20\)</span>: <span class="math inline">\(F(20)=65\)</span> e limite à direita <span class="math inline">\(80\)</span>: salto de <span class="math inline">\(\textrm{R\$}\,15\)</span>.  (c) <span class="math inline">\(\textrm{R\$}\,65{,}00\)</span>.</p></li>
+<li><p><span class="math inline">\(I(1800)=0\)</span> (0%);  <span class="math inline">\(I(3000)=100\)</span> (<span class="math inline">\(\approx3{,}3\%\)</span>);  <span class="math inline">\(I(8000)=900\)</span> (<span class="math inline">\(11{,}25\%\)</span>).</p></li>
+<li><p>(a) <span class="math inline">\(V=12q\)</span> (<span class="math inline">\(q&lt;50\)</span>) e <span class="math inline">\(10q\)</span> (<span class="math inline">\(q\ge50\)</span>); laterais <span class="math inline">\(600\)</span> e <span class="math inline">\(500\)</span>: descontínua;  (b) <span class="math inline">\(\textrm{R\$}\,540\)</span> e <span class="math inline">\(\textrm{R\$}\,500\)</span>;  (c) <span class="math inline">\(V=12q\)</span> (<span class="math inline">\(q\le50\)</span>) e <span class="math inline">\(600+10(q-50)\)</span> (<span class="math inline">\(q&gt;50\)</span>): contínua.</p></li>
+<li><p><span class="math inline">\(L(1)=-15\)</span>, <span class="math inline">\(L(3)=3\)</span>, <span class="math inline">\(L(5)=-3\)</span>, <span class="math inline">\(L(7)=15\)</span>: há equilíbrios em <span class="math inline">\((1,3)\)</span>, <span class="math inline">\((3,5)\)</span> e <span class="math inline">\((5,7)\)</span> (de fato, <span class="math inline">\(q=2\)</span>, <span class="math inline">\(4\)</span> e <span class="math inline">\(6\)</span>).</p></li>
+<li><p>(a) <span class="math inline">\(C=3000+20q\)</span> (<span class="math inline">\(q\le1000\)</span>) e <span class="math inline">\(7000+20q\)</span> (<span class="math inline">\(q&gt;1000\)</span>); salto de <span class="math inline">\(\textrm{R\$}\,4.000\)</span>.  (b) <span class="math inline">\(23{,}00\)</span>; <span class="math inline">\(\approx26{,}99\)</span>; <span class="math inline">\(25{,}00\)</span>.  (c) <span class="math inline">\(20+\frac{7000}{q}&lt;23\Rightarrow q&gt;2333\)</span> unidades.</p></li>
+<li><p>(a) <span class="math inline">\(\mathbb{R}-\{2,3\}\)</span>;  (b) <span class="math inline">\([2,+\infty)\)</span>;  (c) <span class="math inline">\(\mathbb{R}\)</span>;  (d) <span class="math inline">\(q&gt;0\)</span> (domínio prático).</p></li>
+</ol>
+
+</details>
+    <div class="nav-aulas"><a href="aula10.html"><small>← Aula anterior</small>Aula 10: Limites I: Conceito Intuitivo e Limite em um Ponto</a><a class="prox" href="aula12.html"><small>Próxima aula →</small>Aula 12: Limites III: Limites Infinitos, Limites no Infinito e Assíntotas</a></div>
+  </main>
+</div>
+<footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>
+
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/lab.js"></script>
+<script defer src="assets/aula11.js"></script>
+<script defer src="assets/pagina.js"></script>
+</body>
+</html>

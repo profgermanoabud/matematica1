@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 2: Números Reais, Potências, Produtos Notáveis e Fatoração – Matemática 1 (FAMAT39101)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem('mat1-escuro')==='1')document.documentElement.classList.add('escuro')}catch(e){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 2: Números Reais, Potências, Produtos Notáveis e Fatoração</b></div>
+    <div class="botoes-topo">
+      <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
+      <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
+    </div>
+    <img class="logo-ime" src="assets/ime_compacta.png" alt="IME-UFU">
+  </div>
+  <div class="progresso" id="barra"></div>
+</header>
+
+<section class="heroi">
+  <div class="in">
+    <span class="selo">📘 Aula 2 de 14 · 10/03/2027</span>
+    <h1>Aula 2: <span>Números Reais, Potências, Produtos Notáveis e Fatoração</span></h1>
+    <div class="chips"><span class="chip">⏱ 120–140 min</span><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
+    <p class="prog"><b>Programa:</b> 2. Números Reais – 2.1 O conjunto dos números reais: operações e relação de ordem; 2.2 Produtos notáveis, fatoração e simplificação; 2.6 Potenciação e radiciação (logaritmos na Aula 5).</p>
+    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – Apêndice A (Atividades para Revisão) e material complementar “Apêndice D – Revisão Algébrica: Expressões Algébricas”</p>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
+  <main id="conteudo">
+    <div class="grade-abertura">
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Reconhecer os conjuntos numéricos; operar com intervalos e com a relação de ordem; trabalhar porcentagens por fatores multiplicativos; aplicar propriedades de potências e raízes; desenvolver produtos notáveis, fatorar e simplificar frações algébricas, aplicando a fatoração a funções de lucro.</p></div>
+      <div class="cartao"><h3>🗓 Roteiro sugerido</h3><ul class="linha-tempo"><li><span class="t">0–20 min</span><span>Resumo: conjuntos numéricos, ordem, intervalos e porcentagem (Seções 1.1–1.3).</span></li><li><span class="t">20–40 min</span><span>Exercícios resolvidos 1 a 3.</span></li><li><span class="t">40–55 min</span><span>Resumo: potências, raízes, produtos notáveis e fatoração (Seções 1.4–1.5).</span></li><li><span class="t">55–80 min</span><span>Exercícios resolvidos 4 a 8.</span></li><li><span class="t">80–135 min</span><span>Exercícios propostos em duplas; correção dos Exercícios 3, 5, 8 e 10.</span></li><li><span class="t">135–140 min</span><span>Fechamento: os erros algébricos mais comuns.</span></li></ul></div>
+    </div>
+<h2 id="sec1"><span class="num">1</span>Resumo da teoria</h2>
+<h3 id="conjuntos-numéricos">Conjuntos numéricos</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: conjuntos numéricos</div><div class="box-body">
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Naturais:</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb{N}=\{0,1,2,3,\dots\}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Inteiros:</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb{Z}=\{\dots,-2,-1,0,1,2,\dots\}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Racionais:</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb{Q}=\left\{\dfrac{p}{q}\;\middle|\; p,q\in\mathbb{Z},\ q\neq 0\right\}\)</span> (decimais finitos ou dízimas periódicas)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Irracionais:</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb{I}\)</span>: decimais infinitos <strong>não</strong> periódicos, como <span class="math inline">\(\sqrt2\)</span>, <span class="math inline">\(\pi\)</span>, <span class="math inline">\(e\approx 2{,}718\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Reais:</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb{R}=\mathbb{Q}\cup\mathbb{I}\)</span>, com <span class="math inline">\(\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}\)</span> e <span class="math inline">\(\mathbb{Q}\cap\mathbb{I}=\varnothing\)</span></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<figure>
+<img src="fig/aula02_fig1.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 1.</b> Os conjuntos numéricos.</figcaption>
+</figure>
+<h3 id="ordem-e-intervalos">Ordem e intervalos</h3>
+<div class="box box-propriedades"><div class="box-title"><span class="ico">P</span>Propriedades: da ordem</div><div class="box-body">
+<p>Se <span class="math inline">\(a&lt;b\)</span>:  <span class="math inline">\(a+c&lt;b+c\)</span>;  <span class="math inline">\(ac&lt;bc\)</span> se <span class="math inline">\(c&gt;0\)</span>;  <span class="math inline">\(ac&gt;bc\)</span> se <span class="math inline">\(c&lt;0\)</span> (<strong>multiplicar por negativo inverte a desigualdade</strong>).</p>
+</div></div>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: intervalos (<span class="math inline">\(a&lt;b\)</span>)</div><div class="box-body">
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\([a,b]=\{x\mid a\le x\le b\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((a,b)=\{x\mid a&lt;x&lt;b\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([a,b)=\{x\mid a\le x&lt;b\}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\([a,+\infty)=\{x\mid x\ge a\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((-\infty,b)=\{x\mid x&lt;b\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((-\infty,+\infty)=\mathbb{R}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Na reta: extremo incluído <span class="math inline">\(=\)</span> bolinha cheia; excluído <span class="math inline">\(=\)</span> bolinha vazia. Em <span class="math inline">\(\pm\infty\)</span> o intervalo é sempre aberto.</p>
+</div></div>
+<figure>
+<img src="fig/aula02_fig2.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 2.</b> Representação de intervalos na reta real.</figcaption>
+</figure>
+<h3 id="porcentagem-e-fator-multiplicativo">Porcentagem e fator multiplicativo</h3>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: aumentos e descontos</div><div class="box-body">
+<p>Aumento de <span class="math inline">\(i\%\)</span>: multiplicar por <span class="math inline">\(\left(1+\frac{i}{100}\right)\)</span>;  desconto de <span class="math inline">\(i\%\)</span>: multiplicar por <span class="math inline">\(\left(1-\frac{i}{100}\right)\)</span>.  Variações sucessivas: <strong>multiplicam-se os fatores</strong> (não se somam as porcentagens). É a base da função exponencial (Aula 9).</p>
+</div></div>
+<h3 id="potências-e-raízes">Potências e raízes</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: potências e raízes</div><div class="box-body">
+<p><span class="math inline">\(a^0=1\)</span>  (<span class="math inline">\(a\neq0\)</span>), <span class="math inline">\(a^{-n}=\dfrac{1}{a^n}\)</span>, <span class="math inline">\(a^{m/n}=\sqrt[n]{a^m}\)</span>.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(a^m\cdot a^n=a^{m+n}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{a^m}{a^n}=a^{m-n}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((a^m)^n=a^{mn}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((ab)^n=a^nb^n\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\sqrt[n]{ab}=\sqrt[n]{a}\,\sqrt[n]{b}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sqrt[n]{\dfrac ab}=\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{k}{\sqrt a}=\dfrac{k\sqrt a}{a}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{k}{\sqrt a-\sqrt b}=\dfrac{k(\sqrt a+\sqrt b)}{a-b}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<h3 id="produtos-notáveis-fatoração-e-frações-algébricas">Produtos notáveis, fatoração e frações algébricas</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: produtos notáveis e casos de fatoração</div><div class="box-body">
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Quadrado da soma/diferença</td>
+<td style="text-align: left;"><span class="math inline">\((a\pm b)^2=a^2\pm2ab+b^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x^2-6x+9=(x-3)^2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Soma pela diferença</td>
+<td style="text-align: left;"><span class="math inline">\((a+b)(a-b)=a^2-b^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(25x^2-49=(5x+7)(5x-7)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cubo da soma</td>
+<td style="text-align: left;"><span class="math inline">\((a+b)^3=a^3+3a^2b+3ab^2+b^3\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fator comum</td>
+<td style="text-align: left;"><span class="math inline">\(ab+ac=a(b+c)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6x^3-9x^2=3x^2(2x-3)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Agrupamento</td>
+<td style="text-align: left;"><span class="math inline">\(ax+ay+bx+by=(a+b)(x+y)\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Trinômio do 2.º grau</td>
+<td style="text-align: left;"><span class="math inline">\(ax^2+bx+c=a(x-x_1)(x-x_2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x^2-5x+6=(x-2)(x-3)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diferença de cubos</td>
+<td style="text-align: left;"><span class="math inline">\(a^3-b^3=(a-b)(a^2+ab+b^2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x^3-8=(x-2)(x^2+2x+4)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Simplificar</strong> frações algébricas: fatorar numerador e denominador e cancelar <strong>fatores</strong> comuns, registrando os valores que anulam o denominador original.</p>
+</div></div>
+<figure>
+<img src="fig/aula02_fig3.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 3.</b> Interpretação geométrica do quadrado da soma.</figcaption>
+</figure>
+<div class="box box-atencao"><div class="box-title"><span class="ico">!</span>Atenção!</div><div class="box-body">
+<p><span class="math inline">\(\sqrt{a+b}\neq\sqrt a+\sqrt b\)</span>; <span class="math inline">\((a+b)^2\neq a^2+b^2\)</span>; <span class="math inline">\(-2^4=-16\)</span>, mas <span class="math inline">\((-2)^4=16\)</span>; <span class="math inline">\(\sqrt{x^2}=|x|\)</span>.<br />
+Só se cancelam <strong>fatores</strong>, nunca parcelas: <span class="math inline">\(\dfrac{x+3}{x}\neq3\)</span>  e  <span class="math inline">\(\dfrac{x^2+4}{x+2}\neq x+2\)</span>;  mas <span class="math inline">\(\dfrac{x^2-9}{x+3}=x-3\)</span>  (<span class="math inline">\(x\neq-3\)</span>).</p>
+</div></div>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: por que fatorar?</div><div class="box-body">
+<p>Se <span class="math inline">\(L(q)=-2q^2+80q-600=-2(q-10)(q-30)\)</span>, vemos de imediato os <strong>pontos de equilíbrio</strong> <span class="math inline">\(q=10\)</span> e <span class="math inline">\(q=30\)</span> (lucro nulo). Simplificações como <span class="math inline">\(\frac{q^2-100}{q-10}=q+10\)</span> serão essenciais no cálculo de limites (Aula 10).</p>
+</div></div>
+<h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
+<div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – classificação e fração geratriz</div><div class="box-body">
+<p>Classifique <span class="math inline">\(-3\)</span>; <span class="math inline">\(\sqrt9\)</span>; <span class="math inline">\(\sqrt2\)</span>; <span class="math inline">\(-\frac{\sqrt{16}}{2}\)</span> e escreva <span class="math inline">\(0{,}2727\ldots\)</span> como fração.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(-3\in\mathbb{Z}\)</span>;  <span class="math inline">\(\sqrt9=3\in\mathbb{N}\)</span>;  <span class="math inline">\(\sqrt2\in\mathbb I\)</span>;  <span class="math inline">\(-\frac{\sqrt{16}}2=-2\in\mathbb{Z}\)</span>.  Se <span class="math inline">\(x=0{,}2727\ldots\)</span>, então <span class="math inline">\(100x=27{,}2727\ldots\)</span> e <span class="math inline">\(99x=27\)</span>, logo <span class="math inline">\(x=\frac{27}{99}=\frac3{11}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres2"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 2 – operações com intervalos</div><div class="box-body">
+<p>Sendo <span class="math inline">\(A=[-2,5)\)</span> e <span class="math inline">\(B=(1,7]\)</span>, determine <span class="math inline">\(A\cup B\)</span>, <span class="math inline">\(A\cap B\)</span>, <span class="math inline">\(A-B\)</span> e <span class="math inline">\(B-A\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<div class="center">
+<figure class="inline"><img src="fig/aula02_fig4.svg" alt="figura" loading="lazy"></figure>
+</div>
+<p><span class="math inline">\(A\cup B=[-2,7]\)</span>;  <span class="math inline">\(A\cap B=(1,5)\)</span>;  <span class="math inline">\(A-B=[-2,1]\)</span>;  <span class="math inline">\(B-A=[5,7]\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres3"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 3 – porcentagens sucessivas</div><div class="box-body">
+<p>Um preço sobe 20% e depois cai 20%. O preço final é igual ao inicial?</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Fator total: <span class="math inline">\(1{,}20\times0{,}80=0{,}96\)</span>: o preço final é <span class="math inline">\(96\%\)</span> do inicial, ou seja, <strong>queda de 4%</strong>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – potências e raízes</div><div class="box-body">
+<p>Simplifique: (a) <span class="math inline">\(\dfrac{(a^2b^{-3})^2}{a^{-1}b}\)</span>;  (b) <span class="math inline">\(8^{2/3}+27^{-1/3}\)</span>;  (c) <span class="math inline">\(\sqrt{50}+\sqrt{18}-\sqrt8\)</span>;  (d) <span class="math inline">\(\dfrac{1}{\sqrt5-\sqrt3}\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) <span class="math inline">\(\dfrac{a^4b^{-6}}{a^{-1}b}=a^5b^{-7}=\dfrac{a^5}{b^7}\)</span>. (b) <span class="math inline">\((\sqrt[3]8)^2+\frac1{\sqrt[3]{27}}=4+\frac13=\frac{13}3\)</span>.<br />
+(c) <span class="math inline">\(5\sqrt2+3\sqrt2-2\sqrt2=6\sqrt2\)</span>. (d) <span class="math inline">\(\dfrac{\sqrt5+\sqrt3}{(\sqrt5-\sqrt3)(\sqrt5+\sqrt3)}=\dfrac{\sqrt5+\sqrt3}{2}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – produtos notáveis e cálculo mental</div><div class="box-body">
+<p>Desenvolva <span class="math inline">\((2x+3)^2\)</span> e <span class="math inline">\((3a-2b)(3a+2b)\)</span>; calcule <span class="math inline">\(49\cdot51\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(4x^2+12x+9\)</span>;  <span class="math inline">\(9a^2-4b^2\)</span>;  <span class="math inline">\(49\cdot51=(50-1)(50+1)=2500-1=2499\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres6"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 6 – fatoração</div><div class="box-body">
+<p>Fatore: (a) <span class="math inline">\(ax+ay+bx+by\)</span>;  (b) <span class="math inline">\(3x^3-12x\)</span>;  (c) <span class="math inline">\(4x^2+20x+25\)</span>;  (d) <span class="math inline">\(2x^2+x-3\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) <span class="math inline">\((a+b)(x+y)\)</span>. (b) <span class="math inline">\(3x(x^2-4)=3x(x-2)(x+2)\)</span>. (c) <span class="math inline">\((2x+5)^2\)</span>.<br />
+(d) Raízes de <span class="math inline">\(2x^2+x-3=0\)</span>: <span class="math inline">\(1\)</span> e <span class="math inline">\(-\frac32\)</span>; logo <span class="math inline">\(2(x-1)(x+\frac32)=(x-1)(2x+3)\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres7"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 7 – frações algébricas</div><div class="box-body">
+<p>Simplifique <span class="math inline">\(\dfrac{x^2-5x+6}{x^2-4}\)</span> e calcule <span class="math inline">\(\dfrac{1}{x-1}-\dfrac{2}{x^2-1}\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(\dfrac{(x-2)(x-3)}{(x-2)(x+2)}=\dfrac{x-3}{x+2}\)</span>, <span class="math inline">\(x\neq\pm2\)</span>. <span class="math inline">\(\dfrac{(x+1)-2}{(x-1)(x+1)}=\dfrac{x-1}{(x-1)(x+1)}=\dfrac{1}{x+1}\)</span>, <span class="math inline">\(x\neq\pm1\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres8"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 8 – lucro na forma fatorada</div><div class="box-body">
+<p>Com <span class="math inline">\(R(q)=-2q^2+100q\)</span> e <span class="math inline">\(C(q)=20q+600\)</span>, obtenha o lucro fatorado e os pontos de equilíbrio.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(L=R-C=-2q^2+80q-600=-2(q^2-40q+300)=-2(q-10)(q-30)\)</span>: equilíbrio em <span class="math inline">\(q=10\)</span> e <span class="math inline">\(q=30\)</span>.</p>
+</div></details>
+</div></div>
+<h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
+<ol>
+<li><p>Classifique em V ou F: (a) <span class="math inline">\(\mathbb{N}\subset\mathbb{Z}\)</span>;  (b) <span class="math inline">\(\sqrt4\in\mathbb I\)</span>;  (c) <span class="math inline">\(\pi\in\mathbb{Q}\)</span>;  (d) <span class="math inline">\(\mathbb{Z}\cap\mathbb I=\varnothing\)</span>.  Obtenha a fração geratriz de <span class="math inline">\(1{,}2333\ldots\)</span></p></li>
+<li><p>Coloque em ordem crescente: <span class="math inline">\(\frac34\)</span>;  <span class="math inline">\(0{,}7\)</span>;  <span class="math inline">\(\sqrt{0{,}5}\)</span>;  <span class="math inline">\(\frac57\)</span>;  <span class="math inline">\(0{,}76\)</span>.</p></li>
+<li><p>Sendo <span class="math inline">\(A=[-3,4]\)</span>, <span class="math inline">\(B=(0,6)\)</span> e <span class="math inline">\(C=(-\infty,2]\)</span>, determine: (a) <span class="math inline">\(A\cap B\)</span>; (b) <span class="math inline">\(A\cup B\)</span>; (c) <span class="math inline">\(A-B\)</span>; (d) <span class="math inline">\(A\cap B\cap C\)</span>; (e) <span class="math inline">\(\mathbb{R}-C\)</span>.</p></li>
+<li><p>Resolva: (a) dois aumentos sucessivos de 10% e 15% equivalem a que aumento? (b) Após desconto de 25%, um cliente pagou <span class="math inline">\(\textrm{R\$}\,120{,}00\)</span>; qual o preço original? (c) Uma ação caiu 30%; que alta a faz voltar ao valor inicial?</p></li>
+<li><p>Calcule: (a) <span class="math inline">\(2^{-3}+4^{1/2}\)</span>;  (b) <span class="math inline">\(16^{3/4}\)</span>;  (c) <span class="math inline">\(\left(\frac19\right)^{-1/2}\)</span>;  (d) <span class="math inline">\((0{,}2)^{-2}\)</span>;  (e) <span class="math inline">\(\sqrt{12}+\sqrt{75}-\sqrt{27}\)</span>;  (f) racionalize <span class="math inline">\(\dfrac{3}{\sqrt7+2}\)</span>.</p></li>
+<li><p>Uma empresa tem receita anual de <span class="math inline">\(\textrm{R\$}\,4{,}5\times10^{8}\)</span> e 1.500 funcionários. Qual a receita por funcionário, em notação científica?</p></li>
+<li><p>Desenvolva: (a) <span class="math inline">\((2a-3)^2\)</span>;  (b) <span class="math inline">\((x-2)^3\)</span>;  (c) <span class="math inline">\((1+0{,}05)^2\)</span>.  Calcule mentalmente <span class="math inline">\(98^2\)</span> e <span class="math inline">\(35^2-25^2\)</span>.</p></li>
+<li><p>Fatore completamente:</p>
+<ol>
+<li><p><span class="math inline">\(x^3-x\)</span></p></li>
+<li><p><span class="math inline">\(9a^2-12a+4\)</span></p></li>
+<li><p><span class="math inline">\(x^2+7x+10\)</span></p></li>
+<li><p><span class="math inline">\(xy-2y+3x-6\)</span></p></li>
+<li><p><span class="math inline">\(3x^2-12x+12\)</span></p></li>
+<li><p><span class="math inline">\(2x^2-5x-3\)</span></p></li>
+</ol></li>
+<li><p>Simplifique, indicando as restrições:</p>
+<ol>
+<li><p><span class="math inline">\(\dfrac{x^2+x-6}{x^2-x-2}\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{x^3-x^2}{x^2-1}\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{q^2-100}{q-10}\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{2}{x}+\dfrac{3}{x+1}\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{1}{x-2}-\dfrac{1}{x+2}\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{x^2-9}{2x}\div\dfrac{x-3}{4x^2}\)</span></p></li>
+</ol></li>
+<li><p>O custo para produzir <span class="math inline">\(q\)</span> unidades é <span class="math inline">\(C(q)=2q^2+10q\)</span>. Simplifique o custo médio <span class="math inline">\(C_{me}=\frac{C(q)}{q}\)</span> e calcule-o para <span class="math inline">\(q=50\)</span>. Em seguida, com <span class="math inline">\(R(q)=-q^2+60q\)</span> e <span class="math inline">\(C(q)=10q+400\)</span>, obtenha o lucro fatorado e os pontos de equilíbrio.</p></li>
+<li><p>Encontre o erro em cada “simplificação”: (a) <span class="math inline">\(\dfrac{x^2+4}{x+2}=x+2\)</span>;  (b) <span class="math inline">\(\sqrt{x^2+9}=x+3\)</span>;  (c) <span class="math inline">\(\dfrac{2x+6}{2}=x+6\)</span>;  (d) <span class="math inline">\((a-b)^2=a^2-b^2\)</span>.</p></li>
+</ol>
+<h3 id="casa">Para estudar em casa</h3>
+<ul>
+<li><p>Murolo e Bonetto, <strong>Apêndice A – Atividades para Revisão</strong> (p. 395 em diante).</p></li>
+<li><p>Material complementar do livro: <strong>Apêndice D – Expressões Algébricas</strong> (pasta <em>material referencia</em>).</p></li>
+</ul>
+<h2 id="respostas"><span class="num">✓</span>Respostas dos exercícios propostos</h2><details class="resp"><summary>Mostrar respostas (tente resolver antes!)</summary>
+<ol>
+<li><p>(a) V; (b) F; (c) F; (d) V.  <span class="math inline">\(1{,}2333\ldots=\frac{111}{90}=\frac{37}{30}\)</span>.</p></li>
+<li><p><span class="math inline">\(0{,}7&lt;\sqrt{0{,}5}\ (\approx0{,}707)&lt;\frac57\ (\approx0{,}714)&lt;\frac34&lt;0{,}76\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\((0,4]\)</span>; (b) <span class="math inline">\([-3,6)\)</span>; (c) <span class="math inline">\([-3,0]\)</span>; (d) <span class="math inline">\((0,2]\)</span>; (e) <span class="math inline">\((2,+\infty)\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(26{,}5\%\)</span>;  (b) <span class="math inline">\(\textrm{R\$}\,160{,}00\)</span>;  (c) <span class="math inline">\(\approx42{,}86\%\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(\frac{17}8\)</span>; (b) <span class="math inline">\(8\)</span>; (c) <span class="math inline">\(3\)</span>; (d) <span class="math inline">\(25\)</span>; (e) <span class="math inline">\(4\sqrt3\)</span>; (f) <span class="math inline">\(\sqrt7-2\)</span>.</p></li>
+<li><p><span class="math inline">\(3\times10^5\)</span> reais por funcionário.</p></li>
+<li><p>(a) <span class="math inline">\(4a^2-12a+9\)</span>; (b) <span class="math inline">\(x^3-6x^2+12x-8\)</span>; (c) <span class="math inline">\(1{,}1025\)</span>;  <span class="math inline">\(98^2=9604\)</span>;  <span class="math inline">\(35^2-25^2=600\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(x(x-1)(x+1)\)</span>; (b) <span class="math inline">\((3a-2)^2\)</span>; (c) <span class="math inline">\((x+2)(x+5)\)</span>; (d) <span class="math inline">\((x-2)(y+3)\)</span>; (e) <span class="math inline">\(3(x-2)^2\)</span>; (f) <span class="math inline">\((x-3)(2x+1)\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(\frac{x+3}{x+1}\)</span> (<span class="math inline">\(x\neq2,-1\)</span>); (b) <span class="math inline">\(\frac{x^2}{x+1}\)</span> (<span class="math inline">\(x\neq\pm1\)</span>); (c) <span class="math inline">\(q+10\)</span> (<span class="math inline">\(q\neq10\)</span>); (d) <span class="math inline">\(\frac{5x+2}{x(x+1)}\)</span>; (e) <span class="math inline">\(\frac{4}{x^2-4}\)</span>; (f) <span class="math inline">\(2x(x+3)\)</span> (<span class="math inline">\(x\neq0,3\)</span>).</p></li>
+<li><p><span class="math inline">\(C_{me}=2q+10\)</span>; <span class="math inline">\(C_{me}(50)=\textrm{R\$}\,110{,}00\)</span>.  <span class="math inline">\(L=-q^2+50q-400=-(q-10)(q-40)\)</span>: equilíbrio em <span class="math inline">\(q=10\)</span> e <span class="math inline">\(q=40\)</span>.</p></li>
+<li><p>(a) não se cancelam parcelas, a fração não simplifica; (b) não simplifica; (c) <span class="math inline">\(x+3\)</span>; (d) <span class="math inline">\(a^2-2ab+b^2\)</span>.</p></li>
+</ol>
+
+</details>
+    <div class="nav-aulas"><a href="aula01.html"><small>← Aula anterior</small>Aula 1: Noções de Conjuntos</a><a class="prox" href="aula03.html"><small>Próxima aula →</small>Aula 3: Equações e Inequações de 1.º e 2.º Graus</a></div>
+  </main>
+</div>
+<footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>
+
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/lab.js"></script>
+<script defer src="assets/aula02.js"></script>
+<script defer src="assets/pagina.js"></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 4: Equações e Inequações Polinomiais e Racionais – Matemática 1 (FAMAT39101)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>try{if(localStorage.getItem('mat1-escuro')==='1')document.documentElement.classList.add('escuro')}catch(e){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 4: Equações e Inequações Polinomiais e Racionais</b></div>
+    <div class="botoes-topo">
+      <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
+      <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
+    </div>
+    <img class="logo-ime" src="assets/ime_compacta.png" alt="IME-UFU">
+  </div>
+  <div class="progresso" id="barra"></div>
+</header>
+
+<section class="heroi">
+  <div class="in">
+    <span class="selo">📘 Aula 4 de 14 · 24/03/2027</span>
+    <h1>Aula 4: <span>Equações e Inequações Polinomiais e Racionais</span></h1>
+    <div class="chips"><span class="chip">⏱ 120–140 min</span><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
+    <p class="prog"><b>Programa:</b> 2. Números Reais – 2.4 Equações e inequações polinomiais e racionais.</p>
+    <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – material complementar “Apêndices E e F”; Cap. 5 (funções polinomiais e racionais)</p>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
+  <main id="conteudo">
+    <div class="grade-abertura">
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Resolver equações polinomiais por fatoração (fator comum, agrupamento e divisão por \(x-r\) via Briot-Ruffini); resolver inequações produto e quociente pelo quadro de sinais; resolver equações e inequações racionais respeitando a condição de existência.</p></div>
+      <div class="cartao"><h3>🗓 Roteiro sugerido</h3><ul class="linha-tempo"><li><span class="t">0–20 min</span><span>Resumo: raízes de polinômios, teorema do fator e dispositivo de Briot-Ruffini.</span></li><li><span class="t">20–40 min</span><span>Exercícios resolvidos 1 a 3.</span></li><li><span class="t">40–55 min</span><span>Resumo: quadro de sinais e inequações racionais.</span></li><li><span class="t">55–80 min</span><span>Exercícios resolvidos 4 a 8.</span></li><li><span class="t">80–135 min</span><span>Exercícios propostos; correção dos Exercícios 3, 4, 6 e 7.</span></li><li><span class="t">135–140 min</span><span>Fechamento.</span></li></ul></div>
+    </div>
+<h2 id="sec1"><span class="num">1</span>Resumo da teoria</h2>
+<h3 id="equações-polinomiais">Equações polinomiais</h3>
+<p>Um <strong>polinômio</strong> de grau <span class="math inline">\(n\)</span> é uma expressão <span class="math inline">\(P(x)=a_nx^n+a_{n-1}x^{n-1}+\dots+a_1x+a_0\)</span>, com <span class="math inline">\(a_n\neq0\)</span>. Um número <span class="math inline">\(r\)</span> é <strong>raiz</strong> de <span class="math inline">\(P\)</span> quando <span class="math inline">\(P(r)=0\)</span>.</p>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: ferramentas</div><div class="box-body">
+<ul>
+<li><p><strong>Produto nulo:</strong> <span class="math inline">\(A\cdot B=0 \iff A=0\)</span> ou <span class="math inline">\(B=0\)</span>. Por isso, fatorar é a principal estratégia.</p></li>
+<li><p><strong>Teorema do fator:</strong> <span class="math inline">\(r\)</span> é raiz de <span class="math inline">\(P(x)\)</span> <span class="math inline">\(\iff\)</span> <span class="math inline">\(P(x)=(x-r)\cdot Q(x)\)</span>, onde <span class="math inline">\(Q\)</span> tem grau <span class="math inline">\(n-1\)</span>.</p></li>
+<li><p><strong>Raízes inteiras:</strong> se os coeficientes são inteiros, toda raiz inteira divide o termo independente <span class="math inline">\(a_0\)</span>. Teste os divisores de <span class="math inline">\(a_0\)</span>.</p></li>
+<li><p><strong>Dica:</strong> se a soma dos coeficientes é zero, <span class="math inline">\(x=1\)</span> é raiz.</p></li>
+<li><p>Um polinômio de grau <span class="math inline">\(n\)</span> tem no máximo <span class="math inline">\(n\)</span> raízes reais.</p></li>
+</ul>
+</div></div>
+<div class="box box-exemplo" id="exemplo1"><div class="box-title"><span class="ico">E</span>Exemplo 1 – dispositivo de Briot-Ruffini</div><div class="box-body">
+<p>Dividir <span class="math inline">\(P(x)=x^3-6x^2+11x-6\)</span> por <span class="math inline">\(x-1\)</span>: escrevemos a raiz <span class="math inline">\(1\)</span> e os coeficientes; baixamos o primeiro; multiplicamos pela raiz e somamos com o próximo coeficiente:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(-6\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(11\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(-6\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\boxed{0}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\Longrightarrow\qquad x^3-6x^2+11x-6=(x-1)(x^2-5x+6)=(x-1)(x-2)(x-3).\)</span></p>
+</div>
+<p>O último número (resto) é zero, confirmando que <span class="math inline">\(1\)</span> é raiz.</p>
+</div></div>
+<h3 id="inequações-produto-e-quociente-o-quadro-de-sinais">Inequações produto e quociente: o quadro de sinais</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: método do quadro de sinais</div><div class="box-body">
+<p>Para resolver <span class="math inline">\(\dfrac{A(x)\cdot B(x)}{C(x)}\ \ge 0\)</span> (ou <span class="math inline">\(&gt;\)</span>, <span class="math inline">\(&lt;\)</span>, <span class="math inline">\(\le\)</span>):</p>
+<ol>
+<li><p>Passe tudo para um lado, deixando <strong>zero</strong> do outro (nunca “multiplique cruzado” por uma expressão com <span class="math inline">\(x\)</span>, pois seu sinal é desconhecido).</p></li>
+<li><p>Fatore numerador e denominador em fatores de 1.º grau (ou de 2.º grau sem raízes).</p></li>
+<li><p>Marque na reta as raízes de cada fator e estude o sinal de cada fator em cada intervalo.</p></li>
+<li><p>Multiplique os sinais (regra dos sinais) e escolha os intervalos pedidos.</p></li>
+<li><p>As raízes do <strong>denominador nunca</strong> entram na solução (bolinha aberta).</p></li>
+</ol>
+</div></div>
+<div class="box box-exemplo" id="exemplo2"><div class="box-title"><span class="ico">E</span>Exemplo 2 – quadro de sinais de <span class="math inline">\((x-1)(x+2)(x-4)\ge0\)</span></div><div class="box-body">
+<p>Raízes: <span class="math inline">\(-2\)</span>, <span class="math inline">\(1\)</span> e <span class="math inline">\(4\)</span>.</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(x&lt;-2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(-2&lt;x&lt;1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1&lt;x&lt;4\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x&gt;4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x+2\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x-1\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x-4\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>produto</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Incluindo as raízes (pois há “<span class="math inline">\(\ge\)</span>”): <span class="math inline">\(S=[-2,1]\cup[4,+\infty)\)</span>.</p>
+<div class="center">
+<figure class="inline"><img src="fig/aula04_fig1.svg" alt="figura" loading="lazy"></figure>
+</div>
+</div></div>
+<div class="box box-atencao"><div class="box-title"><span class="ico">!</span>Atenção!</div><div class="box-body">
+<ul>
+<li><p>Em uma <strong>equação racional</strong>, ao final verifique se a solução não anula algum denominador: por exemplo, <span class="math inline">\(\dfrac{x^2-1}{x-1}=2\)</span> leva a <span class="math inline">\(x+1=2\)</span>, ou seja, <span class="math inline">\(x=1\)</span>, que <strong>não</strong> é permitido. Logo <span class="math inline">\(S=\varnothing\)</span>.</p></li>
+<li><p>Em <span class="math inline">\(\dfrac{2x-1}{x-3}\ge1\)</span>, <strong>não</strong> se pode fazer <span class="math inline">\(2x-1\ge x-3\)</span>: se <span class="math inline">\(x-3&lt;0\)</span> a desigualdade se inverteria.</p></li>
+</ul>
+</div></div>
+<div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: custo médio</div><div class="box-body">
+<p>Se <span class="math inline">\(C(q)=2q+800\)</span>, o custo médio é <span class="math inline">\(C_{me}(q)=\dfrac{C(q)}{q}=2+\dfrac{800}{q}\)</span>. Perguntas como “para que produção o custo médio é no máximo <span class="math inline">\(\textrm{R\$}\,6{,}00\)</span>?” levam a inequações racionais (Exercício resolvido 8).</p>
+</div></div>
+<h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
+<div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – fator comum</div><div class="box-body">
+<p>Resolva <span class="math inline">\(x^3-4x=0\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(x(x^2-4)=0\Rightarrow x(x-2)(x+2)=0\)</span>.  <span class="math inline">\(S=\{-2,0,2\}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres2"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 2 – agrupamento</div><div class="box-body">
+<p>Resolva <span class="math inline">\(x^3+x^2-4x-4=0\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(x^2(x+1)-4(x+1)=(x+1)(x^2-4)=(x+1)(x-2)(x+2)=0\)</span>.  <span class="math inline">\(S=\{-2,-1,2\}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres3"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 3 – pesquisa de raiz e Briot-Ruffini</div><div class="box-body">
+<p>Resolva <span class="math inline">\(x^3-6x^2+5x+12=0\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>As possíveis raízes inteiras são divisores de <span class="math inline">\(12\)</span>: <span class="math inline">\(\pm1,\pm2,\pm3,\pm4,\pm6,\pm12\)</span>. Testando <span class="math inline">\(x=-1\)</span>: <span class="math inline">\(-1-6-5+12=0\)</span>. ✓</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(-1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(-6\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(12\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-7\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\boxed{0}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Então <span class="math inline">\((x+1)(x^2-7x+12)=(x+1)(x-3)(x-4)=0\)</span> e <span class="math inline">\(S=\{-1,3,4\}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – equações racionais</div><div class="box-body">
+<p>Resolva: (a) <span class="math inline">\(\dfrac{x+3}{x-1}=2\)</span>; (b) <span class="math inline">\(\dfrac{1}{x}+\dfrac{1}{x+1}=\dfrac56\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>(a) Condição: <span class="math inline">\(x\neq1\)</span>. Então <span class="math inline">\(x+3=2(x-1)\Rightarrow x=5\)</span>.  <span class="math inline">\(S=\{5\}\)</span>.<br />
+(b) Condição: <span class="math inline">\(x\neq0\)</span> e <span class="math inline">\(x\neq-1\)</span>. Multiplicando por <span class="math inline">\(6x(x+1)\)</span>: <span class="math inline">\(6(x+1)+6x=5x(x+1)\Rightarrow 5x^2-7x-6=0\)</span>. <span class="math inline">\(\Delta=49+120=169\)</span>;  <span class="math inline">\(x=\frac{7\pm13}{10}\)</span>, isto é, <span class="math inline">\(x=2\)</span> ou <span class="math inline">\(x=-\frac35\)</span>. Ambas satisfazem a condição: <span class="math inline">\(S=\{-\frac35,\,2\}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – inequação quociente</div><div class="box-body">
+<p>Resolva <span class="math inline">\(\dfrac{x-3}{x+1}\le0\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Raiz do numerador: <span class="math inline">\(3\)</span> (entra); raiz do denominador: <span class="math inline">\(-1\)</span> (não entra).</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(x&lt;-1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(-1&lt;x&lt;3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x&gt;3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x-3\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x+1\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>quociente</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="math inline">\(S=(-1,3]\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres6"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 6 – levando a zero</div><div class="box-body">
+<p>Resolva <span class="math inline">\(\dfrac{2x-1}{x-3}\ge1\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(\dfrac{2x-1}{x-3}-1\ge0\Rightarrow\dfrac{2x-1-(x-3)}{x-3}\ge0\Rightarrow\dfrac{x+2}{x-3}\ge0\)</span>. O quociente é positivo fora do intervalo entre <span class="math inline">\(-2\)</span> e <span class="math inline">\(3\)</span>; <span class="math inline">\(x=-2\)</span> entra e <span class="math inline">\(x=3\)</span> não:  <span class="math inline">\(S=(-\infty,-2]\cup(3,+\infty)\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres7"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 7 – fator ao quadrado</div><div class="box-body">
+<p>Resolva <span class="math inline">\(x(x-4)^2&gt;0\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\((x-4)^2\ge0\)</span> sempre, e é zero apenas em <span class="math inline">\(x=4\)</span>. Logo o produto é positivo quando <span class="math inline">\(x&gt;0\)</span> e <span class="math inline">\(x\neq4\)</span>:  <span class="math inline">\(S=(0,4)\cup(4,+\infty)\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres8"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 8 – custo médio</div><div class="box-body">
+<p>O custo para produzir <span class="math inline">\(q\)</span> unidades é <span class="math inline">\(C(q)=2q+800\)</span>. Para quais produções o custo médio é no máximo <span class="math inline">\(\textrm{R\$}\,6{,}00\)</span>?</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(\dfrac{2q+800}{q}\le6\Rightarrow\dfrac{2q+800-6q}{q}\le0\Rightarrow\dfrac{800-4q}{q}\le0\)</span>. Como <span class="math inline">\(q&gt;0\)</span>, o sinal depende de <span class="math inline">\(800-4q\)</span>, que é <span class="math inline">\(\le0\)</span> para <span class="math inline">\(q\ge200\)</span>. Resposta: <span class="math inline">\(q\ge200\)</span> unidades.</p>
+</div></details>
+</div></div>
+<h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
+<ol>
+<li><p>Resolva em <span class="math inline">\(\mathbb{R}\)</span>:</p>
+<ol>
+<li><p><span class="math inline">\(x^3-9x=0\)</span></p></li>
+<li><p><span class="math inline">\(x^3-2x^2-x+2=0\)</span></p></li>
+<li><p><span class="math inline">\(2x^3-8x^2+8x=0\)</span></p></li>
+<li><p><span class="math inline">\(x^4-16=0\)</span></p></li>
+</ol></li>
+<li><p>Sabendo que <span class="math inline">\(2\)</span> é raiz de <span class="math inline">\(x^3-7x+6=0\)</span>, determine as demais raízes.</p></li>
+<li><p>Resolva <span class="math inline">\(x^3-2x^2-5x+6=0\)</span> (sugestão: teste os divisores de <span class="math inline">\(6\)</span>).</p></li>
+<li><p>Resolva as inequações:</p>
+<ol>
+<li><p><span class="math inline">\((x-2)(x+3)(x-5)&lt;0\)</span></p></li>
+<li><p><span class="math inline">\(x^3-x^2\le0\)</span></p></li>
+<li><p><span class="math inline">\((1-x)(x+2)\ge0\)</span></p></li>
+<li><p><span class="math inline">\(x^3-4x&gt;0\)</span></p></li>
+</ol></li>
+<li><p>Resolva as equações racionais:</p>
+<ol>
+<li><p><span class="math inline">\(\dfrac{3}{x+2}=\dfrac{1}{x-2}\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{x}{x-3}=\dfrac{3}{x-3}+2\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{x}{x-1}=\dfrac{2}{x}\)</span></p></li>
+</ol></li>
+<li><p>Resolva as inequações racionais:</p>
+<ol>
+<li><p><span class="math inline">\(\dfrac{x+4}{x-2}&gt;0\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{3-x}{x+1}\ge0\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{x-1}{x+2}\le2\)</span></p></li>
+<li><p><span class="math inline">\(\dfrac{x^2-4}{x-1}\ge0\)</span></p></li>
+</ol></li>
+<li><p>O custo total de produção de <span class="math inline">\(q\)</span> unidades é <span class="math inline">\(C(q)=q^2+20q+900\)</span>. (a) Escreva o custo médio <span class="math inline">\(C_{me}(q)=C(q)/q\)</span>. (b) Para que valores de <span class="math inline">\(q\)</span> o custo médio é no máximo <span class="math inline">\(\textrm{R\$}\,85{,}00\)</span>? (c) Calcule <span class="math inline">\(C_{me}(30)\)</span> e compare com os valores de <span class="math inline">\(C_{me}(20)\)</span> e <span class="math inline">\(C_{me}(45)\)</span>.</p></li>
+<li><p>Uma empresa estima que o tempo <span class="math inline">\(t\)</span> (em dias) para concluir um projeto com <span class="math inline">\(n\)</span> funcionários é <span class="math inline">\(t=\dfrac{120}{n}+2\)</span>. Quantos funcionários são necessários para concluir o projeto em no máximo 10 dias?</p></li>
+</ol>
+<h3 id="casa">Para estudar em casa</h3>
+<ul>
+<li><p>Material complementar do livro: <strong>Apêndice F – Inequações</strong> (inequações produto e quociente).</p></li>
+<li><p>Murolo e Bonetto, Cap. 5: “Modelos de Função Polinomial” e “Modelos de Função Racional” (pp. 119–127), leitura dos exemplos.</p></li>
+</ul>
+<h2 id="respostas"><span class="num">✓</span>Respostas dos exercícios propostos</h2><details class="resp"><summary>Mostrar respostas (tente resolver antes!)</summary>
+<ol>
+<li><p>(a) <span class="math inline">\(\{-3,0,3\}\)</span>;  (b) <span class="math inline">\((x-2)(x-1)(x+1)=0\)</span>: <span class="math inline">\(\{-1,1,2\}\)</span>;  (c) <span class="math inline">\(2x(x-2)^2=0\)</span>: <span class="math inline">\(\{0,2\}\)</span>;  (d) <span class="math inline">\(\{-2,2\}\)</span>.</p></li>
+<li><p><span class="math inline">\(x^3-7x+6=(x-2)(x^2+2x-3)\)</span>: demais raízes <span class="math inline">\(1\)</span> e <span class="math inline">\(-3\)</span>.</p></li>
+<li><p><span class="math inline">\(x=1\)</span> é raiz; <span class="math inline">\((x-1)(x^2-x-6)=(x-1)(x-3)(x+2)\)</span>: <span class="math inline">\(S=\{-2,1,3\}\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\((-\infty,-3)\cup(2,5)\)</span>;  (b) <span class="math inline">\(x^2(x-1)\le0\)</span>: <span class="math inline">\((-\infty,1]\)</span>;  (c) <span class="math inline">\([-2,1]\)</span>;  (d) <span class="math inline">\((-2,0)\cup(2,+\infty)\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(\{4\}\)</span>;  (b) <span class="math inline">\(x=3\)</span> anula o denominador: <span class="math inline">\(S=\varnothing\)</span>;  (c) <span class="math inline">\(x^2-2x+2=0\)</span>, <span class="math inline">\(\Delta&lt;0\)</span>: <span class="math inline">\(S=\varnothing\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\((-\infty,-4)\cup(2,+\infty)\)</span>;  (b) <span class="math inline">\((-1,3]\)</span>;  (c) <span class="math inline">\(\frac{x+5}{x+2}\ge0\)</span>: <span class="math inline">\((-\infty,-5]\cup(-2,+\infty)\)</span>;  (d) <span class="math inline">\([-2,1)\cup[2,+\infty)\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(C_{me}=q+20+\frac{900}{q}\)</span>;  (b) <span class="math inline">\(q^2-65q+900\le0\)</span>: <span class="math inline">\(20\le q\le45\)</span>;  (c) <span class="math inline">\(C_{me}(30)=80\)</span>, enquanto <span class="math inline">\(C_{me}(20)=C_{me}(45)=85\)</span>.</p></li>
+<li><p><span class="math inline">\(\frac{120}{n}+2\le10\Rightarrow n\ge15\)</span> funcionários.</p></li>
+</ol>
+
+</details>
+    <div class="nav-aulas"><a href="aula03.html"><small>← Aula anterior</small>Aula 3: Equações e Inequações de 1.º e 2.º Graus</a><a class="prox" href="aula05.html"><small>Próxima aula →</small>Aula 5: Valor Absoluto e Logaritmos</a></div>
+  </main>
+</div>
+<footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>
+
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/lab.js"></script>
+<script defer src="assets/aula04.js"></script>
+<script defer src="assets/pagina.js"></script>
+</body>
+</html>
