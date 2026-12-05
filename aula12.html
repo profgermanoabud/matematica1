@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aula 12: Matrizes: Tipos, Operações e Determinantes – Matemática 1 (FAMAT39101)</title>
+<title>Aula 12: Matrizes, Determinantes e Escalonamento – Matemática 1 (FAMAT39101)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -14,7 +14,7 @@
 <header class="topo">
   <div class="in">
     <img class="logo-ufu" src="assets/ufu.svg" alt="UFU">
-    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 12: Matrizes: Tipos, Operações e Determinantes</b></div>
+    <div class="centro"><small>UNIVERSIDADE FEDERAL DE UBERLÂNDIA · IME-UFU · MATEMÁTICA 1 (FAMAT39101)</small><b>Aula 12: Matrizes, Determinantes e Escalonamento</b></div>
     <div class="botoes-topo">
       <a class="btn-ic" href="index.html" title="Todas as aulas">☰ Aulas</a>
       <button class="btn-ic" id="modo" title="Modo escuro">◐</button>
@@ -27,7 +27,7 @@
 <section class="heroi">
   <div class="in">
     <span class="selo">📘 Aula 12 de 13 · 09/06/2027</span>
-    <h1>Aula 12: <span>Matrizes: Tipos, Operações e Determinantes</span></h1>
+    <h1>Aula 12: <span>Matrizes, Determinantes e Escalonamento</span></h1>
     <div class="chips"><span class="chip">🎓 Administração</span><span class="chip">⚗ Laboratório interativo</span><span class="chip">✎ Exercícios resolvidos e propostos</span></div>
     <p class="prog"><b>Programa:</b> 5. Matrizes e Sistemas Lineares – 5.1 Matrizes e tipos de matrizes; 5.2 Operações com matrizes; 5.3 Determinantes.</p>
     <p class="prog"><b>Referência:</b> A. C. Murolo e G. Bonetto, <i>Matemática Aplicada a Administração, Economia e Contabilidade</i>, 2.ª ed., Cengage, 2012 – tema não abordado no livro-texto; ver J. L. Boldrini et al., <i>Álgebra Linear</i>, Cap. 1 e 2 (bibliografia complementar) e as listas de 2015 na pasta <i>material referencia</i></p>
@@ -38,8 +38,8 @@
   <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
   <main id="conteudo">
     <div class="grade-abertura">
-      <div class="cartao"><h3>🎯 Objetivos</h3><p>Representar dados em matrizes; reconhecer os tipos especiais de matrizes; efetuar adição, multiplicação por escalar, transposição e multiplicação de matrizes; calcular determinantes de ordens 2 e 3 e usar suas propriedades; interpretar produtos de matrizes em problemas de receita e custo.</p></div>
-      <div class="cartao"><h3>🗓 Roteiro da aula</h3><ul class="linha-tempo"><li><span class="t">1</span><span>Resumo: matrizes, notação \(a_ij\), tipos, igualdade, soma, escalar e transposta.</span></li><li><span class="t">2</span><span>Exercícios resolvidos 1 e 2.</span></li><li><span class="t">3</span><span>Resumo: produto de matrizes (linha por coluna); Exercícios resolvidos 3 e 4.</span></li><li><span class="t">4</span><span>Resumo: determinantes (Sarrus e propriedades); Exercícios resolvidos 5 a 7.</span></li><li><span class="t">5</span><span>Exercícios propostos; correção dos Exercícios 2, 6, 7 e 8.</span></li><li><span class="t">6</span><span>Exercícios complementares (Seção 4), em grupos, com correção coletiva dos itens escolhidos pelo professor.</span></li><li><span class="t">7</span><span>Fechamento.</span></li></ul></div>
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Representar dados em matrizes; reconhecer os tipos especiais de matrizes; efetuar adição, multiplicação por escalar, transposição e multiplicação de matrizes; calcular determinantes de ordens 2 e 3 e usar suas propriedades; aplicar operações elementares sobre linhas, reconhecer matrizes equivalentes e a forma escada; calcular determinantes de qualquer ordem por escalonamento; interpretar produtos de matrizes em problemas de receita e custo.</p></div>
+      <div class="cartao"><h3>🗓 Roteiro da aula</h3><ul class="linha-tempo"><li><span class="t">1</span><span>Resumo: matrizes, notação \(a_ij\), tipos, igualdade, soma, escalar e transposta.</span></li><li><span class="t">2</span><span>Exercícios resolvidos 1 e 2.</span></li><li><span class="t">3</span><span>Resumo: produto de matrizes (linha por coluna); Exercícios resolvidos 3 e 4.</span></li><li><span class="t">4</span><span>Resumo: determinantes (Sarrus e propriedades); Exercícios resolvidos 5 a 7.</span></li><li><span class="t">5</span><span>Resumo: operações elementares, matrizes equivalentes e forma escada; determinante por escalonamento; Exercícios resolvidos 8 e 9.</span></li><li><span class="t">6</span><span>Exercícios propostos; correção dos Exercícios 2, 6, 7, 8, 12 e 13.</span></li><li><span class="t">7</span><span>Exercícios complementares (Seção 4), em grupos, com correção coletiva dos itens escolhidos pelo professor.</span></li><li><span class="t">8</span><span>Fechamento: a forma escada será a ferramenta para resolver sistemas na Aula 13.</span></li></ul></div>
     </div>
 <div class="box box-atencao"><div class="box-title"><span class="ico">!</span>Atenção!</div><div class="box-body">
 <p><strong>Avaliação deste conteúdo:</strong> matrizes, determinantes e sistemas lineares são o conteúdo da <strong>Prova 3</strong> (23/06/2027, 30 pontos).</p>
@@ -149,6 +149,88 @@ c_{12}=\textcolor{azulufu}{1}\cdot(\textcolor{laranja}{-1})+\textcolor{azulufu}{
 <li><p>Matriz triangular (ou diagonal): o determinante é o produto dos elementos da diagonal principal.</p></li>
 <li><p><span class="math inline">\(\det(AB)=\det A\cdot\det B\)</span>.</p></li>
 </ol>
+<p><em>As propriedades 3, 4 e 5 descrevem o efeito das operações elementares (Seção 1.4) e, junto com a 6, permitem calcular determinantes de qualquer ordem (Seção 1.4.2).</em></p>
+</div></div>
+<h3 id="operações-elementares-e-matrizes-equivalentes">Operações elementares e matrizes equivalentes</h3>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: operações elementares sobre linhas</div><div class="box-body">
+<p>São três as <strong>operações elementares</strong> sobre as linhas <span class="math inline">\(L_1,L_2,\dots,L_m\)</span> de uma matriz:</p>
+<ol>
+<li><p><strong>troca</strong> de duas linhas:  <span class="math inline">\(L_i\leftrightarrow L_j\)</span>;</p></li>
+<li><p><strong>multiplicação</strong> de uma linha por um número <span class="math inline">\(k\neq0\)</span>:  <span class="math inline">\(L_i\leftarrow k\,L_i\)</span>;</p></li>
+<li><p><strong>substituição</strong> de uma linha pela sua soma com um múltiplo de outra:  <span class="math inline">\(L_i\leftarrow L_i+k\,L_j\)</span>  (<span class="math inline">\(i\neq j\)</span>).</p></li>
+</ol>
+<p>Cada operação pode ser desfeita por outra do mesmo tipo (por exemplo, <span class="math inline">\(L_i\leftarrow L_i+kL_j\)</span> é desfeita por <span class="math inline">\(L_i\leftarrow L_i-kL_j\)</span>).</p>
+</div></div>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: matrizes equivalentes</div><div class="box-body">
+<p>Uma matriz <span class="math inline">\(B\)</span> é <strong>equivalente por linhas</strong> a uma matriz <span class="math inline">\(A\)</span> (indicamos <span class="math inline">\(A\sim B\)</span>) se <span class="math inline">\(B\)</span> pode ser obtida de <span class="math inline">\(A\)</span> por uma sequência finita de operações elementares sobre linhas.</p>
+</div></div>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: forma escada (matriz escalonada)</div><div class="box-body">
+<p>Uma matriz está na <strong>forma escada</strong> quando:</p>
+<ol>
+<li><p>as linhas nulas (se houver) ficam abaixo de todas as linhas não nulas;</p></li>
+<li><p>o primeiro elemento não nulo de cada linha não nula, chamado <strong>pivô</strong>, está <strong>à direita</strong> do pivô da linha de cima;</p></li>
+<li><p>abaixo de cada pivô, todos os elementos são nulos.</p></li>
+</ol>
+<p>Se, além disso, cada pivô é igual a <span class="math inline">\(1\)</span> e é o único elemento não nulo de sua coluna, a matriz está na <strong>forma escada reduzida</strong>. O número de linhas não nulas da forma escada é o <strong>posto</strong> da matriz.</p>
+</div></div>
+<figure>
+<img src="fig/aula12_fig2.svg" alt="figura" loading="lazy">
+<figcaption><b>Figura 3.</b> Matriz na forma escada: cada pivô está à direita do pivô da linha anterior.</figcaption>
+</figure>
+<div class="box box-exemplo" id="exemplo1"><div class="box-title"><span class="ico">E</span>Exemplo 1</div><div class="box-body">
+<p>Estão na forma escada:  <span class="math inline">\(\begin{bmatrix}1&amp;3&amp;0&amp;2\\0&amp;0&amp;2&amp;5\\0&amp;0&amp;0&amp;0\end{bmatrix}\)</span>  e  <span class="math inline">\(\begin{bmatrix}3&amp;1&amp;2\\0&amp;5&amp;1\\0&amp;0&amp;4\end{bmatrix}\)</span> (toda matriz triangular superior com diagonal não nula está na forma escada).</p>
+<p><strong>Não</strong> estão:  <span class="math inline">\(\begin{bmatrix}2&amp;1&amp;4\\0&amp;0&amp;3\\0&amp;1&amp;1\end{bmatrix}\)</span> (o pivô da linha 3 está à esquerda do pivô da linha 2)  e  <span class="math inline">\(\begin{bmatrix}0&amp;0&amp;0\\1&amp;2&amp;3\end{bmatrix}\)</span> (linha nula acima de linha não nula).</p>
+</div></div>
+<h3 id="como-escalonar-uma-matriz">Como escalonar uma matriz</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: roteiro do escalonamento (método de Gauss)</div><div class="box-body">
+<ol>
+<li><p>Escolha o pivô da coluna mais à esquerda que não seja toda nula; se preciso, <strong>troque linhas</strong> para colocá-lo na primeira linha (de preferência um pivô igual a <span class="math inline">\(1\)</span>).</p></li>
+<li><p>Com operações <span class="math inline">\(L_i\leftarrow L_i-k\,L_1\)</span>, <strong>zere</strong> todos os elementos abaixo do pivô.</p></li>
+<li><p>Ignore a primeira linha e repita o processo na submatriz que sobrou, até obter a forma escada.</p></li>
+<li><p>(Opcional, método de Gauss-Jordan) Divida cada linha pelo seu pivô e zere também os elementos <strong>acima</strong> dos pivôs: obtém-se a forma escada reduzida.</p></li>
+</ol>
+</div></div>
+<div class="box box-exemplo" id="exemplo2"><div class="box-title"><span class="ico">E</span>Exemplo 2</div><div class="box-body">
+<p>Escalonemos <span class="math inline">\(A=\begin{bmatrix}1&amp;2&amp;1&amp;4\\2&amp;4&amp;3&amp;9\\1&amp;3&amp;2&amp;7\end{bmatrix}\)</span>: <span class="math display">\[A\ \xrightarrow[L_3\leftarrow L_3-L_1]{L_2\leftarrow L_2-2L_1}\ \begin{bmatrix}1&amp;2&amp;1&amp;4\\0&amp;0&amp;1&amp;1\\0&amp;1&amp;1&amp;3\end{bmatrix}
+\ \xrightarrow{L_2\leftrightarrow L_3}\ \begin{bmatrix}1&amp;2&amp;1&amp;4\\0&amp;1&amp;1&amp;3\\0&amp;0&amp;1&amp;1\end{bmatrix}\quad(\text{forma escada, posto }3).\]</span> Continuando (Gauss-Jordan): <span class="math inline">\(L_2\leftarrow L_2-L_3\)</span>, <span class="math inline">\(L_1\leftarrow L_1-L_3\)</span> e depois <span class="math inline">\(L_1\leftarrow L_1-2L_2\)</span>: <span class="math display">\[A\sim\begin{bmatrix}1&amp;0&amp;0&amp;-1\\0&amp;1&amp;0&amp;2\\0&amp;0&amp;1&amp;1\end{bmatrix}\quad(\text{forma escada reduzida}).\]</span> Na Aula 13 veremos que esta é a matriz ampliada de um sistema, cuja solução se lê na última coluna: <span class="math inline">\((-1,\,2,\,1)\)</span>.</p>
+</div></div>
+<h3 id="operações-elementares-e-o-determinante">Operações elementares e o determinante</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: efeito de cada operação elementar no determinante</div><div class="box-body">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Operação</strong></th>
+<th style="text-align: left;"><strong>Efeito</strong></th>
+<th style="text-align: left;"><strong>Relação</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(i)  <span class="math inline">\(L_i\leftrightarrow L_j\)</span></td>
+<td style="text-align: left;">troca o sinal</td>
+<td style="text-align: left;"><span class="math inline">\(\det B=-\det A\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(ii)  <span class="math inline">\(L_i\leftarrow k\,L_i\)</span>  (<span class="math inline">\(k\neq0\)</span>)</td>
+<td style="text-align: left;">multiplica por <span class="math inline">\(k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\det B=k\det A\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(iii)  <span class="math inline">\(L_i\leftarrow L_i+k\,L_j\)</span></td>
+<td style="text-align: left;">não altera</td>
+<td style="text-align: left;"><span class="math inline">\(\det B=\det A\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Consequência: matrizes equivalentes têm determinantes nulos ou não nulos ao mesmo tempo. Em particular, <span class="math inline">\(\det A\neq0\)</span> <span class="math inline">\(\iff\)</span> a forma escada de <span class="math inline">\(A\)</span> (de ordem <span class="math inline">\(n\)</span>) tem <span class="math inline">\(n\)</span> pivôs (posto <span class="math inline">\(n\)</span>).</p>
+</div></div>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: determinante pela forma triangular superior</div><div class="box-body">
+<p>Escalone <span class="math inline">\(A\)</span> (quadrada de ordem <span class="math inline">\(n\)</span>) até obter uma matriz triangular superior <span class="math inline">\(U\)</span>, usando apenas <strong>trocas</strong> e operações do tipo <strong>(iii)</strong>. Se foram feitas <span class="math inline">\(t\)</span> trocas de linhas, <span class="math display">\[\det A=(-1)^t\cdot u_{11}\,u_{22}\cdots u_{nn}\qquad(\text{produto da diagonal de }U).\]</span> Se for conveniente usar (ii), “coloque o fator em evidência”: <span class="math inline">\(\det A=k\cdot\det A&#39;\)</span>, em que <span class="math inline">\(A&#39;\)</span> é <span class="math inline">\(A\)</span> com uma linha dividida por <span class="math inline">\(k\)</span>. Para matrizes de ordem 4 ou mais, este é o método mais rápido (a regra de Sarrus vale <strong>só</strong> para ordem 3).</p>
+</div></div>
+<div class="box box-exemplo" id="exemplo3"><div class="box-title"><span class="ico">E</span>Exemplo 3</div><div class="box-body">
+<p>Calcule <span class="math inline">\(\det A\)</span> para <span class="math inline">\(A=\begin{bmatrix}0&amp;1&amp;2\\1&amp;2&amp;1\\2&amp;3&amp;4\end{bmatrix}\)</span>. <span class="math display">\[A\ \xrightarrow{L_1\leftrightarrow L_2}\ \begin{bmatrix}1&amp;2&amp;1\\0&amp;1&amp;2\\2&amp;3&amp;4\end{bmatrix}
+\ \xrightarrow{L_3\leftarrow L_3-2L_1}\ \begin{bmatrix}1&amp;2&amp;1\\0&amp;1&amp;2\\0&amp;-1&amp;2\end{bmatrix}
+\ \xrightarrow{L_3\leftarrow L_3+L_2}\ \begin{bmatrix}1&amp;2&amp;1\\0&amp;1&amp;2\\0&amp;0&amp;4\end{bmatrix}=U.\]</span> Houve <span class="math inline">\(t=1\)</span> troca:  <span class="math inline">\(\det A=(-1)^1\cdot(1\cdot1\cdot4)=-4\)</span> (confira pela regra de Sarrus).</p>
 </div></div>
 <h2 id="laboratorio"><span class="num">⚗</span>Laboratório interativo</h2><div class="lab-intro">Mexa nos <b>controles deslizantes</b> para mudar os parâmetros; use <b>▶ Animar</b> para rever a animação, <b>🎲 Novo exemplo</b> para gerar um caso aleatório (com um <b>desafio</b> novo) e os botões de <b>exemplos da nota</b> para carregar os dados dos exercícios resolvidos. Passe o mouse sobre os gráficos para ler as coordenadas.</div><div id="labs"></div><h2 id="sec2"><span class="num">2</span>Exercícios resolvidos</h2>
 <div class="box box-exres" id="exres1"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 1 – construção pela lei de formação</div><div class="box-body">
@@ -195,6 +277,20 @@ Sarrus: <span class="math inline">\((1\cdot1\cdot0+2\cdot4\cdot5+3\cdot0\cdot6)-
 <p><span class="math inline">\(x(x+1)-6=14\Rightarrow x^2+x-20=0\Rightarrow x=4\)</span> ou <span class="math inline">\(x=-5\)</span>.</p>
 </div></details>
 </div></div>
+<div class="box box-exres" id="exres8"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 8 – escalonamento e posto</div><div class="box-body">
+<p>Escalone <span class="math inline">\(A=\begin{bmatrix}1&amp;-1&amp;2\\2&amp;1&amp;1\\3&amp;0&amp;3\end{bmatrix}\)</span>, dê o posto de <span class="math inline">\(A\)</span> e decida se <span class="math inline">\(A\)</span> é invertível.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(L_2\leftarrow L_2-2L_1\)</span> e <span class="math inline">\(L_3\leftarrow L_3-3L_1\)</span>:  <span class="math inline">\(\begin{bmatrix}1&amp;-1&amp;2\\0&amp;3&amp;-3\\0&amp;3&amp;-3\end{bmatrix}\)</span>; <span class="math inline">\(L_3\leftarrow L_3-L_2\)</span>:  <span class="math inline">\(\begin{bmatrix}1&amp;-1&amp;2\\0&amp;3&amp;-3\\0&amp;0&amp;0\end{bmatrix}\)</span>.<br />
+Forma escada com 2 linhas não nulas: posto <span class="math inline">\(2&lt;3\)</span>. Logo <span class="math inline">\(\det A=0\)</span> e <span class="math inline">\(A\)</span> <strong>não</strong> é invertível (de fato, <span class="math inline">\(L_3=L_1+L_2\)</span>).</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres9"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 9 – determinante de ordem 4 por escalonamento</div><div class="box-body">
+<p>Calcule <span class="math inline">\(\det A\)</span>, sendo <span class="math inline">\(A=\begin{bmatrix}1&amp;2&amp;0&amp;1\\2&amp;5&amp;1&amp;3\\0&amp;1&amp;3&amp;2\\1&amp;2&amp;0&amp;4\end{bmatrix}\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>Só usamos operações do tipo (iii), que não alteram o determinante: <span class="math display">\[A\ \xrightarrow[L_4\leftarrow L_4-L_1]{L_2\leftarrow L_2-2L_1}\ \begin{bmatrix}1&amp;2&amp;0&amp;1\\0&amp;1&amp;1&amp;1\\0&amp;1&amp;3&amp;2\\0&amp;0&amp;0&amp;3\end{bmatrix}
+\ \xrightarrow{L_3\leftarrow L_3-L_2}\ \begin{bmatrix}1&amp;2&amp;0&amp;1\\0&amp;1&amp;1&amp;1\\0&amp;0&amp;2&amp;1\\0&amp;0&amp;0&amp;3\end{bmatrix}=U.\]</span> Sem trocas (<span class="math inline">\(t=0\)</span>):  <span class="math inline">\(\det A=1\cdot1\cdot2\cdot3=6\)</span>.</p>
+</div></details>
+</div></div>
 <h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
 <ol>
 <li><p>Escreva <span class="math inline">\(A=(a_{ij})_{3\times3}\)</span> com <span class="math inline">\(a_{ij}=i^2-j\)</span>. Qual a soma dos elementos da diagonal principal (traço)?</p></li>
@@ -213,9 +309,18 @@ Sarrus: <span class="math inline">\((1\cdot1\cdot0+2\cdot4\cdot5+3\cdot0\cdot6)-
 </ol></li>
 <li><p>Resolva: (a) <span class="math inline">\(\begin{vmatrix}x&amp;3\\2&amp;x-1\end{vmatrix}=0\)</span>; (b) <span class="math inline">\(\begin{vmatrix}1&amp;1&amp;1\\1&amp;x&amp;1\\1&amp;1&amp;x\end{vmatrix}=0\)</span>.</p></li>
 <li><p>Sendo <span class="math inline">\(A\)</span> uma matriz <span class="math inline">\(3\times3\)</span> com <span class="math inline">\(\det A=-2\)</span>, calcule <span class="math inline">\(\det(3A)\)</span>, <span class="math inline">\(\det(A^T)\)</span> e <span class="math inline">\(\det(A\cdot A^T)\)</span>.</p></li>
+<li><p>Quais matrizes estão na forma escada? Para as que estão, dê o posto.</p>
+<ol>
+<li><p><span class="math inline">\(\begin{bmatrix}1&amp;4&amp;2\\0&amp;3&amp;1\\0&amp;0&amp;0\end{bmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{bmatrix}1&amp;2\\0&amp;0\\0&amp;5\end{bmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{bmatrix}2&amp;0&amp;1&amp;3\\0&amp;0&amp;1&amp;4\end{bmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\)</span></p></li>
+</ol></li>
+<li><p>Escalone até a forma escada reduzida: <span class="math inline">\(A=\begin{bmatrix}1&amp;1&amp;2\\2&amp;3&amp;5\\1&amp;2&amp;4\end{bmatrix}\)</span>.</p></li>
+<li><p>Calcule por escalonamento:  (a) <span class="math inline">\(\begin{vmatrix}1&amp;2&amp;1&amp;0\\0&amp;1&amp;2&amp;1\\2&amp;4&amp;3&amp;1\\1&amp;2&amp;1&amp;3\end{vmatrix}\)</span>; (b) <span class="math inline">\(\begin{vmatrix}2&amp;4&amp;6\\1&amp;3&amp;5\\0&amp;1&amp;4\end{vmatrix}\)</span> (coloque o fator <span class="math inline">\(2\)</span> da linha 1 em evidência).</p></li>
 </ol>
 <h2 id="sec4"><span class="num">4</span>Exercícios complementares</h2>
-<ol start="11">
+<ol start="14">
 <li><p>Sendo <span class="math inline">\(A=\begin{bmatrix}2&amp;-1\\0&amp;3\end{bmatrix}\)</span>, calcule <span class="math inline">\(A^2\)</span> e verifique que <span class="math inline">\(A^2-5A+6I=O\)</span>.</p></li>
 <li><p>Resolva <span class="math inline">\(\begin{vmatrix}x&amp;1&amp;0\\2&amp;x&amp;1\\0&amp;1&amp;1\end{vmatrix}=0\)</span>.</p></li>
 <li><p>Três vendedores venderam os produtos <span class="math inline">\(P_1\)</span> e <span class="math inline">\(P_2\)</span> conforme <span class="math inline">\(V=\begin{bmatrix}20&amp;15\\30&amp;10\\25&amp;25\end{bmatrix}\)</span> (linhas: vendedores). A comissão é de <span class="math inline">\(\textrm{R\$}\,12{,}00\)</span> por unidade de <span class="math inline">\(P_1\)</span> e <span class="math inline">\(\textrm{R\$}\,20{,}00\)</span> por unidade de <span class="math inline">\(P_2\)</span>. Calcule, por produto de matrizes, a comissão de cada vendedor.</p></li>
@@ -239,6 +344,9 @@ Sarrus: <span class="math inline">\((1\cdot1\cdot0+2\cdot4\cdot5+3\cdot0\cdot6)-
 <li><p>(a) <span class="math inline">\(11\)</span>;  (b) <span class="math inline">\(25\)</span>;  (c) <span class="math inline">\(0\)</span> (linhas proporcionais);  (d) <span class="math inline">\(-24\)</span> (triangular).</p></li>
 <li><p>(a) <span class="math inline">\(x^2-x-6=0\)</span>: <span class="math inline">\(x=3\)</span> ou <span class="math inline">\(x=-2\)</span>;  (b) <span class="math inline">\((x-1)^2=0\)</span>: <span class="math inline">\(x=1\)</span>.</p></li>
 <li><p><span class="math inline">\(\det(3A)=27\cdot(-2)=-54\)</span>;  <span class="math inline">\(\det A^T=-2\)</span>;  <span class="math inline">\(\det(AA^T)=4\)</span>.</p></li>
+<li><p>(a) Sim, posto <span class="math inline">\(2\)</span>;  (b) não (linha nula acima de linha não nula);  (c) sim, posto <span class="math inline">\(2\)</span>;  (d) não (o pivô da linha 2 está à esquerda do da linha 1; trocando as linhas obtém-se a identidade).</p></li>
+<li><p><span class="math inline">\(L_2-2L_1\)</span>, <span class="math inline">\(L_3-L_1\)</span>: <span class="math inline">\(\begin{bmatrix}1&amp;1&amp;2\\0&amp;1&amp;1\\0&amp;1&amp;2\end{bmatrix}\)</span>;  <span class="math inline">\(L_3-L_2\)</span>: <span class="math inline">\(\begin{bmatrix}1&amp;1&amp;2\\0&amp;1&amp;1\\0&amp;0&amp;1\end{bmatrix}\)</span>;  zerando acima dos pivôs: <span class="math inline">\(A\sim I_3\)</span> (posto 3, <span class="math inline">\(A\)</span> é invertível).</p></li>
+<li><p>(a) <span class="math inline">\(L_3-2L_1\)</span> e <span class="math inline">\(L_4-L_1\)</span> dão <span class="math inline">\(\begin{bmatrix}1&amp;2&amp;1&amp;0\\0&amp;1&amp;2&amp;1\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;3\end{bmatrix}\)</span>: <span class="math inline">\(\det=3\)</span>;  (b) <span class="math inline">\(2\begin{vmatrix}1&amp;2&amp;3\\1&amp;3&amp;5\\0&amp;1&amp;4\end{vmatrix}=2\begin{vmatrix}1&amp;2&amp;3\\0&amp;1&amp;2\\0&amp;0&amp;2\end{vmatrix}=2\cdot2=4\)</span>.</p></li>
 <li><p><span class="math inline">\(A^2=\begin{bmatrix}4&amp;-5\\0&amp;9\end{bmatrix}\)</span>;  <span class="math inline">\(A^2-5A+6I=\begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix}\)</span>.</p></li>
 <li><p><span class="math inline">\(x^2-x-2=0\)</span>:  <span class="math inline">\(x=2\)</span> ou <span class="math inline">\(x=-1\)</span>.</p></li>
 <li><p><span class="math inline">\(V\begin{bmatrix}12\\20\end{bmatrix}=\begin{bmatrix}540\\560\\800\end{bmatrix}\)</span> reais.</p></li>

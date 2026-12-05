@@ -38,8 +38,8 @@
   <nav class="sumario" id="sumario"><h4>Nesta aula</h4></nav>
   <main id="conteudo">
     <div class="grade-abertura">
-      <div class="cartao"><h3>🎯 Objetivos</h3><p>Decidir se uma matriz é invertível e calcular sua inversa (fórmula para ordem 2 e método de Gauss-Jordan); escrever sistemas na forma matricial; classificar sistemas (SPD, SPI, SI) e resolvê-los por escalonamento, pela regra de Cramer e pela inversa; modelar problemas de produção, preços e investimentos.</p></div>
-      <div class="cartao"><h3>🗓 Roteiro da aula</h3><ul class="linha-tempo"><li><span class="t">1</span><span>Resumo: matriz inversa (existência, ordem 2, Gauss-Jordan); Exercícios resolvidos 1 e 2.</span></li><li><span class="t">2</span><span>Resumo: sistemas lineares, forma matricial, classificação e interpretação geométrica.</span></li><li><span class="t">3</span><span>Exercícios resolvidos 3 a 8 (escalonamento, Cramer, aplicações).</span></li><li><span class="t">4</span><span>Exercícios propostos; correção dos Exercícios 3, 5, 9 e 12.</span></li><li><span class="t">5</span><span>Exercícios complementares (Seção 4), em grupos, com correção coletiva dos itens escolhidos pelo professor.</span></li><li><span class="t">6</span><span>Fechamento da disciplina.</span></li></ul></div>
+      <div class="cartao"><h3>🎯 Objetivos</h3><p>Decidir se uma matriz é invertível e calcular sua inversa (fórmula para ordem 2 e método de Gauss-Jordan); escrever sistemas na forma matricial e montar a matriz ampliada; resolver sistemas quadrados e não quadrados reduzindo a matriz ampliada à forma escada, identificando variáveis básicas e livres; classificar sistemas (SPD, SPI, SI); usar também a regra de Cramer e a inversa; modelar problemas de produção, preços e investimentos.</p></div>
+      <div class="cartao"><h3>🗓 Roteiro da aula</h3><ul class="linha-tempo"><li><span class="t">1</span><span>Resumo: matriz inversa (existência, ordem 2, Gauss-Jordan); Exercícios resolvidos 1 e 2.</span></li><li><span class="t">2</span><span>Resumo: forma matricial, matriz ampliada, classificação e interpretação geométrica.</span></li><li><span class="t">3</span><span>Resumo: resolução pela forma escada; variáveis básicas e livres; Exemplos 2 a 5 (sistemas quadrados e não quadrados).</span></li><li><span class="t">4</span><span>Exercícios resolvidos 3 a 9 (escalonamento, Cramer, aplicações).</span></li><li><span class="t">5</span><span>Exercícios propostos; correção dos Exercícios 3, 5, 9, 12 e 14.</span></li><li><span class="t">6</span><span>Exercícios complementares (Seção 4), em grupos, com correção coletiva dos itens escolhidos pelo professor.</span></li><li><span class="t">7</span><span>Fechamento da disciplina.</span></li></ul></div>
     </div>
 <div class="box box-atencao"><div class="box-title"><span class="ico">!</span>Atenção!</div><div class="box-body">
 <p><strong>Avaliação deste conteúdo:</strong> matrizes, determinantes e sistemas lineares são o conteúdo da <strong>Prova 3</strong> (23/06/2027, 30 pontos).</p>
@@ -51,32 +51,84 @@
 </div></div>
 <div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: como calcular a inversa</div><div class="box-body">
 <p><strong>Ordem 2:</strong> <span class="math inline">\(A=\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\ \Longrightarrow\ A^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}\)</span> (troca a diagonal principal, troca o sinal da secundária).</p>
-<p><strong>Qualquer ordem (Gauss-Jordan):</strong> escreva <span class="math inline">\([\,A\mid I\,]\)</span> e aplique operações elementares nas linhas até obter <span class="math inline">\([\,I\mid A^{-1}\,]\)</span>. Operações permitidas: (1) trocar duas linhas; (2) multiplicar uma linha por <span class="math inline">\(k\neq0\)</span>; (3) somar a uma linha um múltiplo de outra.</p>
+<p><strong>Qualquer ordem (Gauss-Jordan):</strong> escreva <span class="math inline">\([\,A\mid I\,]\)</span> e aplique operações elementares nas linhas (Aula 12, Seção 1.4) até reduzir <span class="math inline">\(A\)</span> à forma escada reduzida, que deve ser <span class="math inline">\(I\)</span>: obtém-se <span class="math inline">\([\,I\mid A^{-1}\,]\)</span>. Se a forma escada de <span class="math inline">\(A\)</span> tiver uma linha nula, <span class="math inline">\(A\)</span> não é invertível.</p>
 </div></div>
-<h3 id="sistemas-lineares">Sistemas lineares</h3>
+<h3 id="sistemas-lineares-forma-matricial-e-matriz-ampliada">Sistemas lineares: forma matricial e matriz ampliada</h3>
 <div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: sistema linear e forma matricial</div><div class="box-body">
-<p>Um sistema de <span class="math inline">\(m\)</span> equações lineares em <span class="math inline">\(n\)</span> incógnitas pode ser escrito como <span class="math inline">\(AX=B\)</span>: <span class="math display">\[\begin{cases}a_{11}x_1+\dots+a_{1n}x_n=b_1\\ \quad\vdots\\ a_{m1}x_1+\dots+a_{mn}x_n=b_m\end{cases}
+<p>Um sistema de <span class="math inline">\(m\)</span> equações lineares em <span class="math inline">\(n\)</span> incógnitas pode ser escrito na <strong>forma matricial</strong> <span class="math inline">\(AX=B\)</span>: <span class="math display">\[\begin{cases}a_{11}x_1+\dots+a_{1n}x_n=b_1\\ \quad\vdots\\ a_{m1}x_1+\dots+a_{mn}x_n=b_m\end{cases}
 \iff
-\underbrace{\begin{bmatrix}a_{11}&amp;\cdots&amp;a_{1n}\\ \vdots&amp;&amp;\vdots\\ a_{m1}&amp;\cdots&amp;a_{mn}\end{bmatrix}}_{A\ (\text{coeficientes})}
-\underbrace{\begin{bmatrix}x_1\\ \vdots\\ x_n\end{bmatrix}}_{X}=
-\underbrace{\begin{bmatrix}b_1\\ \vdots\\ b_m\end{bmatrix}}_{B}.\]</span></p>
+\underbrace{\begin{bmatrix}a_{11}&amp;\cdots&amp;a_{1n}\\ \vdots&amp;&amp;\vdots\\ a_{m1}&amp;\cdots&amp;a_{mn}\end{bmatrix}}_{A\ (\text{coeficientes, } m\times n)}
+\underbrace{\begin{bmatrix}x_1\\ \vdots\\ x_n\end{bmatrix}}_{X\ (\text{incógnitas})}=
+\underbrace{\begin{bmatrix}b_1\\ \vdots\\ b_m\end{bmatrix}}_{B\ (\text{termos independentes})}.\]</span> Uma <strong>solução</strong> é uma lista <span class="math inline">\((x_1,\dots,x_n)\)</span> que satisfaz todas as equações. O sistema é <strong>quadrado</strong> quando <span class="math inline">\(m=n\)</span> e <strong>não quadrado</strong> quando <span class="math inline">\(m\neq n\)</span>.</p>
 </div></div>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: matriz ampliada</div><div class="box-body">
+<p>A <strong>matriz ampliada</strong> do sistema é a matriz <span class="math inline">\(m\times(n+1)\)</span> obtida acrescentando a coluna <span class="math inline">\(B\)</span> à matriz <span class="math inline">\(A\)</span>: <span class="math display">\[[\,A\mid B\,]=\left[\begin{array}{ccc|c}a_{11}&amp;\cdots&amp;a_{1n}&amp;b_1\\ \vdots&amp;&amp;\vdots&amp;\vdots\\ a_{m1}&amp;\cdots&amp;a_{mn}&amp;b_m\end{array}\right].\]</span> Cada linha da matriz ampliada <strong>é</strong> uma equação. Por isso, operações elementares sobre as linhas de <span class="math inline">\([\,A\mid B\,]\)</span> (trocar, multiplicar por <span class="math inline">\(k\neq0\)</span>, somar múltiplo de outra) transformam o sistema em outro <strong>equivalente</strong>, isto é, com <strong>as mesmas soluções</strong>.</p>
+</div></div>
+<div class="box box-exemplo" id="exemplo1"><div class="box-title"><span class="ico">E</span>Exemplo 1</div><div class="box-body">
+<p>O sistema <span class="math inline">\(\begin{cases}2x+y-z=3\\x+3z=-1\\4y-2z=0\end{cases}\)</span> tem  <span class="math inline">\(A=\begin{bmatrix}2&amp;1&amp;-1\\1&amp;0&amp;3\\0&amp;4&amp;-2\end{bmatrix}\)</span>,  <span class="math inline">\(X=\begin{bmatrix}x\\y\\z\end{bmatrix}\)</span>,  <span class="math inline">\(B=\begin{bmatrix}3\\-1\\0\end{bmatrix}\)</span>  e  <span class="math inline">\([\,A\mid B\,]=\left[\begin{array}{ccc|c}2&amp;1&amp;-1&amp;3\\1&amp;0&amp;3&amp;-1\\0&amp;4&amp;-2&amp;0\end{array}\right]\)</span>. Note os <strong>zeros</strong> no lugar das incógnitas que não aparecem em uma equação.</p>
+</div></div>
+<h3 id="classificação-de-sistemas">Classificação de sistemas</h3>
 <div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: classificação</div><div class="box-body">
 <ul>
 <li><p><strong>SPD</strong> – sistema possível e determinado: uma única solução;</p></li>
 <li><p><strong>SPI</strong> – sistema possível e indeterminado: infinitas soluções;</p></li>
 <li><p><strong>SI</strong> – sistema impossível: nenhuma solução.</p></li>
 </ul>
-<p>Para sistemas quadrados (<span class="math inline">\(n\times n\)</span>): <span class="math inline">\(\det A\neq0\Rightarrow\)</span> SPD;  <span class="math inline">\(\det A=0\Rightarrow\)</span> SPI ou SI (decide-se escalonando).</p>
+<p>Para sistemas quadrados (<span class="math inline">\(n\times n\)</span>): <span class="math inline">\(\det A\neq0\Rightarrow\)</span> SPD;  <span class="math inline">\(\det A=0\Rightarrow\)</span> SPI ou SI (decide-se escalonando, Seção 1.4).</p>
 </div></div>
 <figure>
 <img src="fig/aula13_fig1.svg" alt="figura" loading="lazy">
 <figcaption><b>Figura 1.</b> Interpretação geométrica de um sistema <span class="math inline">\(2\times2\)</span>: cada equação é uma reta.</figcaption>
 </figure>
-<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: métodos de resolução</div><div class="box-body">
-<p><strong>1. Escalonamento (Gauss).</strong> Com operações elementares na matriz ampliada <span class="math inline">\([\,A\mid B\,]\)</span>, zere os coeficientes abaixo da diagonal; resolva de baixo para cima. Uma linha <span class="math inline">\(0=0\)</span> indica equação redundante; uma linha <span class="math inline">\(0=k\)</span> (<span class="math inline">\(k\neq0\)</span>) indica <strong>SI</strong>.</p>
-<p><strong>2. Regra de Cramer</strong> (sistemas <span class="math inline">\(n\times n\)</span> com <span class="math inline">\(D=\det A\neq0\)</span>):  <span class="math inline">\(x_i=\dfrac{D_i}{D}\)</span>, em que <span class="math inline">\(D_i\)</span> é o determinante de <span class="math inline">\(A\)</span> com a coluna <span class="math inline">\(i\)</span> substituída por <span class="math inline">\(B\)</span>.</p>
-<p><strong>3. Pela inversa</strong> (se <span class="math inline">\(\det A\neq0\)</span>):  <span class="math inline">\(AX=B\Rightarrow X=A^{-1}B\)</span>.</p>
+<h3 id="resolução-pela-forma-escada-escalonamento">Resolução pela forma escada (escalonamento)</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: método de Gauss para resolver <span class="math inline">\(AX=B\)</span></div><div class="box-body">
+<ol>
+<li><p>Monte a matriz ampliada <span class="math inline">\([\,A\mid B\,]\)</span>.</p></li>
+<li><p>Com operações elementares, leve-a à <strong>forma escada</strong> (Aula 12, Seção 1.4).</p></li>
+<li><p>Se aparecer uma linha <span class="math inline">\([\,0\ \ 0\ \cdots\ 0\mid k\,]\)</span> com <span class="math inline">\(k\neq0\)</span> (equação <span class="math inline">\(0=k\)</span>), o sistema é <strong>impossível</strong>.</p></li>
+<li><p>Caso contrário, identifique as variáveis <strong>básicas</strong> e <strong>livres</strong> (definição abaixo); dê às livres valores arbitrários (parâmetros <span class="math inline">\(t,s,\dots\)</span>) e calcule as básicas de <strong>baixo para cima</strong> (substituição regressiva). Linhas nulas <span class="math inline">\([\,0\cdots0\mid0\,]\)</span> (<span class="math inline">\(0=0\)</span>) são equações redundantes e podem ser descartadas.</p></li>
+</ol>
+</div></div>
+<div class="box box-definicao"><div class="box-title"><span class="ico">D</span>Definição: variáveis básicas e variáveis livres</div><div class="box-body">
+<p>Na forma escada da matriz ampliada, cada coluna de coeficientes que contém um <strong>pivô</strong> corresponde a uma <strong>variável básica</strong>; as incógnitas cujas colunas <strong>não</strong> têm pivô são as <strong>variáveis livres</strong>. As livres podem assumir qualquer valor real, e as básicas ficam determinadas em função delas.</p>
+</div></div>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: classificação pela forma escada</div><div class="box-body">
+<p>Seja <span class="math inline">\(p\)</span> o número de pivôs (o posto) da forma escada da matriz dos coeficientes e <span class="math inline">\(n\)</span> o número de incógnitas. Se não houver linha do tipo <span class="math inline">\(0=k\)</span> (<span class="math inline">\(k\neq0\)</span>):</p>
+<ul>
+<li><p><span class="math inline">\(p=n\)</span> (nenhuma variável livre) <span class="math inline">\(\Rightarrow\)</span> <strong>SPD</strong>;</p></li>
+<li><p><span class="math inline">\(p&lt;n\)</span>  (<span class="math inline">\(n-p\)</span> variáveis livres) <span class="math inline">\(\Rightarrow\)</span> <strong>SPI</strong>, com <span class="math inline">\(n-p\)</span> parâmetros na solução geral.</p></li>
+</ul>
+<p>Se houver uma linha <span class="math inline">\(0=k\)</span> com <span class="math inline">\(k\neq0\)</span> <span class="math inline">\(\Rightarrow\)</span> <strong>SI</strong>. Assim, um sistema com <strong>menos equações que incógnitas</strong> (<span class="math inline">\(m&lt;n\)</span>) nunca é SPD: ou é SPI ou é SI.</p>
+</div></div>
+<div class="box box-exemplo" id="exemplo2"><div class="box-title"><span class="ico">E</span>Exemplo 2 – sistema quadrado – SPD</div><div class="box-body">
+<p>Resolva <span class="math inline">\(\begin{cases}x+2y+z=4\\2x+4y+3z=9\\x+3y+2z=7\end{cases}\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>É a matriz escalonada no Exemplo 2 da Aula 12: <span class="math inline">\(\left[\begin{array}{ccc|c}1&amp;2&amp;1&amp;4\\2&amp;4&amp;3&amp;9\\1&amp;3&amp;2&amp;7\end{array}\right]\sim\left[\begin{array}{ccc|c}1&amp;2&amp;1&amp;4\\0&amp;1&amp;1&amp;3\\0&amp;0&amp;1&amp;1\end{array}\right]\)</span>. Três pivôs e três incógnitas: todas as variáveis são básicas (SPD). De baixo para cima: <span class="math inline">\(z=1\)</span>;  <span class="math inline">\(y+z=3\Rightarrow y=2\)</span>;  <span class="math inline">\(x+2y+z=4\Rightarrow x=-1\)</span>.  <span class="math inline">\(S=\{(-1,2,1)\}\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exemplo" id="exemplo3"><div class="box-title"><span class="ico">E</span>Exemplo 3 – 2 equações e 3 incógnitas – SPI</div><div class="box-body">
+<p>Resolva <span class="math inline">\(\begin{cases}x+y+2z=7\\2x+3y+3z=16\end{cases}\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(\left[\begin{array}{ccc|c}1&amp;1&amp;2&amp;7\\2&amp;3&amp;3&amp;16\end{array}\right]\xrightarrow{L_2\leftarrow L_2-2L_1}\left[\begin{array}{ccc|c}1&amp;1&amp;2&amp;7\\0&amp;1&amp;-1&amp;2\end{array}\right]\)</span>. Pivôs nas colunas de <span class="math inline">\(x\)</span> e <span class="math inline">\(y\)</span>: <strong>básicas</strong> <span class="math inline">\(x,y\)</span>; <strong>livre</strong> <span class="math inline">\(z\)</span>. Fazendo <span class="math inline">\(z=t\)</span>:  <span class="math inline">\(y=2+t\)</span>  e  <span class="math inline">\(x=7-y-2z=5-3t\)</span>.  <span class="math inline">\(S=\{(5-3t,\ 2+t,\ t)\mid t\in\mathbb{R}\}\)</span> (SPI). Por exemplo, <span class="math inline">\(t=1\)</span> dá <span class="math inline">\((2,3,1)\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exemplo" id="exemplo4"><div class="box-title"><span class="ico">E</span>Exemplo 4 – 3 equações e 2 incógnitas</div><div class="box-body">
+<p>Resolva <span class="math inline">\(\begin{cases}x+y=5\\2x-y=1\\x+3y=11\end{cases}\)</span>  e, depois, o mesmo sistema com <span class="math inline">\(x+3y=12\)</span> na última equação.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(\left[\begin{array}{cc|c}1&amp;1&amp;5\\2&amp;-1&amp;1\\1&amp;3&amp;11\end{array}\right]\xrightarrow[L_3\leftarrow L_3-L_1]{L_2\leftarrow L_2-2L_1}\left[\begin{array}{cc|c}1&amp;1&amp;5\\0&amp;-3&amp;-9\\0&amp;2&amp;6\end{array}\right]\xrightarrow[L_3\leftarrow L_3-2L_2]{L_2\leftarrow -\frac13L_2}\left[\begin{array}{cc|c}1&amp;1&amp;5\\0&amp;1&amp;3\\0&amp;0&amp;0\end{array}\right]\)</span>. A linha <span class="math inline">\(0=0\)</span> é redundante; dois pivôs para duas incógnitas: SPD, com <span class="math inline">\(y=3\)</span> e <span class="math inline">\(x=2\)</span>. Com <span class="math inline">\(12\)</span> no lugar de <span class="math inline">\(11\)</span>, a última linha ficaria <span class="math inline">\([\,0\ \ 0\mid 1\,]\)</span>, isto é, <span class="math inline">\(0=1\)</span>: o sistema seria <strong>impossível</strong> (as três retas não passam por um mesmo ponto).</p>
+</div></details>
+</div></div>
+<div class="box box-exemplo" id="exemplo5"><div class="box-title"><span class="ico">E</span>Exemplo 5 – duas variáveis livres</div><div class="box-body">
+<p>Resolva <span class="math inline">\(\begin{cases}x_1+2x_2-x_3+x_4=3\\2x_1+4x_2+x_3+5x_4=9\end{cases}\)</span>.</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p><span class="math inline">\(L_2\leftarrow L_2-2L_1\)</span>:  <span class="math inline">\(\left[\begin{array}{cccc|c}1&amp;2&amp;-1&amp;1&amp;3\\0&amp;0&amp;3&amp;3&amp;3\end{array}\right]\)</span>. Pivôs nas colunas 1 e 3: <strong>básicas</strong> <span class="math inline">\(x_1,x_3\)</span>; <strong>livres</strong> <span class="math inline">\(x_2=s\)</span> e <span class="math inline">\(x_4=t\)</span>. Da 2.ª linha, <span class="math inline">\(3x_3+3t=3\Rightarrow x_3=1-t\)</span>; da 1.ª, <span class="math inline">\(x_1=3-2s+x_3-t=4-2s-2t\)</span>.  <span class="math inline">\(S=\{(4-2s-2t,\ s,\ 1-t,\ t)\mid s,t\in\mathbb{R}\}\)</span>: SPI com <span class="math inline">\(n-p=4-2=2\)</span> parâmetros.</p>
+</div></details>
+</div></div>
+<h3 id="outros-métodos-para-sistemas-quadrados">Outros métodos para sistemas quadrados</h3>
+<div class="box box-resumo"><div class="box-title"><span class="ico">Σ</span>Resumo: Cramer e inversa</div><div class="box-body">
+<p><strong>Regra de Cramer</strong> (sistemas <span class="math inline">\(n\times n\)</span> com <span class="math inline">\(D=\det A\neq0\)</span>):  <span class="math inline">\(x_i=\dfrac{D_i}{D}\)</span>, em que <span class="math inline">\(D_i\)</span> é o determinante de <span class="math inline">\(A\)</span> com a coluna <span class="math inline">\(i\)</span> substituída por <span class="math inline">\(B\)</span>.</p>
+<p><strong>Pela inversa</strong> (se <span class="math inline">\(\det A\neq0\)</span>):  <span class="math inline">\(AX=B\Rightarrow X=A^{-1}B\)</span>.</p>
+<p>Esses métodos só se aplicam a sistemas <strong>quadrados</strong> com <span class="math inline">\(\det A\neq0\)</span> (SPD). O escalonamento funciona em <strong>todos</strong> os casos e é o mais eficiente para sistemas grandes.</p>
 </div></div>
 <div class="box box-aplicacao"><div class="box-title"><span class="ico">R$</span>Na Administração: onde aparecem sistemas</div><div class="box-body">
 <p>Mix de produção com recursos limitados (horas de máquina, mão de obra), composição de carteiras de investimento, determinação de preços a partir de compras conhecidas, ponto de equilíbrio entre oferta e demanda (Aula 7) e obtenção dos coeficientes de uma função (Murolo, Cap. 2, p. 31).</p>
@@ -110,20 +162,27 @@
 <div class="box box-exres" id="exres4"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 4 – escalonamento – SPD</div><div class="box-body">
 <p>Resolva <span class="math inline">\(\begin{cases}x+y+z=6\\2x-y+z=3\\x+2y-z=2\end{cases}\)</span>.</p>
 <details class="sol"><summary>Ver solução</summary><div>
-<p><span class="math inline">\(L_2\leftarrow L_2-2L_1\)</span> e <span class="math inline">\(L_3\leftarrow L_3-L_1\)</span>:  <span class="math inline">\(\begin{cases}x+y+z=6\\-3y-z=-9\\y-2z=-4\end{cases}\)</span>; <span class="math inline">\(L_3\leftarrow3L_3+L_2\)</span>:  <span class="math inline">\(-7z=-21\Rightarrow z=3\)</span>.<br />
-Voltando: <span class="math inline">\(-3y-3=-9\Rightarrow y=2\)</span>;  <span class="math inline">\(x+2+3=6\Rightarrow x=1\)</span>.  <span class="math inline">\(S=\{(1,2,3)\}\)</span>.</p>
+<p><span class="math display">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\2&amp;-1&amp;1&amp;3\\1&amp;2&amp;-1&amp;2\end{array}\right]
+\xrightarrow[L_3\leftarrow L_3-L_1]{L_2\leftarrow L_2-2L_1}
+\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\0&amp;-3&amp;-1&amp;-9\\0&amp;1&amp;-2&amp;-4\end{array}\right]
+\xrightarrow{L_3\leftarrow 3L_3+L_2}
+\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\0&amp;-3&amp;-1&amp;-9\\0&amp;0&amp;-7&amp;-21\end{array}\right].\]</span> Três pivôs: SPD.  <span class="math inline">\(-7z=-21\Rightarrow z=3\)</span>;  <span class="math inline">\(-3y-3=-9\Rightarrow y=2\)</span>;  <span class="math inline">\(x+2+3=6\Rightarrow x=1\)</span>.  <span class="math inline">\(S=\{(1,2,3)\}\)</span>.</p>
 </div></details>
 </div></div>
 <div class="box box-exres" id="exres5"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 5 – escalonamento – SPI</div><div class="box-body">
 <p>Resolva <span class="math inline">\(\begin{cases}x+y+z=3\\2x+y-z=1\\3x+2y=4\end{cases}\)</span>.</p>
 <details class="sol"><summary>Ver solução</summary><div>
-<p><span class="math inline">\(L_2-2L_1\)</span>: <span class="math inline">\(-y-3z=-5\)</span>;  <span class="math inline">\(L_3-3L_1\)</span>: <span class="math inline">\(-y-3z=-5\)</span>. As duas últimas equações são iguais (uma vira <span class="math inline">\(0=0\)</span>): o sistema é <strong>SPI</strong>. Tomando <span class="math inline">\(z=t\)</span> livre: <span class="math inline">\(y=5-3t\)</span> e <span class="math inline">\(x=3-y-z=-2+2t\)</span>.  <span class="math inline">\(S=\{(-2+2t,\ 5-3t,\ t)\mid t\in\mathbb{R}\}\)</span>. Por exemplo, <span class="math inline">\(t=1\)</span> dá <span class="math inline">\((0,2,1)\)</span>.</p>
+<p><span class="math display">\[\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;3\\2&amp;1&amp;-1&amp;1\\3&amp;2&amp;0&amp;4\end{array}\right]
+\xrightarrow[L_3\leftarrow L_3-3L_1]{L_2\leftarrow L_2-2L_1}
+\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;3\\0&amp;-1&amp;-3&amp;-5\\0&amp;-1&amp;-3&amp;-5\end{array}\right]
+\xrightarrow{L_3\leftarrow L_3-L_2}
+\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;3\\0&amp;-1&amp;-3&amp;-5\\0&amp;0&amp;0&amp;0\end{array}\right].\]</span> Dois pivôs (colunas de <span class="math inline">\(x\)</span> e <span class="math inline">\(y\)</span>) para três incógnitas: <strong>básicas</strong> <span class="math inline">\(x,y\)</span>; <strong>livre</strong> <span class="math inline">\(z\)</span>; SPI. Tomando <span class="math inline">\(z=t\)</span>: <span class="math inline">\(y=5-3t\)</span> e <span class="math inline">\(x=3-y-z=-2+2t\)</span>.  <span class="math inline">\(S=\{(-2+2t,\ 5-3t,\ t)\mid t\in\mathbb{R}\}\)</span>. Por exemplo, <span class="math inline">\(t=1\)</span> dá <span class="math inline">\((0,2,1)\)</span>.</p>
 </div></details>
 </div></div>
 <div class="box box-exres" id="exres6"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 6 – SI</div><div class="box-body">
 <p>Classifique <span class="math inline">\(\begin{cases}x+y=2\\2x+2y=5\end{cases}\)</span>.</p>
 <details class="sol"><summary>Ver solução</summary><div>
-<p><span class="math inline">\(L_2-2L_1\)</span>: <span class="math inline">\(0=1\)</span>, absurdo. O sistema é <strong>impossível</strong> (retas paralelas distintas).</p>
+<p><span class="math inline">\(\left[\begin{array}{cc|c}1&amp;1&amp;2\\2&amp;2&amp;5\end{array}\right]\xrightarrow{L_2\leftarrow L_2-2L_1}\left[\begin{array}{cc|c}1&amp;1&amp;2\\0&amp;0&amp;1\end{array}\right]\)</span>: a última linha significa <span class="math inline">\(0=1\)</span>, absurdo. O sistema é <strong>impossível</strong> (retas paralelas distintas).</p>
 </div></details>
 </div></div>
 <div class="box box-exres" id="exres7"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 7 – mix de produção</div><div class="box-body">
@@ -136,6 +195,13 @@ Voltando: <span class="math inline">\(-3y-3=-9\Rightarrow y=2\)</span>;  <span 
 <p>Um investidor aplicou <span class="math inline">\(\textrm{R\$}\,100.000{,}00\)</span> em três fundos, com rendimentos anuais de 8%, 10% e 12%, obtendo <span class="math inline">\(\textrm{R\$}\,10.400{,}00\)</span> de rendimento. Sabe-se que no fundo de 12% aplicou o dobro do que aplicou no de 8%. Quanto aplicou em cada fundo?</p>
 <details class="sol"><summary>Ver solução</summary><div>
 <p><span class="math display">\[\begin{cases}x+y+z=100000\\0{,}08x+0{,}10y+0{,}12z=10400\\z=2x\end{cases}\]</span> Substituindo <span class="math inline">\(z=2x\)</span>: <span class="math inline">\(3x+y=100000\)</span> e <span class="math inline">\(0{,}32x+0{,}10y=10400\)</span>. Da 1.ª, <span class="math inline">\(y=100000-3x\)</span>; então <span class="math inline">\(0{,}32x+10000-0{,}3x=10400\Rightarrow0{,}02x=400\Rightarrow x=20000\)</span>. Logo <span class="math inline">\(x=\textrm{R\$}\,20.000\)</span>, <span class="math inline">\(y=\textrm{R\$}\,40.000\)</span> e <span class="math inline">\(z=\textrm{R\$}\,40.000\)</span>.</p>
+</div></details>
+</div></div>
+<div class="box box-exres" id="exres9"><div class="box-title"><span class="ico">✎</span>Exercício resolvido 9 – planos de produção – sistema não quadrado</div><div class="box-body">
+<p>Uma marcenaria fabrica cadeiras (<span class="math inline">\(c\)</span>), mesas (<span class="math inline">\(m\)</span>) e estantes (<span class="math inline">\(e\)</span>). Cada cadeira usa 1 h de corte e 1 h de montagem; cada mesa, 2 h de corte e 3 h de montagem; cada estante, 3 h de corte e 4 h de montagem. Há 100 h de corte e 140 h de montagem por mês. Quais planos de produção usam toda a capacidade?</p>
+<details class="sol"><summary>Ver solução</summary><div>
+<p>São 2 equações e 3 incógnitas:  <span class="math inline">\(\left[\begin{array}{ccc|c}1&amp;2&amp;3&amp;100\\1&amp;3&amp;4&amp;140\end{array}\right]\xrightarrow{L_2\leftarrow L_2-L_1}\left[\begin{array}{ccc|c}1&amp;2&amp;3&amp;100\\0&amp;1&amp;1&amp;40\end{array}\right]\)</span>.<br />
+Básicas: <span class="math inline">\(c\)</span> e <span class="math inline">\(m\)</span>; livre: <span class="math inline">\(e=t\)</span>. Então <span class="math inline">\(m=40-t\)</span> e <span class="math inline">\(c=100-2(40-t)-3t=20-t\)</span>. Como as quantidades não podem ser negativas, <span class="math inline">\(0\le t\le 20\)</span> (e inteiras): há 21 planos possíveis, por exemplo <span class="math inline">\((c,m,e)=(20,40,0)\)</span>, <span class="math inline">\((10,30,10)\)</span> ou <span class="math inline">\((0,20,20)\)</span>. A escolha entre eles depende de outros critérios, como o lucro de cada produto.</p>
 </div></details>
 </div></div>
 <h2 id="sec3"><span class="num">3</span>Exercícios propostos (para resolver em sala)</h2>
@@ -194,9 +260,17 @@ Voltando: <span class="math inline">\(-3y-3=-9\Rightarrow y=2\)</span>;  <span 
 <li><p>Uma pessoa aplicou <span class="math inline">\(\textrm{R\$}\,50.000{,}00\)</span> em dois fundos que rendem 6% e 9% ao ano, recebendo <span class="math inline">\(\textrm{R\$}\,3.900{,}00\)</span> de rendimento. Quanto aplicou em cada fundo?</p></li>
 <li><p>Resolva <span class="math inline">\(\begin{bmatrix}2&amp;1\\5&amp;3\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}4\\11\end{bmatrix}\)</span> usando a inversa obtida no Exercício 1(a).</p></li>
 <li><p>Para quais valores de <span class="math inline">\(k\)</span> o sistema <span class="math inline">\(\begin{cases}kx+y=2\\4x+ky=4\end{cases}\)</span> é SPD? Classifique-o para <span class="math inline">\(k=2\)</span> e para <span class="math inline">\(k=-2\)</span>.</p></li>
+<li><p>Escreva a forma matricial <span class="math inline">\(AX=B\)</span> e a matriz ampliada do sistema <span class="math inline">\(\begin{cases}2x-y+3z=1\\x+4z=-2\\-y+z=5\end{cases}\)</span>.</p></li>
+<li><p>Resolva pela forma escada, indicando as variáveis básicas e livres e classificando o sistema:</p>
+<ol>
+<li><p><span class="math inline">\(\begin{cases}x+2y-z=3\\2x+5y+z=10\end{cases}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{cases}x-y=1\\x+y=7\\2x+y=11\end{cases}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{cases}x-y=1\\x+y=7\\2x+y=12\end{cases}\)</span></p></li>
+</ol></li>
+<li><p>O sistema <span class="math inline">\(\begin{cases}x_1+x_2+x_3+x_4=10\\x_2+2x_3+3x_4=14\end{cases}\)</span> já está na forma escada. Quais são as variáveis básicas e as livres? Escreva a solução geral e dê uma solução com todas as incógnitas positivas.</p></li>
 </ol>
 <h2 id="sec4"><span class="num">4</span>Exercícios complementares</h2>
-<ol start="13">
+<ol start="16">
 <li><p>Calcule a inversa de <span class="math inline">\(A=\begin{bmatrix}2&amp;3\\1&amp;2\end{bmatrix}\)</span> e use-a para resolver <span class="math inline">\(\begin{cases}2x+3y=7\\x+2y=4\end{cases}\)</span>.</p></li>
 <li><p>Resolva: <span class="math inline">\(\begin{cases}x+y+z=9\\x-y=1\\y-z=-2\end{cases}\)</span>.</p></li>
 <li><p>Classifique o sistema <span class="math inline">\(\begin{cases}x+y=2\\2x+ky=4\end{cases}\)</span> em função de <span class="math inline">\(k\)</span>.</p></li>
@@ -223,6 +297,9 @@ Voltando: <span class="math inline">\(-3y-3=-9\Rightarrow y=2\)</span>;  <span 
 <li><p><span class="math inline">\(\textrm{R\$}\,20.000{,}00\)</span> a 6% e <span class="math inline">\(\textrm{R\$}\,30.000{,}00\)</span> a 9%.</p></li>
 <li><p><span class="math inline">\(X=A^{-1}B=\begin{bmatrix}3&amp;-1\\-5&amp;2\end{bmatrix}\begin{bmatrix}4\\11\end{bmatrix}=\begin{bmatrix}1\\2\end{bmatrix}\)</span>.</p></li>
 <li><p><span class="math inline">\(\det=k^2-4\neq0\)</span>: SPD para <span class="math inline">\(k\neq\pm2\)</span>;  <span class="math inline">\(k=2\)</span>: SPI;  <span class="math inline">\(k=-2\)</span>: SI.</p></li>
+<li><p><span class="math inline">\(A=\begin{bmatrix}2&amp;-1&amp;3\\1&amp;0&amp;4\\0&amp;-1&amp;1\end{bmatrix}\)</span>, <span class="math inline">\(X=\begin{bmatrix}x\\y\\z\end{bmatrix}\)</span>, <span class="math inline">\(B=\begin{bmatrix}1\\-2\\5\end{bmatrix}\)</span>;  <span class="math inline">\([\,A\mid B\,]=\left[\begin{array}{ccc|c}2&amp;-1&amp;3&amp;1\\1&amp;0&amp;4&amp;-2\\0&amp;-1&amp;1&amp;5\end{array}\right]\)</span>.</p></li>
+<li><p>(a) <span class="math inline">\(\left[\begin{array}{ccc|c}1&amp;2&amp;-1&amp;3\\0&amp;1&amp;3&amp;4\end{array}\right]\)</span>: básicas <span class="math inline">\(x,y\)</span>, livre <span class="math inline">\(z=t\)</span>; SPI, <span class="math inline">\(S=\{(-5+7t,\ 4-3t,\ t)\}\)</span>;  (b) forma escada <span class="math inline">\(\left[\begin{array}{cc|c}1&amp;-1&amp;1\\0&amp;1&amp;3\\0&amp;0&amp;0\end{array}\right]\)</span>: SPD, <span class="math inline">\((4,3)\)</span>;  (c) a última linha fica <span class="math inline">\([\,0\ \ 0\mid1\,]\)</span>: SI.</p></li>
+<li><p>Básicas <span class="math inline">\(x_1,x_2\)</span>; livres <span class="math inline">\(x_3=s\)</span>, <span class="math inline">\(x_4=t\)</span>:  <span class="math inline">\(x_2=14-2s-3t\)</span>,  <span class="math inline">\(x_1=-4+s+2t\)</span>. Por exemplo, <span class="math inline">\(s=2\)</span>, <span class="math inline">\(t=3\)</span>: <span class="math inline">\((4,1,2,3)\)</span>.</p></li>
 <li><p><span class="math inline">\(A^{-1}=\begin{bmatrix}2&amp;-3\\-1&amp;2\end{bmatrix}\)</span>;  <span class="math inline">\((x,y)=(2,1)\)</span>.</p></li>
 <li><p><span class="math inline">\(x=y+1\)</span>, <span class="math inline">\(z=y+2\)</span>: <span class="math inline">\(3y+3=9\Rightarrow(3,2,4)\)</span>.</p></li>
 <li><p><span class="math inline">\(\det=k-2\)</span>: SPD para <span class="math inline">\(k\neq2\)</span> (solução <span class="math inline">\((2,0)\)</span>); SPI para <span class="math inline">\(k=2\)</span>.</p></li>
@@ -231,7 +308,7 @@ Voltando: <span class="math inline">\(-3y-3=-9\Rightarrow y=2\)</span>;  <span 
 </ol>
 
 </details>
-    <div class="nav-aulas"><a href="aula12.html"><small>← Aula anterior</small>Aula 12: Matrizes: Tipos, Operações e Determinantes</a><a class="prox" href="index.html"><small>Início →</small>Todas as aulas</a></div>
+    <div class="nav-aulas"><a href="aula12.html"><small>← Aula anterior</small>Aula 12: Matrizes, Determinantes e Escalonamento</a><a class="prox" href="index.html"><small>Início →</small>Todas as aulas</a></div>
   </main>
 </div>
 <footer>Prof. <b>Germano Abud</b> – Matemática 1 (FAMAT39101) – 2027/1 · Universidade Federal de Uberlândia</footer>
